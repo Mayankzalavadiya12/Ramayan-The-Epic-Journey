@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_88a4o"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_fcie2"]
+
+[sub_resource type="Resource" id="Resource_rfwod"]
+script = ExtResource("1_88a4o")
+text = "Follow the golden deer"
+kind = 7
+target_id = &"golden_deer"
+count = 6
+after = PackedStringArray("Rama|It runs like no living deer. Lakshmana was right. This is a demon.|ch3_m03_step1_1")
+
+[sub_resource type="Resource" id="Resource_osp25"]
+script = ExtResource("1_88a4o")
+text = "Stop the deer with an arrow"
+kind = 4
+target_id = &"golden_deer"
+after = PackedStringArray("Maricha|Oh Sita! Oh Lakshmana! Help me!|ch3_m03_step2_1", "Rama|He called them in my voice! Sita is in danger. I must go back!|ch3_m03_step2_2")
+
+[resource]
+script = ExtResource("2_fcie2")
+id = "ch3_m03"
+title = "The golden deer"
+chapter = 3
+summary = "Follow the strange golden deer."
+outfit = "exile"
+objectives = Array[ExtResource("1_88a4o")]([SubResource("Resource_rfwod"), SubResource("Resource_osp25")])
+intro = PackedStringArray("Sita|Rama, look! A golden deer, with spots like silver moons! Will you bring it to me?|ch3_m03_intro_1", "Lakshmana|There is no such deer on this earth, brother. This is the magic of the demon Maricha.|ch3_m03_intro_2", "Rama|If it is Maricha, he must be stopped. Stay with Sita, Lakshmana. Do not leave her alone.|ch3_m03_intro_3")

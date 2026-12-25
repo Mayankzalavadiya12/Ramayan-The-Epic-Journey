@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_vu2ai"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_nnnmd"]
+
+[resource]
+script = ExtResource("2_nnnmd")
+id = "ch7_m02"
+title = "The gates of Lanka"
+chapter = 7
+summary = "Open the gate of the city."
+outfit = "exile"
+intro = PackedStringArray()

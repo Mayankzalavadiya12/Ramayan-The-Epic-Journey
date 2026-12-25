@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_poojr"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_pqys2"]
+
+[resource]
+script = ExtResource("2_pqys2")
+id = "ch5_m01"
+title = "Remember your strength"
+chapter = 5
+summary = "Learn the great leap."
+outfit = "exile"
+intro = PackedStringArray()

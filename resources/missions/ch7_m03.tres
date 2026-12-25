@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_r5m7c"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_fh386"]
+
+[resource]
+script = ExtResource("2_fh386")
+id = "ch7_m03"
+title = "Kumbhakarna"
+chapter = 7
+summary = "Face the giant."
+outfit = "exile"
+intro = PackedStringArray()

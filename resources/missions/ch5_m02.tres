@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_nht5a"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_xce00"]
+
+[resource]
+script = ExtResource("2_xce00")
+id = "ch5_m02"
+title = "Across the ocean"
+chapter = 5
+summary = "Fly over the ocean to Lanka."
+outfit = "exile"
+intro = PackedStringArray()

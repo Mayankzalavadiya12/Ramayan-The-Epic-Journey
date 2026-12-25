@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bq6cikwj146ko"]
+
+[ext_resource type="Shader" uid="uid://bn8mflbbbqawy" path="res://shaders/scan.gdshader" id="1_jdr8e"]
+[ext_resource type="Texture2D" uid="uid://uhml4hai4uv8" path="res://assets/textures/roots.jpg" id="2_pxhb4"]
+[ext_resource type="Texture2D" uid="uid://bnhibfwwu1a3g" path="res://assets/textures/roots_normal.jpg" id="3_xv4nm"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_jdr8e")
+shader_parameter/albedo_map = ExtResource("2_pxhb4")
+shader_parameter/normal_map = ExtResource("3_xv4nm")
+shader_parameter/tint = Color(1, 1, 1, 1)

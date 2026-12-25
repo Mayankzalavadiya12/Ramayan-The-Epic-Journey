@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/skin.gdshader" id="1_ac4ua"]
+[ext_resource type="Texture2D" path="res://assets/textures/characters/sita_skin.jpg" id="2_dqdkf"]
+[ext_resource type="Texture2D" path="res://assets/textures/characters/skin_normal.jpg" id="3_jdyhw"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ac4ua")
+shader_parameter/albedo_map = ExtResource("2_dqdkf")
+shader_parameter/normal_map = ExtResource("3_jdyhw")
+shader_parameter/detail = 0.25
+shader_parameter/roughness = null
+shader_parameter/rim = null
+shader_parameter/brightness = null

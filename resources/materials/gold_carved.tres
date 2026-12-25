@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dch6f3v5kgbeg"]
+
+[ext_resource type="Shader" uid="uid://cdq26wb1vpje4" path="res://shaders/textile.gdshader" id="1_bsatt"]
+[ext_resource type="Texture2D" uid="uid://h3fbwdtnm07p" path="res://assets/textures/characters/gold_carved_normal.png" id="2_t4tss"]
+[ext_resource type="Texture2D" uid="uid://kusytvd2k413" path="res://assets/textures/characters/gold_carved.png" id="3_s3pqf"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_bsatt")
+shader_parameter/pattern_map = ExtResource("3_s3pqf")
+shader_parameter/normal_map = ExtResource("2_t4tss")
+shader_parameter/gold_color = Color(0.93, 0.7, 0.3, 1)
+shader_parameter/all_gold = 1.0
+shader_parameter/depth = 1.1
+shader_parameter/roughness = 0.35
+shader_parameter/gold_roughness = 0.34
+shader_parameter/sheen = 0.2

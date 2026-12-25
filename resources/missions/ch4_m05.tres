@@ -1,0 +1,131 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_n2yfr"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_wa2xy"]
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="3_pmcv5"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="4_7omc2"]
+
+[sub_resource type="Resource" id="Resource_xoud5"]
+script = ExtResource("2_wa2xy")
+from = Vector3(20.6, 2.6, -63.6)
+to = Vector3(19.8, 2.2, -64.4)
+look_from = Vector3(16, 0.9, -68)
+look_to = Vector3(16, 0.8, -68)
+fov = 44.0
+speaker = "Narrator"
+text = "And mighty Vali fell, like a great tree in the forest."
+voice = "ch4_m05_film_1"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_104f1"]
+script = ExtResource("2_wa2xy")
+from = Vector3(16.25, 1.6, -67.9)
+to = Vector3(16.15, 1.5, -68.1)
+look_from = Vector3(15.55, 0.62, -69.2)
+look_to = Vector3(15.55, 0.62, -69.2)
+fov = 36.0
+duration = 7.0
+speaker = "Vali"
+text = "Rama! They say you are the home of dharma. I was fighting someone else. Why did you strike me from hiding?"
+voice = "ch4_m05_film_2"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_8mncg"]
+script = ExtResource("2_wa2xy")
+from = Vector3(15.4, 1.55, -68.3)
+to = Vector3(15.3, 1.6, -68.1)
+look_from = Vector3(14, 1.83, -66.2)
+look_to = Vector3(14, 1.83, -66.2)
+fov = 34.0
+duration = 7.0
+speaker = "Rama"
+text = "You drove out your younger brother, and took his wife while he was alive. A king must protect dharma, even when it is hard."
+voice = "ch4_m05_film_3"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_enfw0"]
+script = ExtResource("2_wa2xy")
+from = Vector3(15, 1.6, -67.9)
+to = Vector3(15, 1.5, -68.1)
+look_from = Vector3(15.45, 0.62, -69.2)
+look_to = Vector3(15.45, 0.62, -69.2)
+fov = 34.0
+duration = 7.0
+speaker = "Vali"
+text = "Now I see my own fault. I ask only one thing. My son Angada is still young. Take care of him."
+voice = "ch4_m05_film_4"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_4jqqm"]
+script = ExtResource("2_wa2xy")
+from = Vector3(15.4, 1.7, -67.8)
+to = Vector3(15.3, 1.7, -67.6)
+look_from = Vector3(14, 1.83, -66.2)
+look_to = Vector3(14, 1.83, -66.2)
+fov = 32.0
+speaker = "Rama"
+text = "He will be like a son to us. Go in peace, great Vali."
+voice = "ch4_m05_film_5"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_ex02i"]
+script = ExtResource("2_wa2xy")
+from = Vector3(13.2, 1.6, -71.2)
+to = Vector3(13.3, 1.5, -71)
+look_from = Vector3(16.6, 1, -68.9)
+look_to = Vector3(16.6, 1, -68.9)
+fov = 44.0
+duration = 7.0
+speaker = "Vali"
+text = "Sugriva, my brother. Take my golden necklace, and be a good king to our people."
+voice = "ch4_m05_film_6"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_j157l"]
+script = ExtResource("2_wa2xy")
+from = Vector3(16.6, 1.85, -66.8)
+to = Vector3(16.5, 1.85, -66.9)
+look_from = Vector3(18, 1.78, -68.4)
+look_to = Vector3(18, 1.73, -68.4)
+fov = 34.0
+duration = 6.0
+speaker = "Sugriva"
+text = "What have I done? I wanted my kingdom, and I have lost my brother."
+voice = "ch4_m05_film_7"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_nni2k"]
+script = ExtResource("1_n2yfr")
+shots = Array[ExtResource("2_wa2xy")]([SubResource("Resource_xoud5"), SubResource("Resource_104f1"), SubResource("Resource_8mncg"), SubResource("Resource_enfw0"), SubResource("Resource_4jqqm"), SubResource("Resource_ex02i"), SubResource("Resource_j157l")])
+music = "music_sorrow"
+
+[sub_resource type="Resource" id="Resource_ts6gw"]
+script = ExtResource("3_pmcv5")
+text = "Stand beside the great tree"
+target_id = &"hiding_tree"
+after = PackedStringArray("Lakshmana|There they are, brother. Sugriva wears the garland.|ch4_m05_step1_1")
+
+[sub_resource type="Resource" id="Resource_r8liv"]
+script = ExtResource("3_pmcv5")
+text = "Shoot Vali. Sugriva wears the garland."
+kind = 4
+target_id = &"vali"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_7vlbt"]
+script = ExtResource("3_pmcv5")
+kind = 6
+target_id = &"ch4_m05"
+after = PackedStringArray()
+
+[resource]
+script = ExtResource("4_7omc2")
+id = "ch4_m05"
+title = "The fall of Vali"
+chapter = 4
+summary = "Know your friend by his garland, and stop Vali."
+outfit = "exile"
+objectives = Array[ExtResource("3_pmcv5")]([SubResource("Resource_ts6gw"), SubResource("Resource_r8liv"), SubResource("Resource_7vlbt")])
+intro = PackedStringArray("Narrator|Tara, the wise queen, begged Vali not to go. But he was proud, and he went out to fight.|ch4_m05_intro_1")
+cinematic = SubResource("Resource_nni2k")
+quiet = true

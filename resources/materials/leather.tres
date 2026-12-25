@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bn1t27tqdio2e"]
+
+[ext_resource type="Shader" uid="uid://cdq26wb1vpje4" path="res://shaders/textile.gdshader" id="1_cuxpt"]
+[ext_resource type="Texture2D" uid="uid://c1fspqwkrfyob" path="res://assets/textures/characters/cotton_normal.png" id="2_0ich5"]
+[ext_resource type="Texture2D" uid="uid://ceh0io6x3dhbu" path="res://assets/textures/characters/cotton.png" id="3_t5vqp"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_cuxpt")
+shader_parameter/pattern_map = ExtResource("3_t5vqp")
+shader_parameter/normal_map = ExtResource("2_0ich5")
+shader_parameter/gold_color = Color(0.93, 0.7, 0.3, 1)
+shader_parameter/all_gold = 0.0
+shader_parameter/depth = 0.8
+shader_parameter/roughness = 0.6
+shader_parameter/gold_roughness = 0.34
+shader_parameter/sheen = 0.1

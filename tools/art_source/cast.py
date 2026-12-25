@@ -1,0 +1,17 @@
+RB='5f92c4'
+CAST=dict(
+ rama_royal=dict(hero=1,skin=RB,lip='a35f72',tilak='v',hairstyle='long',crown='royal',ear=1,gold=2,cloth='efab1c',border='b0261c',sash='b0261c',sash2='c8301f',quiver=1,hem=.20,iris='2a1610'),
+ rama=dict(hero=1,skin=RB,lip='a35f72',tilak='v',hairstyle='jata',beads=1,thread=1,cloth='d98a24',border='8a4a18',sash='8a4a18',sash2='c9761e',quiver=1,hem=.24,iris='2a1610',ear=1),
+ lakshmana=dict(hero=1,skin='c98f63',lip='a8584c',tilak='v',hairstyle='jata',thread=1,beads=1,cloth='c9a15a',border='6e4420',sash='6e4420',sash2='a8622a',quiver=1,hem=.24,build=.97),
+ sita=dict(hero=1,female=1,skin='d9a578',lip='b0403e',tilak='dot',hairstyle='female',ear=1,gold=1,wear='sari',cloth='d9822b',border='a32a1e',sash='a32a1e',sash2='e39a3c'),
+ citizen_man=dict(skin='a87048',moustache=1,hairstyle='long',crown='turban',turban='c23b22',cloth='e9dfc6',border='b5301c',sash='c23b22',sash2='d9b45a',hem=.26,head_tris=3000,body_tris=4500),
+ citizen_woman=dict(female=1,skin='b87d52',tilak='dot',hairstyle='bun',ear=1,wear='sari',cloth='2c7a5c',border='d9a22c',sash='d9a22c',sash2='3a9a74',head_tris=3000,body_tris=3500),
+ guard=dict(skin='9c6640',moustache=1,hairstyle='long',crown='turban',turban='d98a1c',armor='b08a4a',cloth='9a2a1e',border='d9a22c',sash='d9a22c',hem=.36,build=1.08,head_tris=3000,body_tris=4500),
+ sage=dict(skin='b98a62',old=1,hair='d8d4cc',beardcol='dedad2',beard=.16,moustache=1,tilak='three',hairstyle='jata',beads=1,thread=1,cloth='d8641c',border='a8400f',sash='a8400f',sash2='e07a28',hem=.18,build=.94,head_tris=3000,body_tris=4500),
+ demon=dict(demon=1,skin='5a4a3e',lip='6e2a20',hair='1a0c08',iris='a01808',hairstyle='wild',moustache=1,horns=1,beads=1,cloth='3c2620',border='7a1c12',sash='7a1c12',hem=.45,build=1.22,head_tris=3000,body_tris=4500),
+ demon_archer=dict(demon=1,skin='6a5a48',lip='6e2a20',hair='1a0c08',iris='a01808',hairstyle='wild',horns=1,cloth='28301e',border='5a4a1c',sash='5a4a1c',sash2='4a3a20',hem=.40,build=1.08,quiver=1,head_tris=3000,body_tris=4500),
+ viradha=dict(demon=1,skin='6e3a2c',lip='4e1a12',hair='241008',iris='ff7a10',hairstyle='wild',moustache=1,horns=1,beads=1,armor='4a4038',cloth='4a1c14',border='b0701c',sash='b0701c',hem=.42,build=1.38,gold=1,head_tris=4000,body_tris=6000),
+ dasharatha=dict(old=1,skin='b98258',hair='d8d4cc',beardcol='dedad2',beard=.08,moustache=1,tilak='v',hairstyle='long',crown='royal',ear=1,gold=2,cloth='f0e2c0',border='8a1f2a',sash='8a1f2a',sash2='8a1f2a',hem=.18,head_tris=4500,body_tris=4500),
+ kaikeyi=dict(female=1,skin='cf9a6c',lip='a8303a',tilak='dot',hairstyle='female',crown='band',ear=1,gold=1,wear='sari',cloth='6a2a6e',border='d9a22c',sash='d9a22c',sash2='8a3a8a',head_tris=4500,body_tris=3500),
+ bharata=dict(skin='5f92c4',lip='a35f72',tilak='v',hairstyle='long',crown='band',ear=1,gold=1,cloth='f1ead6',border='2f6f86',sash='2f6f86',sash2='3f8296',hem=.20,head_tris=4500,body_tris=4500),
+)

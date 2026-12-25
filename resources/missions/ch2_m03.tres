@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_8udt8"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_rs8q2"]
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="3_7vbf2"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="4_itnqs"]
+
+[sub_resource type="Resource" id="Resource_emocy"]
+script = ExtResource("2_rs8q2")
+from = Vector3(8, 5, 26)
+to = Vector3(6, 4, 23)
+look_from = Vector3(-6, 1.4, 11)
+look_to = Vector3(-6, 1.4, 11)
+duration = 6.0
+speaker = "Narrator"
+text = "Bharata refused the throne. He came to the forest to bring his brother home."
+voice = "ch2_m03_film_1"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_ofp0k"]
+script = ExtResource("2_rs8q2")
+from = Vector3(-3.2, 1.9, 16.4)
+to = Vector3(-3.6, 1.8, 16)
+look_from = Vector3(-6.9, 1.45, 13)
+look_to = Vector3(-6.9, 1.45, 13)
+fov = 27.0
+duration = 6.5
+speaker = "Bharata"
+text = "The kingdom is yours. Our father has left this world. Come back, and rule us."
+voice = "ch2_m03_film_2"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_0t6e4"]
+script = ExtResource("2_rs8q2")
+from = Vector3(-9.4, 1.9, 16.2)
+to = Vector3(-9, 1.8, 16)
+look_from = Vector3(-5.2, 1.45, 13)
+look_to = Vector3(-5.2, 1.45, 13)
+fov = 27.0
+duration = 6.5
+speaker = "Rama"
+text = "I gave my word, Bharata, and so did our father. I will return when fourteen years have passed."
+voice = "ch2_m03_film_3"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_dgaky"]
+script = ExtResource("2_rs8q2")
+from = Vector3(-6, 2.4, 19)
+to = Vector3(-6, 1.9, 17.4)
+look_from = Vector3(-6, 1.2, 13)
+look_to = Vector3(-6, 1.2, 13)
+fov = 34.0
+duration = 6.5
+speaker = "Bharata"
+text = "Then give me your sandals. They will sit on the throne, and I will only serve in your name."
+voice = "ch2_m03_film_4"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_swquw"]
+script = ExtResource("2_rs8q2")
+from = Vector3(0, 7, 24)
+to = Vector3(4, 11, 30)
+look_from = Vector3(-6, 1, 11)
+look_to = Vector3(-4, 3, 6)
+duration = 6.0
+speaker = "Narrator"
+text = "So Rama's sandals ruled Ayodhya, and the three walked deeper into the forest."
+voice = "ch2_m03_film_5"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_ekk0c"]
+script = ExtResource("1_8udt8")
+shots = Array[ExtResource("2_rs8q2")]([SubResource("Resource_emocy"), SubResource("Resource_ofp0k"), SubResource("Resource_0t6e4"), SubResource("Resource_dgaky"), SubResource("Resource_swquw")])
+
+[sub_resource type="Resource" id="Resource_yfyf4"]
+script = ExtResource("3_7vbf2")
+kind = 6
+target_id = &"ch2_m03"
+after = PackedStringArray()
+
+[resource]
+script = ExtResource("4_itnqs")
+id = "ch2_m03"
+title = "Bharata's request"
+chapter = 2
+summary = "Story scene."
+outfit = "exile"
+objectives = Array[ExtResource("3_7vbf2")]([SubResource("Resource_yfyf4")])
+intro = PackedStringArray()
+cinematic = SubResource("Resource_ekk0c")
+quiet = true

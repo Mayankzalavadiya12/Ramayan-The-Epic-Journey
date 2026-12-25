@@ -1,0 +1,113 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_u2x3f"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_mn3a7"]
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="3_l4cll"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="4_qs3sg"]
+
+[sub_resource type="Resource" id="Resource_5001g"]
+script = ExtResource("2_mn3a7")
+from = Vector3(-6, 2.6, 47)
+to = Vector3(-4, 2.2, 45.5)
+look_from = Vector3(1, 1.2, 38)
+look_to = Vector3(2, 1.3, 39)
+fov = 42.0
+duration = 6.5
+speaker = "Narrator"
+text = "One morning, a demoness came to the hut. She was Shurpanakha, the sister of Ravana."
+voice = "ch3_m02_film_1"
+cues = PackedStringArray("move ShurpanakhaVisit 11,0,47 3.4,0,40.6")
+
+[sub_resource type="Resource" id="Resource_fobcr"]
+script = ExtResource("2_mn3a7")
+from = Vector3(1, 1.55, 39)
+to = Vector3(1.2, 1.58, 39.2)
+look_from = Vector3(3.4, 1.55, 40.6)
+look_to = Vector3(3.4, 1.58, 40.6)
+fov = 31.0
+speaker = "Shurpanakha"
+text = "Handsome prince! Leave this weak woman, and marry me!"
+voice = "ch3_m02_film_2"
+cues = PackedStringArray("turn ShurpanakhaVisit -125")
+
+[sub_resource type="Resource" id="Resource_qb1ac"]
+script = ExtResource("2_mn3a7")
+from = Vector3(1.6, 1.6, 40.3)
+to = Vector3(1.3, 1.6, 40)
+look_from = Vector3(-1, 1.5, 38)
+look_to = Vector3(-1, 1.52, 38)
+fov = 28.0
+speaker = "Rama"
+text = "I have a wife, and I love only her. Go in peace."
+voice = "ch3_m02_film_3"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_yg532"]
+script = ExtResource("2_mn3a7")
+from = Vector3(1.5, 1.15, 39.2)
+to = Vector3(1.7, 1.2, 39.4)
+look_from = Vector3(3.4, 1.5, 40.6)
+look_to = Vector3(3, 1.5, 40.2)
+fov = 40.0
+duration = 4.5
+speaker = "Shurpanakha"
+text = "Then I will eat her, and you will be free!"
+voice = "ch3_m02_film_4"
+shade = Color(0.16, 0, 0.01, 0.4)
+sound = "growl"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_224jw"]
+script = ExtResource("2_mn3a7")
+from = Vector3(-3.4, 2, 45)
+to = Vector3(-4, 2.2, 46)
+look_from = Vector3(1.6, 1.2, 38.8)
+look_to = Vector3(2.6, 1.2, 40)
+fov = 46.0
+duration = 7.0
+speaker = "Narrator"
+text = "She sprang at Sita, but Lakshmana's sword was faster. Wounded and screaming, she ran to her brother Khara."
+voice = "ch3_m02_film_5"
+sound = "swing"
+cues = PackedStringArray("move ShurpanakhaVisit 2.6,0,39.8 9,0,44", "clip LakshmanaVisit Sword_Attack 1.2")
+
+[sub_resource type="Resource" id="Resource_suvv8"]
+script = ExtResource("1_u2x3f")
+shots = Array[ExtResource("2_mn3a7")]([SubResource("Resource_5001g"), SubResource("Resource_fobcr"), SubResource("Resource_qb1ac"), SubResource("Resource_yg532"), SubResource("Resource_224jw")])
+
+[sub_resource type="Resource" id="Resource_uurx2"]
+script = ExtResource("3_l4cll")
+kind = 6
+target_id = &"ch3_m02"
+after = PackedStringArray("Rama|Lakshmana, an army is coming. Take Sita to the cave, and guard her.|ch3_m02_step1_1", "Lakshmana|You will face them alone, brother? As you command.|ch3_m02_step1_2")
+
+[sub_resource type="Resource" id="Resource_eqv0w"]
+script = ExtResource("3_l4cll")
+text = "Go to the clearing in the west"
+target_id = &"janasthana"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_o68ta"]
+script = ExtResource("3_l4cll")
+text = "Defeat the fourteen demons"
+kind = 1
+count = 14
+after = PackedStringArray("Khara|Fourteen of my best, beaten by one man! Now you will face me, Khara!|ch3_m02_step3_1")
+
+[sub_resource type="Resource" id="Resource_v16j3"]
+script = ExtResource("3_l4cll")
+text = "Defeat Khara"
+kind = 1
+target_id = &"khara"
+after = PackedStringArray("Rama|Now the sages can live in this forest without fear.|ch3_m02_step4_1", "Narrator|But one demon escaped, and carried the news across the ocean, to Ravana.|ch3_m02_step4_2")
+
+[resource]
+script = ExtResource("4_qs3sg")
+id = "ch3_m02"
+title = "Khara's army"
+chapter = 3
+summary = "Defeat the army sent against Panchavati."
+outfit = "exile"
+objectives = Array[ExtResource("3_l4cll")]([SubResource("Resource_uurx2"), SubResource("Resource_eqv0w"), SubResource("Resource_o68ta"), SubResource("Resource_v16j3")])
+intro = PackedStringArray()
+cinematic = SubResource("Resource_suvv8")

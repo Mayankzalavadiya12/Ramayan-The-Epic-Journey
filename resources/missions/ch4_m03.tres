@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_rjeqp"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_uxvya"]
+
+[sub_resource type="Resource" id="Resource_5h2u0"]
+script = ExtResource("1_rjeqp")
+text = "Go down to the seven sala trees"
+target_id = &"sala_grove"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_guefw"]
+script = ExtResource("1_rjeqp")
+text = "Throw away the bones of Dundubhi"
+kind = 2
+target_id = &"dundubhi"
+after = PackedStringArray("Sugriva|You threw them away with one foot! But the bones are dry now. Do you see the seven sala trees? Send one arrow through them.|ch4_m03_step2_1", "Lakshmana|Stand in line with the trees, brother, and draw the bow fully.|ch4_m03_step2_2")
+
+[sub_resource type="Resource" id="Resource_m3d5o"]
+script = ExtResource("1_rjeqp")
+text = "Send one arrow through the seven trees"
+kind = 4
+target_id = &"sala_trees"
+after = PackedStringArray("Narrator|One arrow went through all seven trees, and through the rock behind them. And then it came back to his quiver.|ch4_m03_step3_1", "Sugriva|Now I have no doubt. With you beside me, I fear no one!|ch4_m03_step3_2", "Rama|Then go to Kishkindha, Sugriva, and call your brother.|ch4_m03_step3_3")
+
+[resource]
+script = ExtResource("2_uxvya")
+id = "ch4_m03"
+title = "One arrow, seven trees"
+chapter = 4
+summary = "Show Sugriva your strength."
+outfit = "exile"
+objectives = Array[ExtResource("1_rjeqp")]([SubResource("Resource_5h2u0"), SubResource("Resource_guefw"), SubResource("Resource_m3d5o")])
+intro = PackedStringArray("Sugriva|Rama, forgive my fear. Vali is as strong as a storm. No one has ever defeated him.|ch4_m03_intro_1", "Lakshmana|What must my brother do, so that you believe in him?|ch4_m03_intro_2", "Sugriva|Come down to the grove of the seven sala trees. There lie the bones of the giant Dundubhi.|ch4_m03_intro_3")

@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dpjgdjcekhtrb"]
+
+[ext_resource type="Shader" uid="uid://dpaa6sse8vky8" path="res://shaders/glow.gdshader" id="1_k0o3y"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_k0o3y")
+shader_parameter/color = Color(1, 0.55, 0.15, 1)
+shader_parameter/strength = 1.6
+shader_parameter/flicker = 0.18
+shader_parameter/billboard = true
+shader_parameter/beam = false

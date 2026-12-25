@@ -1,0 +1,124 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_sf8kq"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_xpkox"]
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="3_ois5g"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="4_k7tjk"]
+
+[sub_resource type="Resource" id="Resource_r4bs8"]
+script = ExtResource("2_xpkox")
+from = Vector3(16, 2.8, -74)
+to = Vector3(16, 2.3, -78)
+look_from = Vector3(16, 2.6, -90)
+look_to = Vector3(16, 2.4, -90)
+fov = 44.0
+duration = 6.0
+speaker = "Narrator"
+text = "Sugriva became the king of Kishkindha, and young Angada became the crown prince."
+voice = "ch4_m06_film_1"
+sound = "conch"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_dik5q"]
+script = ExtResource("2_xpkox")
+from = Vector3(-44, 8.8, 33)
+to = Vector3(-47, 8.6, 31)
+look_from = Vector3(-56, 8.6, 25)
+look_to = Vector3(-56, 8.5, 25)
+fov = 46.0
+duration = 7.0
+speaker = "Narrator"
+text = "Then came the rains, four long months of rain. Rama waited in a cave, and counted the days."
+voice = "ch4_m06_film_2"
+shade = Color(0.03, 0.05, 0.09, 0.34)
+sound = "rain"
+cues = PackedStringArray("show Rain")
+
+[sub_resource type="Resource" id="Resource_qaq0b"]
+script = ExtResource("2_xpkox")
+from = Vector3(-52, 8.6, 26.6)
+to = Vector3(-52.2, 8.6, 26.5)
+look_from = Vector3(-54, 8.33, 25.2)
+look_to = Vector3(-54, 8.33, 25.2)
+fov = 36.0
+duration = 6.0
+speaker = "Rama"
+text = "The rain has stopped, and the roads are open. But Sugriva has not come."
+voice = "ch4_m06_film_3"
+sound = "bell"
+cues = PackedStringArray("hide Rain", "show RamaCave", "hide RamaWaits", "turn RamaCave 62")
+
+[sub_resource type="Resource" id="Resource_f2rro"]
+script = ExtResource("2_xpkox")
+from = Vector3(-51.6, 8.65, 25.6)
+to = Vector3(-51.7, 8.65, 25.6)
+look_from = Vector3(-53.4, 8.35, 27)
+look_to = Vector3(-53.4, 8.35, 27)
+fov = 36.0
+duration = 6.0
+speaker = "Lakshmana"
+text = "He sits in his palace, and has forgotten his promise! I will remind him with my bow!"
+voice = "ch4_m06_film_4"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_etpvh"]
+script = ExtResource("2_xpkox")
+from = Vector3(-52.4, 8.65, 26.4)
+to = Vector3(-52.5, 8.65, 26.4)
+look_from = Vector3(-54, 8.33, 25.2)
+look_to = Vector3(-54, 8.33, 25.2)
+fov = 34.0
+duration = 4.0
+speaker = "Rama"
+text = "Speak gently, Lakshmana. He is our friend."
+voice = "ch4_m06_film_5"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_6w3ee"]
+script = ExtResource("1_sf8kq")
+shots = Array[ExtResource("2_xpkox")]([SubResource("Resource_r4bs8"), SubResource("Resource_dik5q"), SubResource("Resource_qaq0b"), SubResource("Resource_f2rro"), SubResource("Resource_etpvh")])
+
+[sub_resource type="Resource" id="Resource_7oumv"]
+script = ExtResource("3_ois5g")
+kind = 6
+target_id = &"ch4_m06"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_pick3"]
+script = ExtResource("3_ois5g")
+text = "Speak with King Sugriva"
+kind = 3
+target_id = &"sugriva_king"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_6hw1r"]
+script = ExtResource("3_ois5g")
+text = "Speak with Angada"
+kind = 3
+target_id = &"angada"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_3k1nc"]
+script = ExtResource("3_ois5g")
+text = "Speak with Nila"
+kind = 3
+target_id = &"nila"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_da2dm"]
+script = ExtResource("3_ois5g")
+text = "Speak with old Jambavan"
+kind = 3
+target_id = &"jambavan"
+after = PackedStringArray()
+
+[resource]
+script = ExtResource("4_k7tjk")
+id = "ch4_m06"
+title = "After the rains"
+chapter = 4
+summary = "Remind Sugriva of his promise, and meet his captains."
+outfit = "exile"
+objectives = Array[ExtResource("3_ois5g")]([SubResource("Resource_7oumv"), SubResource("Resource_pick3"), SubResource("Resource_6hw1r"), SubResource("Resource_3k1nc"), SubResource("Resource_da2dm")])
+intro = PackedStringArray()
+cinematic = SubResource("Resource_6w3ee")

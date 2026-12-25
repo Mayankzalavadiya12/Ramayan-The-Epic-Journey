@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/surface.gdshader" id="1_ii8de"]
+[ext_resource type="Texture2D" path="res://assets/textures/real_blocks_albedo.jpg" id="2_lwdqg"]
+[ext_resource type="Texture2D" path="res://assets/textures/real_blocks_normal.jpg" id="3_3ujwv"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ii8de")
+shader_parameter/albedo_map = ExtResource("2_lwdqg")
+shader_parameter/normal_map = ExtResource("3_3ujwv")
+shader_parameter/scale = 0.42
+shader_parameter/roughness = 0.8
+shader_parameter/normal_strength = null
+shader_parameter/tint = Color(0.8627451, 0.73333335, 0.5411765, 1)
+shader_parameter/brightness = null
+shader_parameter/moss = null

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_c0dvn"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_bgmbf"]
+
+[resource]
+script = ExtResource("2_bgmbf")
+id = "ch8_m03"
+title = "Bharata's wait"
+chapter = 8
+summary = "The brothers meet again."
+intro = PackedStringArray()

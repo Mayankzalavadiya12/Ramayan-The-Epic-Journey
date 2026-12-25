@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/skin.gdshader" id="1_a112t"]
+[ext_resource type="Texture2D" path="res://assets/textures/characters/jambavan_skin.jpg" id="2_w2pix"]
+[ext_resource type="Texture2D" path="res://assets/textures/characters/skin_normal.jpg" id="3_l86mo"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_a112t")
+shader_parameter/albedo_map = ExtResource("2_w2pix")
+shader_parameter/normal_map = ExtResource("3_l86mo")
+shader_parameter/detail = 0.5
+shader_parameter/roughness = null
+shader_parameter/rim = null
+shader_parameter/brightness = null

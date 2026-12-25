@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_ebopb"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_hxaxt"]
+
+[resource]
+script = ExtResource("2_hxaxt")
+id = "ch8_m02"
+title = "The Pushpaka Vimana"
+chapter = 8
+summary = "See the whole journey from above."
+intro = PackedStringArray()

@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_6tnke"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_wyp1n"]
+
+[sub_resource type="Resource" id="Resource_j3xi7"]
+script = ExtResource("1_6tnke")
+text = "Walk to lake Pampa"
+target_id = &"pampa"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_lxjk7"]
+script = ExtResource("1_6tnke")
+text = "Speak with Shabari"
+kind = 3
+target_id = &"shabari"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_43gxl"]
+script = ExtResource("1_6tnke")
+text = "Accept the fruit"
+kind = 2
+target_id = &"fruit"
+after = PackedStringArray("Rama|No feast in Ayodhya was ever so sweet.|ch3_m07_step3_1", "Shabari|Now my life is complete. Go to the hill of Rishyamukha. A true friend is waiting for you there.|ch3_m07_step3_2")
+
+[sub_resource type="Resource" id="Resource_yn52p"]
+script = ExtResource("1_6tnke")
+text = "Take the path to Rishyamukha"
+target_id = &"rishyamukha"
+after = PackedStringArray("Narrator|Sita was far away, but hope had returned. And from the hill, a wise vanara was watching them. His name was Hanuman.|ch3_m07_step4_1")
+
+[resource]
+script = ExtResource("2_wyp1n")
+id = "ch3_m07"
+title = "Shabari's welcome"
+chapter = 3
+summary = "Accept Shabari's welcome and her blessing."
+outfit = "exile"
+objectives = Array[ExtResource("1_6tnke")]([SubResource("Resource_j3xi7"), SubResource("Resource_lxjk7"), SubResource("Resource_43gxl"), SubResource("Resource_yn52p")])
+intro = PackedStringArray()

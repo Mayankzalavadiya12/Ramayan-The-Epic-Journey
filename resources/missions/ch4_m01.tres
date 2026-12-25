@@ -1,0 +1,93 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_4hi8c"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_d66kh"]
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="3_q2x5t"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="4_mcms7"]
+
+[sub_resource type="Resource" id="Resource_imtvi"]
+script = ExtResource("2_d66kh")
+from = Vector3(3.4, 1.9, 63.6)
+to = Vector3(2.8, 1.8, 63)
+look_from = Vector3(0, 1.03, 60)
+look_to = Vector3(0, 1.08, 60)
+fov = 40.0
+duration = 4.5
+speaker = "Narrator"
+text = "And the young monk took his true form."
+voice = "ch4_m01_film_1"
+sound = "mission_complete"
+cues = PackedStringArray("hide MonkFilm", "burst 0,1.2,60", "show HanumanTrue")
+
+[sub_resource type="Resource" id="Resource_0sapw"]
+script = ExtResource("2_d66kh")
+from = Vector3(1.1, 1.75, 62.2)
+to = Vector3(0.95, 1.72, 61.9)
+look_from = Vector3(0, 1.45, 60)
+look_to = Vector3(0, 1.45, 60)
+fov = 32.0
+duration = 6.0
+speaker = "Hanuman"
+text = "Forgive me, my lord. I came to test you, and I have found the one I want to serve all my life."
+voice = "ch4_m01_film_2"
+cues = PackedStringArray("clip HanumanTrue Interact .7")
+
+[sub_resource type="Resource" id="Resource_x262a"]
+script = ExtResource("2_d66kh")
+from = Vector3(-0.1, 1.65, 60.6)
+to = Vector3(-0.2, 1.62, 60.8)
+look_from = Vector3(-0.9, 1.35, 62.6)
+look_to = Vector3(-0.9, 1.35, 62.6)
+fov = 32.0
+duration = 6.0
+speaker = "Rama"
+text = "A king who has such a messenger can never fail. Come, Hanuman, take us to Sugriva."
+voice = "ch4_m01_film_3"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_kr67k"]
+script = ExtResource("2_d66kh")
+from = Vector3(-11.5, 1.4, 48.6)
+to = Vector3(-12.5, 1.2, 47.6)
+look_from = Vector3(4, 2.53, 56)
+look_to = Vector3(-4, 2.63, 52.6)
+fov = 34.0
+duration = 7.0
+speaker = "Narrator"
+text = "Hanuman grew as tall as a tree. He took both brothers on his shoulders, and climbed the hill."
+voice = "ch4_m01_film_4"
+cues = PackedStringArray("hide HanumanTrue", "hide RamaFoot", "hide LakshmanaFoot", "show Carry", "move Carry 5,0,57 -4,0,52.4")
+
+[sub_resource type="Resource" id="Resource_0uvvf"]
+script = ExtResource("1_4hi8c")
+shots = Array[ExtResource("2_d66kh")]([SubResource("Resource_imtvi"), SubResource("Resource_0sapw"), SubResource("Resource_x262a"), SubResource("Resource_kr67k")])
+
+[sub_resource type="Resource" id="Resource_qbg3c"]
+script = ExtResource("3_q2x5t")
+text = "Walk to the foot of Rishyamukha"
+target_id = &"rishyamukha_foot"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_hkkk5"]
+script = ExtResource("3_q2x5t")
+text = "Speak with the young monk"
+kind = 3
+target_id = &"hanuman_monk"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_c16l3"]
+script = ExtResource("3_q2x5t")
+kind = 6
+target_id = &"ch4_m01"
+after = PackedStringArray()
+
+[resource]
+script = ExtResource("4_mcms7")
+id = "ch4_m01"
+title = "A visitor on the hill"
+chapter = 4
+summary = "Meet the young monk who comes down from the hill."
+outfit = "exile"
+objectives = Array[ExtResource("3_q2x5t")]([SubResource("Resource_qbg3c"), SubResource("Resource_hkkk5"), SubResource("Resource_c16l3")])
+intro = PackedStringArray("Lakshmana|This is the hill that Shabari told us about, brother. Someone is watching us from above.|ch4_m01_intro_1", "Rama|Then let us walk slowly, and keep our arrows in the quiver.|ch4_m01_intro_2")
+cinematic = SubResource("Resource_0uvvf")

@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/water.gdshader" id="1_msbcd"]
+[ext_resource type="Texture2D" path="res://assets/textures/water_normal.jpg" id="2_d6jj2"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_msbcd")
+shader_parameter/ripple = ExtResource("2_d6jj2")
+shader_parameter/shallow = null
+shader_parameter/deep = null
+shader_parameter/sky = null
+shader_parameter/flow = null
+shader_parameter/shine = null
+shader_parameter/glitter = null

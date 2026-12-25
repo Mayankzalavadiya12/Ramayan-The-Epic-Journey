@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_46ith"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_my6fw"]
+
+[resource]
+script = ExtResource("2_my6fw")
+id = "ch6_m04"
+title = "Stones and trees"
+chapter = 6
+summary = "Carry material for the bridge."
+outfit = "exile"
+intro = PackedStringArray()

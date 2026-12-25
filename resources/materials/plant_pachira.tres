@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://caosud0fujs0l"]
+
+[ext_resource type="Shader" uid="uid://b0d3k0sp6bel0" path="res://shaders/plant.gdshader" id="1_v4ggk"]
+[ext_resource type="Texture2D" uid="uid://bjboub3ilepl5" path="res://assets/textures/plant_pachira.jpg" id="2_vscus"]
+[ext_resource type="Texture2D" uid="uid://cmre1dxexy3dt" path="res://assets/textures/plant_pachira_normal.jpg" id="3_2g6sf"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_v4ggk")
+shader_parameter/albedo_map = ExtResource("2_vscus")
+shader_parameter/normal_map = ExtResource("3_2g6sf")
+shader_parameter/wind = 0.05
+shader_parameter/translucency = 0.35
+shader_parameter/tint = Color(1.25, 1.35, 1.1, 1)

@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bsfyig3p64l5i"]
+
+[ext_resource type="Shader" uid="uid://dbheclfqajh3k" path="res://shaders/lashes.gdshader" id="1_6ucs2"]
+[ext_resource type="Texture2D" uid="uid://c760qg2h0py5h" path="res://assets/textures/characters/brow_001.png" id="2_8vg2q"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_6ucs2")
+shader_parameter/albedo_map = ExtResource("2_8vg2q")

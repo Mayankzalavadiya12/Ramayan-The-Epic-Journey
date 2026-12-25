@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_reva7"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_jgbsb"]
+
+[resource]
+script = ExtResource("2_jgbsb")
+id = "ch6_m02"
+title = "Vibhishana comes"
+chapter = 6
+summary = "Story scene."
+outfit = "exile"
+intro = PackedStringArray()

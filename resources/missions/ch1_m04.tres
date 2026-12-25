@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_mqg14"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_5liip"]
+
+[sub_resource type="Resource" id="Resource_0ml03"]
+script = ExtResource("1_mqg14")
+text = "Collect the flower baskets"
+kind = 2
+target_id = &"flowers"
+count = 3
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_sn6bk"]
+script = ExtResource("1_mqg14")
+text = "Collect the pots of Sarayu water"
+kind = 2
+target_id = &"sarayu_water"
+count = 2
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_5u0ug"]
+script = ExtResource("1_mqg14")
+text = "Bring everything to the palace"
+target_id = &"palace_court"
+after = PackedStringArray("Sumantra|Flowers, and water from the Sarayu. All is ready for the morning.|ch1_m04_step3_1", "Sumantra|But prince... the king asks you to come to him at once. Queen Kaikeyi is with him.|ch1_m04_step3_2")
+
+[resource]
+script = ExtResource("2_5liip")
+id = "ch1_m04"
+title = "Preparing the coronation"
+summary = "Collect what the ceremony needs."
+objectives = Array[ExtResource("1_mqg14")]([SubResource("Resource_0ml03"), SubResource("Resource_sn6bk"), SubResource("Resource_5u0ug")])
+intro = PackedStringArray("Sumantra|The whole city is awake, prince! The priests need fresh flowers and water from the Sarayu for the ceremony.|ch1_m04_intro_1")

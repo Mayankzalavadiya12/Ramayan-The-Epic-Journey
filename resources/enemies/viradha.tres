@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/viradha.glb" id="1_s6daa"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="2_b7sm3"]
+[ext_resource type="PackedScene" path="res://assets/environments/mace.glb" id="3_1wsgn"]
+
+[resource]
+script = ExtResource("2_b7sm3")
+id = &"viradha"
+display_name = "Viradha"
+model = ExtResource("1_s6daa")
+weapon = ExtResource("3_1wsgn")
+scale = 1.85
+health = 620.0
+damage = 20.0
+run_speed = 3.7
+sight = 40.0
+attack_range = 3.1
+attack_cooldown = 2.2
+boss = true

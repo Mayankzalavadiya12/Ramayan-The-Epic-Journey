@@ -1,0 +1,80 @@
+[gd_resource type="Resource" script_class="ChapterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_t6ol1"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_dbn2k"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="3_u85yx"]
+[ext_resource type="Resource" path="res://resources/missions/ch4_m01.tres" id="4_bngvd"]
+[ext_resource type="Resource" path="res://resources/missions/ch4_m02.tres" id="5_0hl58"]
+[ext_resource type="Resource" path="res://resources/missions/ch4_m03.tres" id="6_0waeu"]
+[ext_resource type="Resource" path="res://resources/missions/ch4_m04.tres" id="7_dlnvq"]
+[ext_resource type="Resource" path="res://resources/missions/ch4_m05.tres" id="8_bky88"]
+[ext_resource type="Resource" path="res://resources/missions/ch4_m06.tres" id="9_0kf5e"]
+[ext_resource type="Resource" path="res://resources/missions/ch4_m07.tres" id="10_gpx45"]
+[ext_resource type="Script" path="res://scripts/resources/chapter_data.gd" id="11_s52k3"]
+
+[sub_resource type="Resource" id="Resource_g4da6"]
+script = ExtResource("2_dbn2k")
+from = Vector3(66, 11, 98)
+to = Vector3(56, 7.5, 96)
+look_from = Vector3(24, 1, 80)
+look_to = Vector3(-6, 6, 58)
+duration = 7.0
+speaker = "Narrator"
+text = "At the foot of the hill Rishyamukha lies lake Pampa, full of lotus flowers. Here came Rama and Lakshmana, searching for Sita."
+voice = "ch4_film_1"
+sound = "conch"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_5nntx"]
+script = ExtResource("2_dbn2k")
+from = Vector3(-20, 9.8, 49)
+to = Vector3(-22.5, 9.2, 46)
+look_from = Vector3(-31, 8.13, 36.5)
+look_to = Vector3(-31, 8.23, 36.5)
+fov = 38.0
+duration = 7.0
+speaker = "Narrator"
+text = "On the hill lived Sugriva, a vanara king who had lost his throne. He saw two warriors with great bows, and he was afraid."
+voice = "ch4_film_2"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_wl1cu"]
+script = ExtResource("2_dbn2k")
+from = Vector3(-28.6, 8.75, 38.9)
+to = Vector3(-28.8, 8.75, 38.7)
+look_from = Vector3(-30, 8.33, 37)
+look_to = Vector3(-30, 8.33, 37)
+fov = 34.0
+duration = 6.0
+speaker = "Sugriva"
+text = "Hanuman! My brother Vali has sent them to kill me. Go down, and find out who they are!"
+voice = "ch4_film_3"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_63rh6"]
+script = ExtResource("2_dbn2k")
+from = Vector3(-30.2, 8.8, 39)
+to = Vector3(-30.5, 8.75, 38.6)
+look_from = Vector3(-32.2, 8.38, 36.6)
+look_to = Vector3(-32.2, 8.38, 36.6)
+fov = 34.0
+duration = 6.0
+speaker = "Hanuman"
+text = "Do not fear, my king. I will go to them as a young monk, and listen to their hearts."
+voice = "ch4_film_4"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_3l3xb"]
+script = ExtResource("1_t6ol1")
+shots = Array[ExtResource("2_dbn2k")]([SubResource("Resource_g4da6"), SubResource("Resource_5nntx"), SubResource("Resource_wl1cu"), SubResource("Resource_63rh6")])
+
+[resource]
+script = ExtResource("11_s52k3")
+number = 4
+title = "Meeting Hanuman and Sugriva"
+place = "Kishkindha"
+summary = "Friends and hope in the land of the vanaras."
+accent = Color(0.70980394, 0.45490196, 0.16470589, 1)
+level_scene = "res://scenes/levels/chapter_4_kishkindha.tscn"
+film = SubResource("Resource_3l3xb")
+missions = Array[ExtResource("3_u85yx")]([ExtResource("4_bngvd"), ExtResource("5_0hl58"), ExtResource("6_0waeu"), ExtResource("7_dlnvq"), ExtResource("8_bky88"), ExtResource("9_0kf5e"), ExtResource("10_gpx45")])

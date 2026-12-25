@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ChapterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="1_skwf3"]
+[ext_resource type="Resource" path="res://resources/missions/ch6_m01.tres" id="2_nuscm"]
+[ext_resource type="Resource" path="res://resources/missions/ch6_m02.tres" id="3_y04np"]
+[ext_resource type="Resource" path="res://resources/missions/ch6_m03.tres" id="4_cxjem"]
+[ext_resource type="Resource" path="res://resources/missions/ch6_m04.tres" id="5_7cdx2"]
+[ext_resource type="Resource" path="res://resources/missions/ch6_m05.tres" id="6_jhn6r"]
+[ext_resource type="Resource" path="res://resources/missions/ch6_m06.tres" id="7_phll1"]
+[ext_resource type="Script" path="res://scripts/resources/chapter_data.gd" id="8_p0tad"]
+
+[resource]
+script = ExtResource("8_p0tad")
+number = 6
+title = "The Construction of Ram Setu"
+place = "The sea shore"
+summary = "Build the bridge together."
+accent = Color(0.24705882, 0.5254902, 0.627451, 1)
+missions = Array[ExtResource("1_skwf3")]([ExtResource("2_nuscm"), ExtResource("3_y04np"), ExtResource("4_cxjem"), ExtResource("5_7cdx2"), ExtResource("6_jhn6r"), ExtResource("7_phll1")])

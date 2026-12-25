@@ -1,0 +1,249 @@
+keys,hi
+Continue,जारी रखें
+New game,नया खेल
+Chapters,अध्याय
+Settings,सेटिंग्स
+Credits,श्रेय
+Quit,बाहर जाएँ
+Back,वापस
+Main menu,मुख्य मेनू
+Next chapter,अगला अध्याय
+Paused,रुका हुआ
+Restart mission,मिशन फिर से शुरू करें
+Resume,खेल जारी रखें
+Rise again. Dharma needs you.,फिर उठो। धर्म को तुम्हारी आवश्यकता है।
+Start a new game,नया खेल शुरू करें
+Start again?,फिर से शुरू करें?
+Keep my progress,मेरी प्रगति रखें
+Your saved progress will be replaced.,आपकी सहेजी हुई प्रगति मिट जाएगी।
+Ramayan,रामायण
+The Epic Journey,एक महान यात्रा
+Chapter complete,अध्याय पूरा हुआ
+Choose a chapter,अध्याय चुनें
+Version 0.6,संस्करण 0.6
+Arrow,बाण
+Agni arrow,अग्नि बाण
+Next,आगे
+Skip,छोड़ें
+WASD move   Shift run   Space jump   Ctrl dodge   Hold left mouse: bow   Q arrow   Esc pause,WASD चलें   Shift दौड़ें   Space कूदें   Ctrl बचें   बायाँ माउस दबाए रखें: धनुष   Q बाण   Esc रुकें
+Language,भाषा
+Voices,आवाज़ें
+Voice volume,आवाज़ का स्तर
+Subtitles,उपशीर्षक
+Large subtitles,बड़े उपशीर्षक
+Graphics,ग्राफ़िक्स
+Low,कम
+Medium,मध्यम
+High,उच्च
+Music,संगीत
+Sound effects,ध्वनि प्रभाव
+Look speed,देखने की गति
+Invert up and down,ऊपर-नीचे उलटा
+Full screen,पूरी स्क्रीन
+Unlock all chapters (testing),सभी अध्याय खोलें (परीक्षण)
+On,चालू
+Off,बंद
+Bow,धनुष
+Jump,कूदें
+Dodge,बचें
+Health,जीवन
+Stamina,दम
+Energy,ऊर्जा
+Mission,मिशन
+Mission complete,मिशन पूरा हुआ
+New arrow,नया बाण
+Chapter %d,अध्याय %d
+Finish Chapter %d first,पहले अध्याय %d पूरा करें
+%d of %d missions,%d / %d मिशन
+Being built,बन रहा है
+Next: %s,आगे: %s
+"The journey continues in Chapter %d, %s. It is still being built.","यात्रा अध्याय %d, %s में आगे बढ़ेगी। वह अभी बन रहा है।"
+Wave %d of %d,लहर %d / %d
+Talk to %s,%s से बात करें
+Take the flowers,फूल लें
+Take the Sarayu water,सरयू का जल लें
+Pick up firewood,लकड़ी उठाएँ
+Pick up leaves,पत्ते उठाएँ
+Take the water pot,जल का घड़ा लें
+Only a fire arrow can light it. Change your arrow.,इसे केवल अग्नि बाण जला सकता है। अपना बाण बदलें।
+He is charging. Dodge!,वह झपट रहा है। बचें!
+Not enough divine energy,दिव्य ऊर्जा कम है
+Too tired to dodge,बचने के लिए दम नहीं बचा
+Across the Ganga,गंगा के पार
+Hold the bow longer for a stronger shot.,तेज़ बाण के लिए धनुष देर तक खींचे रखें।
+Dodge just before an enemy strikes.,शत्रु के वार से ठीक पहले बचें।
+Follow the golden marker to your next goal.,अगले लक्ष्य के लिए सुनहरे निशान के पीछे जाएँ।
+Stamina returns quickly when you stop running.,दौड़ना रोकने पर दम जल्दी लौटता है।
+Aim for the head to do double damage.,दोगुनी चोट के लिए सिर पर निशाना लगाएँ।
+Narrator,कथावाचक
+Rama,राम
+Sita,सीता
+Lakshmana,लक्ष्मण
+King Dasharatha,राजा दशरथ
+Kaikeyi,कैकेयी
+Bharata,भरत
+Sumantra,सुमंत्र
+Flower seller,फूल वाली
+Merchant,व्यापारी
+Temple sage,मंदिर के ऋषि
+City guard,नगर रक्षक
+Guha,गुह
+Sage,ऋषि
+Viradha,विराध
+Agastya,अगस्त्य
+Hanuman,हनुमान
+Ravana,रावण
+The Kingdom of Ayodhya,अयोध्या का राज्य
+The Fourteen Years of Exile,चौदह वर्ष का वनवास
+The Abduction of Sita,सीता हरण
+Meeting Hanuman and Sugriva,हनुमान और सुग्रीव से भेंट
+Hanuman's Journey to Lanka,हनुमान की लंका यात्रा
+The Construction of Ram Setu,राम सेतु का निर्माण
+The Great War of Lanka,लंका का महायुद्ध
+Return to Ayodhya,अयोध्या वापसी
+Morning in Ayodhya,अयोध्या की सुबह
+Training with Lakshmana,लक्ष्मण के साथ अभ्यास
+Voices of the people,प्रजा की आवाज़
+Preparing the coronation,राजतिलक की तैयारी
+Kaikeyi's two boons,कैकेयी के दो वरदान
+Leaving Ayodhya,अयोध्या से विदा
+Crossing the Ganga,गंगा पार
+A home at Chitrakoot,चित्रकूट में घर
+Bharata's request,भरत की विनती
+Protect the ashram,आश्रम की रक्षा
+The blessing of Agastya,अगस्त्य का आशीर्वाद
+Walk up the main road to the palace,मुख्य मार्ग से महल तक जाएँ
+Go to the training ground in the east,पूर्व में अभ्यास भूमि तक जाएँ
+Hit the targets,निशानों पर बाण चलाएँ
+Speak with the flower seller,फूल वाली से बात करें
+Speak with the merchant in the market,बाज़ार में व्यापारी से बात करें
+Speak with the sage at the temple,मंदिर में ऋषि से बात करें
+Speak with the guard at the city gate,नगर द्वार पर रक्षक से बात करें
+Collect the flower baskets,फूलों की टोकरियाँ इकट्ठी करें
+Collect the pots of Sarayu water,सरयू जल के घड़े इकट्ठे करें
+Bring everything to the palace,सब कुछ महल ले जाएँ
+Speak with Sita,सीता से बात करें
+Leave through the city gate,नगर द्वार से बाहर जाएँ
+Find Guha by the river,नदी के पास गुह को ढूँढें
+Walk to the clearing,खुले मैदान तक जाएँ
+Collect firewood,लकड़ियाँ इकट्ठी करें
+Collect leaves for the roof,छत के लिए पत्ते इकट्ठे करें
+Fill the pot at the stream,झरने से घड़ा भरें
+Return to the clearing,मैदान में लौटें
+Go to the ashram,आश्रम जाएँ
+Defeat the demons,राक्षसों को हराएँ
+Follow the path to the dark rocks,काली चट्टानों तक के मार्ग पर चलें
+Defeat Viradha,विराध को हराएँ
+Meet the sage Agastya,ऋषि अगस्त्य से मिलें
+Light the four lamps with the Agni arrow,अग्नि बाण से चारों दीप जलाएँ
+"Story: based on the Valmiki Ramayana
+
+Title picture: supplied by the project owner
+Game, costumes, buildings, music and sounds: made for this project
+
+Voices: made with Kokoro (Apache License 2.0)
+
+Bodies, faces, skin and hair: MakeHuman / MPFB community (CC0)
+Plants, rocks, bark, ground and stone scans: Poly Haven (CC0)
+
+Movement animations: Universal Animation Library by Quaternius (CC0)
+Bow and namaste animations: made for this project
+
+Fonts: Yatra One and Mukta (SIL Open Font License)
+Engine: Godot Engine (MIT License)","कथा: वाल्मीकि रामायण पर आधारित
+
+मुख्य पृष्ठ का चित्र: परियोजना के स्वामी द्वारा दिया गया
+खेल, वेशभूषा, भवन, संगीत और ध्वनियाँ: इसी परियोजना के लिए बनाई गईं
+
+आवाज़ें: Kokoro से बनाई गईं (Apache License 2.0)
+
+शरीर, चेहरे, त्वचा और बाल: MakeHuman / MPFB समुदाय (CC0)
+पेड़-पौधे, चट्टानें, छाल, ज़मीन और पत्थर: Poly Haven (CC0)
+
+चलने-फिरने के एनिमेशन: Universal Animation Library, Quaternius (CC0)
+धनुष और नमस्ते के एनिमेशन: इसी परियोजना के लिए
+
+फ़ॉन्ट: Yatra One और Mukta (SIL Open Font License)
+इंजन: Godot Engine (MIT License)"
+रामायण,वाल्मीकि कृत
+Speak with the great bird,उस विशाल पक्षी से बात करें
+Collect lotus flowers by the river,नदी के किनारे से कमल के फूल इकट्ठे करें
+Bring the flowers to the hut,फूल कुटिया तक ले जाएँ
+Go to the clearing in the west,पश्चिम के मैदान में जाएँ
+Defeat the fourteen demons,चौदह राक्षसों को हराएँ
+Defeat Khara,खर को हराएँ
+Follow the golden deer,सोने के हिरण का पीछा करें
+Stop the deer with an arrow,बाण से हिरण को रोकें
+Run back to the hut,कुटिया की ओर दौड़ें
+Follow the signs in the forest,वन में मिले निशानों के पीछे जाएँ
+Go to Jatayu,जटायु के पास जाएँ
+Collect wood for Jatayu's last rites,जटायु के अंतिम संस्कार के लिए लकड़ी लाएँ
+Return to Jatayu,जटायु के पास लौटें
+Walk on through the dark forest,अँधेरे वन में आगे बढ़ें
+Defeat Kabandha,कबंध को हराएँ
+Walk to lake Pampa,पंपा सरोवर तक जाएँ
+Speak with Shabari,शबरी से बात करें
+Accept the fruit,फल स्वीकार करें
+Take the path to Rishyamukha,ऋष्यमूक के मार्ग पर जाएँ
+Life at Panchavati,पंचवटी का जीवन
+Khara's army,खर की सेना
+The golden deer,सोने का हिरण
+The false sage,कपटी संन्यासी
+The empty hut,सूनी कुटिया
+Kabandha,कबंध
+Shabari's welcome,शबरी का प्रेम
+Jatayu,जटायु
+Shurpanakha,शूर्पणखा
+Khara,खर
+Maricha,मारीच
+Wandering sage,संन्यासी
+Shabari,शबरी
+Take the lotus,कमल लें
+Look at the flowers,फूल देखें
+Look at the feathers,पंख देखें
+Look at the broken chariot,टूटा हुआ रथ देखें
+Pick up wood,लकड़ी उठाएँ
+A visitor on the hill,पर्वत का अतिथि
+Sita's jewels,सीता के गहने
+"One arrow, seven trees","एक बाण, सात वृक्ष"
+Vali and Sugriva,बाली और सुग्रीव
+The fall of Vali,बाली का अंत
+After the rains,वर्षा के बाद
+The ring,अँगूठी
+Meet the young monk who comes down from the hill.,पर्वत से उतरकर आए युवा साधु से मिलिए।
+"Become the friend of Sugriva, and find the jewels of Sita.","सुग्रीव से मित्रता कीजिए, और सीता के गहने खोजिए।"
+Show Sugriva your strength.,सुग्रीव को अपना बल दिखाइए।
+"Two brothers, as alike as a face and its mirror.","दो भाई, जैसे चेहरा और उसका दर्पण।"
+"Know your friend by his garland, and stop Vali.","माला से अपने मित्र को पहचानिए, और बाली को रोकिए।"
+"Remind Sugriva of his promise, and meet his captains.","सुग्रीव को उनका वचन याद दिलाइए, और उनके सेनापतियों से मिलिए।"
+Give Hanuman the ring for Sita.,सीता के लिए हनुमान को अँगूठी दीजिए।
+Walk to the foot of Rishyamukha,ऋष्यमूक पर्वत के नीचे जाइए
+Speak with the young monk,युवा साधु से बात कीजिए
+Speak with Sugriva,सुग्रीव से बात कीजिए
+Find Sita's jewels around the cave,गुफा के आसपास सीता के गहने खोजिए
+Go down to the seven sala trees,नीचे सात साल के पेड़ों के पास जाइए
+Throw away the bones of Dundubhi,दुंदुभि की हड्डियाँ दूर फेंकिए
+Send one arrow through the seven trees,एक बाण से सातों पेड़ों को भेदिए
+Go to Kishkindha,किष्किंधा जाइए
+Collect white gajapushpi flowers,सफेद गजपुष्पी के फूल इकट्ठे कीजिए
+Give the garland to Sugriva,सुग्रीव को माला दीजिए
+Stand beside the great tree,बड़े पेड़ के पास खड़े होइए
+Shoot Vali. Sugriva wears the garland.,बाली पर बाण चलाइए। माला सुग्रीव ने पहनी है।
+Speak with King Sugriva,राजा सुग्रीव से बात कीजिए
+Speak with Angada,अंगद से बात कीजिए
+Speak with Nila,नील से बात कीजिए
+Speak with old Jambavan,वृद्ध जाम्बवान से बात कीजिए
+Give the ring to Hanuman,हनुमान को अँगूठी दीजिए
+Take the jewels,गहने उठाइए
+Throw it away,दूर फेंकिए
+Pick the flowers,फूल तोड़िए
+Stand in line with all seven trees.,सातों पेड़ों की सीध में खड़े होइए।
+Draw the bow fully before you shoot.,बाण छोड़ने से पहले धनुष पूरा खींचिए।
+That is Sugriva! He wears the garland.,वह सुग्रीव हैं! माला उन्होंने पहनी है।
+Young monk,युवा साधु
+Sugriva,सुग्रीव
+Vali,बाली
+Angada,अंगद
+Nila,नील
+Jambavan,जाम्बवान
+Vanara,वानर

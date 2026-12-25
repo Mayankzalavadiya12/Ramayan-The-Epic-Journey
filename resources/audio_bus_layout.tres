@@ -1,0 +1,38 @@
+[gd_resource type="AudioBusLayout" format=3]
+
+[sub_resource type="AudioEffectCompressor" id="duck"]
+resource_name = "Quieter while someone speaks"
+threshold = -34.0
+ratio = 5.0
+attack_us = 2000.0
+release_ms = 700.0
+sidechain = &"Voice"
+
+[sub_resource type="AudioEffectSpectrumAnalyzer" id="lips"]
+resource_name = "Moves the lips"
+buffer_length = 0.2
+fft_size = 1
+
+[resource]
+bus/1/name = &"Music"
+bus/1/solo = false
+bus/1/mute = false
+bus/1/bypass_fx = false
+bus/1/volume_db = 0.0
+bus/1/send = &"Master"
+bus/1/effect/0/effect = SubResource("duck")
+bus/1/effect/0/enabled = true
+bus/2/name = &"Effects"
+bus/2/solo = false
+bus/2/mute = false
+bus/2/bypass_fx = false
+bus/2/volume_db = 0.0
+bus/2/send = &"Master"
+bus/3/name = &"Voice"
+bus/3/solo = false
+bus/3/mute = false
+bus/3/bypass_fx = false
+bus/3/volume_db = 0.0
+bus/3/send = &"Master"
+bus/3/effect/0/effect = SubResource("lips")
+bus/3/effect/0/enabled = true

@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/surface.gdshader" id="1_n0ta4"]
+[ext_resource type="Texture2D" path="res://assets/textures/real_bricks_albedo.jpg" id="2_io0e1"]
+[ext_resource type="Texture2D" path="res://assets/textures/real_bricks_normal.jpg" id="3_nsisv"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_n0ta4")
+shader_parameter/albedo_map = ExtResource("2_io0e1")
+shader_parameter/normal_map = ExtResource("3_nsisv")
+shader_parameter/scale = 0.34
+shader_parameter/roughness = 0.85
+shader_parameter/normal_strength = 0.9
+shader_parameter/tint = null
+shader_parameter/brightness = 1.05
+shader_parameter/moss = 0.0

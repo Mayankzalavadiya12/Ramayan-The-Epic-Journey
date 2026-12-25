@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dnrd1roiwps3h"]
+
+[ext_resource type="Shader" uid="uid://bsjhqcks1rl3b" path="res://shaders/foliage.gdshader" id="1_7u4oc"]
+[ext_resource type="Texture2D" uid="uid://baujiklyk8whm" path="res://assets/textures/leaf_flower.png" id="2_do7bm"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_7u4oc")
+shader_parameter/albedo_map = ExtResource("2_do7bm")
+shader_parameter/cut = 0.42
+shader_parameter/wind = 0.1
+shader_parameter/wind_speed = 1.3
+shader_parameter/translucency = 0.3
+shader_parameter/tint = Color(1.35, 1.4, 1.2, 1)
+shader_parameter/fade_start = 0.0
+shader_parameter/fade_end = 0.0

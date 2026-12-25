@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ChapterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="1_et6qh"]
+[ext_resource type="Resource" path="res://resources/missions/ch8_m01.tres" id="2_4yv3d"]
+[ext_resource type="Resource" path="res://resources/missions/ch8_m02.tres" id="3_5038t"]
+[ext_resource type="Resource" path="res://resources/missions/ch8_m03.tres" id="4_u28qt"]
+[ext_resource type="Resource" path="res://resources/missions/ch8_m04.tres" id="5_xtlsr"]
+[ext_resource type="Resource" path="res://resources/missions/ch8_m05.tres" id="6_dollq"]
+[ext_resource type="Script" path="res://scripts/resources/chapter_data.gd" id="7_sda7u"]
+
+[resource]
+script = ExtResource("7_sda7u")
+number = 8
+title = "Return to Ayodhya"
+place = "Ayodhya"
+summary = "Lamps, joy and the coronation."
+accent = Color(0.8784314, 0.6901961, 0.2509804, 1)
+missions = Array[ExtResource("1_et6qh")]([ExtResource("2_4yv3d"), ExtResource("3_5038t"), ExtResource("4_u28qt"), ExtResource("5_xtlsr"), ExtResource("6_dollq")])

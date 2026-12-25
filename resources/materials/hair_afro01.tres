@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/hair.gdshader" id="1_0t71a"]
+[ext_resource type="Texture2D" path="res://assets/textures/characters/hair_afro01.png" id="2_bae7o"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_0t71a")
+shader_parameter/albedo_map = ExtResource("2_bae7o")
+shader_parameter/cut = null
+shader_parameter/brightness = null

@@ -1,0 +1,115 @@
+class_name Level
+extends Node3D
+## Base for every chapter level.
+##
+## A level needs: a Player, a Marker3D called "Spawn", and optional markers
+## called "Spawn_<mission id>". Add a marker to the group "teleport" to move the
+## player there whenever that mission starts, not only after loading.
+
+@export var chapter := 1
+@export var ambience := "ambience_forest"
+@export var sun: DirectionalLight3D
+
+@onready var player: Player = $Player
+@onready var cinematics: CinematicPlayer = $CinematicPlayer
+
+var _started := false
+
+func _ready() -> void:
+	EventBus.mission_started.connect(_on_mission_started)
+	EventBus.objective_changed.connect(_on_objective_changed)
+	EventBus.player_defeated.connect(_on_player_defeated)
+	EventBus.chapter_completed.connect(_on_chapter_completed)
+	SettingsManager.changed.connect(_apply_quality)
+	_apply_quality()
+	AudioManager.ambience(ambience)
+	AudioManager.music("music_calm")
+	GameManager.state = GameManager.State.PLAYING
+	if SaveManager.data.is_empty(): # The scene was started directly from the editor.
+		SaveManager.new_game()
+		SaveManager.data["mission"] = GameManager.chapter(chapter).missions[0].id
+	var mission := GameManager.find_mission(SaveManager.data["mission"])
+	if mission == null or mission.chapter != chapter:
+		mission = GameManager.chapter(chapter).missions[0]
+	player.place(_spawn(mission.id).global_transform)
+	var data := GameManager.chapter(chapter)
+	if data.film and mission == data.missions[0] and not SaveManager.has_seen_film(chapter):
+		SaveManager.mark_film(chapter)
+		GameManager.state = GameManager.State.CINEMATIC
+		MissionManager.before_intro = cinematics.play.bind(data.film, true)
+	MissionManager.start.call_deferred(mission.id)
+
+func _spawn(id: String) -> Marker3D:
+	var marker := get_node_or_null("Spawn_" + id) as Marker3D
+	return marker if marker else $Spawn as Marker3D
+
+func _on_mission_started(mission: MissionData) -> void:
+	player.set_outfit(mission.outfit)
+	player.health.heal(999.0)
+	player.energy.value = player.energy.maximum
+	var marker := _spawn(mission.id)
+	if _started and marker.is_in_group("teleport"):
+		SceneLoader.blink(func() -> void: player.place(marker.global_transform))
+	_started = true
+	if mission.cinematic and mission.objectives[0].kind == ObjectiveData.Kind.WATCH:
+		await get_tree().create_timer(0.7).timeout
+		await _play_film(mission)
+
+## The film of a mission can also be a later step.
+func _on_objective_changed(goal: ObjectiveData, _count: int) -> void:
+	if goal.kind == ObjectiveData.Kind.WATCH and MissionManager.objective_index > 0:
+		await _play_film(MissionManager.mission)
+
+func _play_film(mission: MissionData) -> void:
+	await cinematics.play(mission.cinematic)
+	EventBus.progress.emit(&"watch", StringName(mission.id))
+
+func _on_player_defeated() -> void:
+	await get_tree().create_timer(2.4).timeout
+	GameManager.restart_checkpoint()
+
+func _on_chapter_completed(_data: ChapterData) -> void:
+	AudioManager.music("music_calm")
+
+## Where the current objective is, for the marker and the small map.
+func goals() -> Array[Vector3]:
+	var result: Array[Vector3] = []
+	var goal := MissionManager.objective()
+	if goal == null:
+		return result
+	match goal.kind:
+		ObjectiveData.Kind.DEFEAT:
+			for enemy: Node3D in get_tree().get_nodes_in_group("enemy"):
+				result.append(enemy.global_position + Vector3.UP * 2.0)
+		ObjectiveData.Kind.CHASE:
+			for animal: Node3D in get_tree().get_nodes_in_group("deer"):
+				if animal.is_visible_in_tree():
+					result.append(animal.global_position + Vector3.UP * 2.0)
+		ObjectiveData.Kind.HIT, ObjectiveData.Kind.LIGHT:
+			for target: Node3D in get_tree().get_nodes_in_group("target"):
+				if target.is_visible_in_tree():
+					result.append(target.global_position + Vector3.UP * 2.2)
+		_:
+			_collect_goals(self, goal, result)
+	return result
+
+func _collect_goals(node: Node, goal: ObjectiveData, result: Array[Vector3]) -> void:
+	for child in node.get_children():
+		if child is LocationTrigger and goal.kind == ObjectiveData.Kind.REACH and child.location_id == goal.target_id:
+			result.append(child.global_position + Vector3.UP * 1.6)
+		elif child is Collectible and goal.kind == ObjectiveData.Kind.COLLECT and child.enabled \
+				and child.is_visible_in_tree() and child.item_id == goal.target_id:
+			result.append(child.global_position + Vector3.UP * 1.0)
+		elif child is Npc and goal.kind == ObjectiveData.Kind.TALK and child.npc_id == goal.target_id and child.is_visible_in_tree():
+			result.append(child.global_position + Vector3.UP * 2.2)
+		elif child is MissionContent or child.name in [&"Places", &"People"]:
+			_collect_goals(child, goal, result)
+
+func _apply_quality() -> void:
+	for grass: MultiMeshInstance3D in get_tree().get_nodes_in_group("grass"):
+		grass.multimesh.visible_instance_count = int(grass.multimesh.instance_count * SettingsManager.grass_density())
+	for plants: MultiMeshInstance3D in get_tree().get_nodes_in_group("plants"):
+		plants.multimesh.visible_instance_count = ceili(plants.multimesh.instance_count * clampf(SettingsManager.grass_density() + 0.25, 0.4, 1.0))
+	if sun:
+		sun.directional_shadow_max_distance = SettingsManager.shadow_distance()
+		sun.shadow_enabled = true

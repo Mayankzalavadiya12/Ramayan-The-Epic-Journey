@@ -1,0 +1,251 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_3p2ak"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_m6ta0"]
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="3_6jws6"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="4_73vsp"]
+
+[sub_resource type="Resource" id="Resource_piqbs"]
+script = ExtResource("2_m6ta0")
+from = Vector3(9, 4.2, 48)
+to = Vector3(6, 3, 45)
+look_from = Vector3(0, 1.2, 33)
+look_to = Vector3(0, 1.3, 34)
+fov = 46.0
+speaker = "Narrator"
+text = "Far away, at the hut, the false cry reached Sita."
+voice = "ch3_m04_film_1"
+shade = Color(0.05, 0.02, 0.05, 0.22)
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_xfoxe"]
+script = ExtResource("2_m6ta0")
+from = Vector3(-1.7, 1.6, 36.4)
+to = Vector3(-1.4, 1.58, 36.1)
+look_from = Vector3(0.9, 1.48, 34.6)
+look_to = Vector3(0.9, 1.48, 34.6)
+fov = 28.0
+speaker = "Sita"
+text = "That was Rama's voice! Go to him, Lakshmana, quickly!"
+voice = "ch3_m04_film_2"
+shade = Color(0.05, 0.02, 0.05, 0.22)
+cues = PackedStringArray("turn SitaHut -78", "turn LakshmanaHut 102")
+
+[sub_resource type="Resource" id="Resource_baqln"]
+script = ExtResource("2_m6ta0")
+from = Vector3(1.5, 1.7, 36.7)
+to = Vector3(1.2, 1.7, 36.4)
+look_from = Vector3(-1.2, 1.58, 35)
+look_to = Vector3(-1.2, 1.58, 35)
+fov = 28.0
+speaker = "Lakshmana"
+text = "No one can defeat my brother. He told me not to leave you alone."
+voice = "ch3_m04_film_3"
+shade = Color(0.05, 0.02, 0.05, 0.22)
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_gwe87"]
+script = ExtResource("2_m6ta0")
+from = Vector3(-1, 1.55, 36.2)
+to = Vector3(-0.7, 1.55, 35.9)
+look_from = Vector3(0.9, 1.5, 34.6)
+look_to = Vector3(0.9, 1.5, 34.6)
+fov = 25.0
+speaker = "Sita"
+text = "Your brother is calling for help, and you only stand here? Then you do not love him!"
+voice = "ch3_m04_film_4"
+shade = Color(0.05, 0.02, 0.05, 0.22)
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_qtk6v"]
+script = ExtResource("2_m6ta0")
+from = Vector3(0.9, 1.65, 36.4)
+to = Vector3(0.6, 1.65, 36.2)
+look_from = Vector3(-1.2, 1.58, 35)
+look_to = Vector3(-1.2, 1.56, 35)
+fov = 27.0
+duration = 6.0
+speaker = "Lakshmana"
+text = "Your words wound me like arrows. I will go. May the gods of the forest protect you."
+voice = "ch3_m04_film_5"
+shade = Color(0.05, 0.02, 0.05, 0.22)
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_gv3a6"]
+script = ExtResource("2_m6ta0")
+from = Vector3(-3.4, 2.3, 33.4)
+to = Vector3(-2.6, 2, 33.6)
+look_from = Vector3(5, 1.1, 42)
+look_to = Vector3(3.4, 1.2, 38)
+fov = 46.0
+duration = 7.0
+speaker = "Narrator"
+text = "As soon as he was gone, a wandering sage came to the door."
+voice = "ch3_m04_film_6"
+shade = Color(0.05, 0.02, 0.05, 0.22)
+cues = PackedStringArray("move LakshmanaHut -16,0,50", "show SageRavana", "move SageRavana 13,0,49 3.4,0,37.4", "turn SitaHut 42")
+
+[sub_resource type="Resource" id="Resource_7lk3i"]
+script = ExtResource("2_m6ta0")
+from = Vector3(1.5, 1.6, 35.4)
+to = Vector3(1.7, 1.6, 35.6)
+look_from = Vector3(3.4, 1.55, 37.4)
+look_to = Vector3(3.4, 1.56, 37.4)
+fov = 29.0
+speaker = "Wandering sage"
+text = "Who are you, gentle lady, alone in this wild forest?"
+voice = "ch3_m04_film_7"
+shade = Color(0.05, 0.02, 0.05, 0.22)
+cues = PackedStringArray("hide LakshmanaHut", "turn SageRavana -138")
+
+[sub_resource type="Resource" id="Resource_8aryi"]
+script = ExtResource("2_m6ta0")
+from = Vector3(2.9, 1.65, 36.4)
+to = Vector3(2.7, 1.62, 36.2)
+look_from = Vector3(0.9, 1.48, 34.6)
+look_to = Vector3(0.9, 1.48, 34.6)
+fov = 28.0
+duration = 6.0
+speaker = "Sita"
+text = "I am Sita, daughter of King Janaka, and the wife of Rama. Rest here, holy one. My husband will return soon."
+voice = "ch3_m04_film_8"
+shade = Color(0.05, 0.02, 0.05, 0.22)
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_6p75i"]
+script = ExtResource("2_m6ta0")
+from = Vector3(0.5, 0.95, 36)
+to = Vector3(-0.3, 0.75, 35.7)
+look_from = Vector3(3.4, 1.75, 37.4)
+look_to = Vector3(3.4, 1.95, 37.4)
+fov = 52.0
+duration = 7.0
+speaker = "Ravana"
+text = "I am no sage. I am Ravana, king of Lanka! Forget Rama, and come with me!"
+voice = "ch3_m04_film_9"
+shade = Color(0.16, 0, 0.01, 0.4)
+sound = "thunder"
+cues = PackedStringArray("burst 3.4,1.4,37.4", "hide SageRavana", "show RavanaKing", "turn RavanaKing -138")
+
+[sub_resource type="Resource" id="Resource_gkbl3"]
+script = ExtResource("2_m6ta0")
+from = Vector3(2.6, 1.55, 36)
+to = Vector3(2.3, 1.55, 35.8)
+look_from = Vector3(0.9, 1.5, 34.6)
+look_to = Vector3(0.9, 1.5, 34.6)
+fov = 26.0
+duration = 6.0
+speaker = "Sita"
+text = "You are a jackal who wants a lioness! Rama's arrows will find you, even beyond the ocean!"
+voice = "ch3_m04_film_10"
+shade = Color(0.16, 0, 0.01, 0.4)
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_jybyh"]
+script = ExtResource("2_m6ta0")
+from = Vector3(-5, 1.8, 53)
+to = Vector3(-6, 1.7, 54)
+look_from = Vector3(5, 1.6, 43)
+look_to = Vector3(4, 18, 33)
+fov = 52.0
+duration = 7.0
+speaker = "Narrator"
+text = "But Ravana carried her away in his flying chariot, and rose into the sky."
+voice = "ch3_m04_film_11"
+shade = Color(0.05, 0.02, 0.05, 0.22)
+sound = "conch"
+cues = PackedStringArray("hide SitaHut", "hide RavanaKing", "show Chariot", "move Chariot 5.5,0.4,45 4,19,33")
+
+[sub_resource type="Resource" id="Resource_dbrrr"]
+script = ExtResource("2_m6ta0")
+from = Vector3(17.2, 32.3, -5.2)
+to = Vector3(5.2, 34.3, -35.2)
+look_from = Vector3(20.2, 31.6, -7.8)
+look_to = Vector3(8.2, 33.6, -37.8)
+fov = 40.0
+duration = 5.5
+speaker = "Sita"
+text = "Jatayu! Tell Rama! Ravana is taking me away!"
+voice = "ch3_m04_film_12"
+shade = Color(0.05, 0.02, 0.05, 0.22)
+cues = PackedStringArray("move Chariot 20,30,-8 8,32,-38")
+
+[sub_resource type="Resource" id="Resource_gxcjb"]
+script = ExtResource("2_m6ta0")
+from = Vector3(6, 33, -52)
+to = Vector3(2, 34.5, -56)
+look_from = Vector3(-14, 38, -66)
+look_to = Vector3(-6, 36, -64)
+duration = 6.0
+speaker = "Jatayu"
+text = "Stop, Ravana! While I live, you shall not take her!"
+voice = "ch3_m04_film_13"
+shade = Color(0.05, 0.02, 0.05, 0.22)
+sound = "wings"
+cues = PackedStringArray("show JatayuSky", "clip JatayuSky Fly 1.2", "move JatayuSky -34,44,-78 -6,35.5,-64", "move Chariot 10,33,-46 8,33.5,-58")
+
+[sub_resource type="Resource" id="Resource_vmxqy"]
+script = ExtResource("2_m6ta0")
+from = Vector3(-3, 35.5, -49)
+to = Vector3(16, 37, -50)
+look_from = Vector3(6, 34.6, -60)
+look_to = Vector3(4, 34.6, -62)
+duration = 6.5
+speaker = "Narrator"
+text = "The old bird broke the chariot, and fought with all his strength."
+voice = "ch3_m04_film_14"
+shade = Color(0.16, 0, 0.01, 0.4)
+sound = "thunder"
+cues = PackedStringArray("clip JatayuSky Attack 1.3", "move JatayuSky 4.6,35.6,-62.4 4.2,35.0,-61.6", "turn JatayuSky 40", "move Chariot 7,33.4,-59 6,32.6,-60", "burst 6,34,-60")
+
+[sub_resource type="Resource" id="Resource_h1l5d"]
+script = ExtResource("2_m6ta0")
+from = Vector3(-34, 3.2, -33)
+to = Vector3(-37, 2.2, -37)
+look_from = Vector3(-30, 24, -52)
+look_to = Vector3(-44, 1, -46)
+fov = 52.0
+duration = 6.5
+speaker = "Narrator"
+text = "But Ravana's sword cut his wings, and Jatayu fell to the earth."
+voice = "ch3_m04_film_15"
+shade = Color(0.02, 0.01, 0.05, 0.4)
+sound = "hurt"
+cues = PackedStringArray("hide Chariot", "clip JatayuSky Fallen", "move JatayuSky -26,34,-54 -46,0.3,-46")
+
+[sub_resource type="Resource" id="Resource_dhf12"]
+script = ExtResource("2_m6ta0")
+from = Vector3(0, 46, -70)
+to = Vector3(0, 47, -72)
+look_from = Vector3(0, 45.6, -84)
+look_to = Vector3(1, 49, -118)
+fov = 46.0
+duration = 7.0
+speaker = "Narrator"
+text = "And Ravana carried Sita across the southern sky, towards Lanka."
+voice = "ch3_m04_film_16"
+shade = Color(0.05, 0, 0.03, 0.42)
+cues = PackedStringArray("hide JatayuSky", "show RavanaFlight", "move RavanaFlight 1.5,44.6,-80 2.6,49.5,-118")
+
+[sub_resource type="Resource" id="Resource_is5jh"]
+script = ExtResource("1_3p2ak")
+shots = Array[ExtResource("2_m6ta0")]([SubResource("Resource_piqbs"), SubResource("Resource_xfoxe"), SubResource("Resource_baqln"), SubResource("Resource_gwe87"), SubResource("Resource_qtk6v"), SubResource("Resource_gv3a6"), SubResource("Resource_7lk3i"), SubResource("Resource_8aryi"), SubResource("Resource_6p75i"), SubResource("Resource_gkbl3"), SubResource("Resource_jybyh"), SubResource("Resource_dbrrr"), SubResource("Resource_gxcjb"), SubResource("Resource_vmxqy"), SubResource("Resource_h1l5d"), SubResource("Resource_dhf12")])
+music = "music_sorrow"
+
+[sub_resource type="Resource" id="Resource_556r2"]
+script = ExtResource("3_6jws6")
+kind = 6
+target_id = &"ch3_m04"
+after = PackedStringArray()
+
+[resource]
+script = ExtResource("4_73vsp")
+id = "ch3_m04"
+title = "The false sage"
+chapter = 3
+summary = "Story scene."
+outfit = "exile"
+objectives = Array[ExtResource("3_6jws6")]([SubResource("Resource_556r2")])
+intro = PackedStringArray()
+cinematic = SubResource("Resource_is5jh")
+quiet = true

@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dhqv4hi0afwft"]
+
+[ext_resource type="Shader" uid="uid://bsjhqcks1rl3b" path="res://shaders/foliage.gdshader" id="1_f04ou"]
+[ext_resource type="Texture2D" uid="uid://tf250j5626qp" path="res://assets/textures/grass_blades.png" id="2_1hadm"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_f04ou")
+shader_parameter/albedo_map = ExtResource("2_1hadm")
+shader_parameter/cut = 0.35
+shader_parameter/wind = 0.13
+shader_parameter/wind_speed = 1.8
+shader_parameter/translucency = 0.3
+shader_parameter/tint = Color(0.86, 0.92, 0.55, 1)
+shader_parameter/fade_start = 24.0
+shader_parameter/fade_end = 38.0

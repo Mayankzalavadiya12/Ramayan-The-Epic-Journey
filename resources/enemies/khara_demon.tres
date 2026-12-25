@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/demon.glb" id="1_218q1"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="2_7st3p"]
+[ext_resource type="PackedScene" path="res://assets/environments/mace.glb" id="3_do2aa"]
+
+[resource]
+script = ExtResource("2_7st3p")
+id = &"khara_demon"
+model = ExtResource("1_218q1")
+weapon = ExtResource("3_do2aa")
+scale = 1.04
+health = 48.0
+damage = 9.0
+walk_speed = 1.5
+run_speed = 4.0
+sight = 60.0
+attack_cooldown = 2.1

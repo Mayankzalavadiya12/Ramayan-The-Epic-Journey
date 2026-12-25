@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://w0rlq58o7wkd"]
+
+[ext_resource type="Shader" uid="uid://bn8mflbbbqawy" path="res://shaders/scan.gdshader" id="1_kt2gv"]
+[ext_resource type="Texture2D" uid="uid://b6clnk36d8ord" path="res://assets/textures/stump.jpg" id="2_lnear"]
+[ext_resource type="Texture2D" uid="uid://djryh7dkq6n8t" path="res://assets/textures/stump_normal.jpg" id="3_stega"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_kt2gv")
+shader_parameter/albedo_map = ExtResource("2_lnear")
+shader_parameter/normal_map = ExtResource("3_stega")
+shader_parameter/tint = Color(1, 1, 1, 1)

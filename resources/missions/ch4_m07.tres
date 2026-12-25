@@ -1,0 +1,89 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_rnmxa"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_06hhu"]
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="3_g5yfy"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="4_ulrxu"]
+
+[sub_resource type="Resource" id="Resource_51hie"]
+script = ExtResource("2_06hhu")
+from = Vector3(18.3, 2.05, -70.55)
+to = Vector3(18.22, 2.02, -70.75)
+look_from = Vector3(18, 1.94, -71.4)
+look_to = Vector3(18, 1.94, -71.4)
+fov = 24.0
+duration = 6.0
+speaker = "Narrator"
+text = "It was only a small ring. But it carried all the hope of Rama."
+voice = "ch4_m07_film_1"
+cues = PackedStringArray("show RingShown")
+
+[sub_resource type="Resource" id="Resource_ik7yl"]
+script = ExtResource("2_06hhu")
+from = Vector3(16, 3, -52)
+to = Vector3(16, 2.2, -54.5)
+look_from = Vector3(16, 1.5, -70)
+look_to = Vector3(16, 1.4, -68)
+fov = 64.0
+duration = 7.0
+speaker = "Narrator"
+text = "The great army went out in four directions, and the earth shook under their feet."
+voice = "ch4_m07_film_2"
+sound = "wings"
+cues = PackedStringArray("show ArmyEast", "show ArmyWest", "show ArmySouth", "hide RingShown", "hide HanumanRing", "move ArmyEast 23,.5,-73 35,.5,-59", "move ArmyWest 9,.5,-73 -3,.5,-58", "move ArmySouth 16,.5,-76 16,.5,-65")
+
+[sub_resource type="Resource" id="Resource_p4ghw"]
+script = ExtResource("2_06hhu")
+from = Vector3(19.6, 1.7, -56.9)
+to = Vector3(19.4, 1.7, -57.2)
+look_from = Vector3(18, 1.81, -60)
+look_to = Vector3(18, 1.81, -60)
+fov = 38.0
+duration = 4.0
+speaker = "Hanuman"
+text = "Victory to Rama!"
+voice = "ch4_m07_film_3"
+sound = "roar"
+cues = PackedStringArray("show HanumanLeads")
+
+[sub_resource type="Resource" id="Resource_chn8s"]
+script = ExtResource("2_06hhu")
+from = Vector3(14, 1.8, -54)
+to = Vector3(14, 2, -54)
+look_from = Vector3(18, 2.43, -60)
+look_to = Vector3(32, 14.83, -79)
+fov = 42.0
+duration = 7.0
+speaker = "Narrator"
+text = "And Hanuman turned to the south, towards the great ocean. Beyond it, in Lanka, Sita was waiting."
+voice = "ch4_m07_film_4"
+sound = "wings"
+cues = PackedStringArray("hide HanumanLeads", "show HanumanFlies", "burst 18,.8,-60", "move HanumanFlies 18,.6,-60 34,17,-82")
+
+[sub_resource type="Resource" id="Resource_07o55"]
+script = ExtResource("1_rnmxa")
+shots = Array[ExtResource("2_06hhu")]([SubResource("Resource_51hie"), SubResource("Resource_ik7yl"), SubResource("Resource_p4ghw"), SubResource("Resource_chn8s")])
+
+[sub_resource type="Resource" id="Resource_cmakv"]
+script = ExtResource("3_g5yfy")
+text = "Give the ring to Hanuman"
+kind = 3
+target_id = &"hanuman"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_1fbwv"]
+script = ExtResource("3_g5yfy")
+kind = 6
+target_id = &"ch4_m07"
+after = PackedStringArray()
+
+[resource]
+script = ExtResource("4_ulrxu")
+id = "ch4_m07"
+title = "The ring"
+chapter = 4
+summary = "Give Hanuman the ring for Sita."
+outfit = "exile"
+objectives = Array[ExtResource("3_g5yfy")]([SubResource("Resource_cmakv"), SubResource("Resource_1fbwv")])
+intro = PackedStringArray("Sugriva|Hear me, vanaras! Go to the east, the west, the north and the south. Find Sita, and come back within one month!|ch4_m07_intro_1")
+cinematic = SubResource("Resource_07o55")

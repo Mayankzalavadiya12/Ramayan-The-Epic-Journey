@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dgweiogqe0gx4"]
+
+[ext_resource type="Shader" uid="uid://cdq26wb1vpje4" path="res://shaders/textile.gdshader" id="1_cyadv"]
+[ext_resource type="Texture2D" uid="uid://br0t6wg3srljd" path="res://assets/textures/characters/silk_normal.png" id="2_jquor"]
+[ext_resource type="Texture2D" uid="uid://dn76oxta5eo2m" path="res://assets/textures/characters/silk.png" id="3_u84qe"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_cyadv")
+shader_parameter/pattern_map = ExtResource("3_u84qe")
+shader_parameter/normal_map = ExtResource("2_jquor")
+shader_parameter/gold_color = Color(0.93, 0.7, 0.3, 1)
+shader_parameter/all_gold = 0.0
+shader_parameter/depth = 0.8
+shader_parameter/roughness = 0.5
+shader_parameter/gold_roughness = 0.34
+shader_parameter/sheen = 0.3

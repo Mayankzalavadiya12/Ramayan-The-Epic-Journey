@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_pou58"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_7bkbh"]
+
+[resource]
+script = ExtResource("2_7bkbh")
+id = "ch7_m06"
+title = "Rama and Ravana"
+chapter = 7
+summary = "The final battle."
+outfit = "exile"
+intro = PackedStringArray()

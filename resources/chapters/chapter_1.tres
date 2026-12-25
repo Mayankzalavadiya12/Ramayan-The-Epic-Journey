@@ -1,0 +1,93 @@
+[gd_resource type="Resource" script_class="ChapterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_rx4h6"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_7vchd"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="3_6kutu"]
+[ext_resource type="Resource" path="res://resources/missions/ch1_m01.tres" id="4_t1on5"]
+[ext_resource type="Resource" path="res://resources/missions/ch1_m02.tres" id="5_8yu8u"]
+[ext_resource type="Resource" path="res://resources/missions/ch1_m03.tres" id="6_7baed"]
+[ext_resource type="Resource" path="res://resources/missions/ch1_m04.tres" id="7_wmcqj"]
+[ext_resource type="Resource" path="res://resources/missions/ch1_m05.tres" id="8_e4k1w"]
+[ext_resource type="Resource" path="res://resources/missions/ch1_m06.tres" id="9_vbgr7"]
+[ext_resource type="Script" path="res://scripts/resources/chapter_data.gd" id="10_015n7"]
+
+[sub_resource type="Resource" id="Resource_8sisy"]
+script = ExtResource("2_7vchd")
+from = Vector3(34, 24, 110)
+to = Vector3(12, 13, 84)
+look_from = Vector3(0, 6, -20)
+look_to = Vector3(0, 7, -50)
+duration = 7.0
+speaker = "Narrator"
+text = "Long ago, in the land of Kosala, stood Ayodhya, the city that no enemy could conquer."
+voice = "ch1_film_1"
+sound = "conch"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_fwn1w"]
+script = ExtResource("2_7vchd")
+from = Vector3(-1.5, 2, 57)
+to = Vector3(-1, 1.9, 46)
+look_from = Vector3(-7, 1.4, 44)
+look_to = Vector3(4, 2.5, 20)
+duration = 7.0
+speaker = "Narrator"
+text = "King Dasharatha ruled it with justice, and his four sons were the joy of the people."
+voice = "ch1_film_2"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_wftpo"]
+script = ExtResource("2_7vchd")
+from = Vector3(0, 5, 20)
+to = Vector3(0, 7, 18)
+look_from = Vector3(-30, 50, -90)
+look_to = Vector3(-10, 68, -90)
+duration = 7.0
+speaker = "Narrator"
+text = "But far across the ocean, in Lanka, the demon king Ravana grew proud and cruel. Even the gods feared him."
+voice = "ch1_film_3"
+shade = Color(0.07, 0.01, 0.03, 0.62)
+sound = "thunder"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_2f6ke"]
+script = ExtResource("2_7vchd")
+from = Vector3(0, 7, 18)
+to = Vector3(0, 8, 14)
+look_from = Vector3(-10, 68, -90)
+look_to = Vector3(24, 84, -90)
+duration = 6.0
+speaker = "Ravana"
+text = "Gods, demons and spirits, none of them can kill me. And men? Men are only grass under my feet!"
+voice = "ch1_film_4"
+shade = Color(0.22, 0, 0, 0.74)
+sound = "thunder"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_88gu5"]
+script = ExtResource("2_7vchd")
+from = Vector3(2.3, 1.5, 57.6)
+to = Vector3(0.7, 1.62, 60)
+look_from = Vector3(0, 1.3, 62)
+look_to = Vector3(0, 1.56, 62)
+fov = 40.0
+duration = 7.0
+speaker = "Narrator"
+text = "He had forgotten only one thing: to fear a man. This is the story of that man. This is the story of Rama."
+voice = "ch1_film_5"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_vgw5f"]
+script = ExtResource("1_rx4h6")
+shots = Array[ExtResource("2_7vchd")]([SubResource("Resource_8sisy"), SubResource("Resource_fwn1w"), SubResource("Resource_wftpo"), SubResource("Resource_2f6ke"), SubResource("Resource_88gu5")])
+show_party = true
+
+[resource]
+script = ExtResource("10_015n7")
+title = "The Kingdom of Ayodhya"
+place = "Ayodhya"
+summary = "Learn to walk, shoot and serve the people before the exile."
+accent = Color(0.8509804, 0.58431375, 0.18039216, 1)
+level_scene = "res://scenes/levels/chapter_1_ayodhya.tscn"
+film = SubResource("Resource_vgw5f")
+missions = Array[ExtResource("3_6kutu")]([ExtResource("4_t1on5"), ExtResource("5_8yu8u"), ExtResource("6_7baed"), ExtResource("7_wmcqj"), ExtResource("8_e4k1w"), ExtResource("9_vbgr7")])

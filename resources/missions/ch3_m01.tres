@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_xs2l7"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_uomr7"]
+
+[sub_resource type="Resource" id="Resource_8iy2r"]
+script = ExtResource("1_xs2l7")
+text = "Speak with the great bird"
+kind = 3
+target_id = &"jatayu"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_qy7no"]
+script = ExtResource("1_xs2l7")
+text = "Collect lotus flowers by the river"
+kind = 2
+target_id = &"lotus"
+count = 4
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_37amu"]
+script = ExtResource("1_xs2l7")
+text = "Bring the flowers to the hut"
+target_id = &"panchavati_hut"
+after = PackedStringArray("Sita|They are more beautiful than all the jewels of Ayodhya.|ch3_m01_step3_1", "Rama|Then I ask for nothing more in this world.|ch3_m01_step3_2")
+
+[resource]
+script = ExtResource("2_uomr7")
+id = "ch3_m01"
+title = "Life at Panchavati"
+chapter = 3
+summary = "Meet Jatayu and bring lotus flowers for Sita."
+outfit = "exile"
+objectives = Array[ExtResource("1_xs2l7")]([SubResource("Resource_8iy2r"), SubResource("Resource_qy7no"), SubResource("Resource_37amu")])
+intro = PackedStringArray("Sita|Look, the river is full of lotus flowers! I could stay here for ever.|ch3_m01_intro_1", "Lakshmana|Careful, brother. Something very large is sitting near that rock.|ch3_m01_intro_2")

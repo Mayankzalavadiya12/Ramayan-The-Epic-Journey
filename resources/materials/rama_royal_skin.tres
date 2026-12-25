@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://vl6441figmb7"]
+
+[ext_resource type="Shader" uid="uid://d27uuqx1ssjc8" path="res://shaders/skin.gdshader" id="1_vu4ha"]
+[ext_resource type="Texture2D" uid="uid://bvtbsng5qhprc" path="res://assets/textures/characters/rama_royal_skin.jpg" id="2_knx11"]
+[ext_resource type="Texture2D" uid="uid://dfvw52tbocbux" path="res://assets/textures/characters/skin_normal.jpg" id="3_ikm5n"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_vu4ha")
+shader_parameter/albedo_map = ExtResource("2_knx11")
+shader_parameter/normal_map = ExtResource("3_ikm5n")
+shader_parameter/detail = 0.5
+shader_parameter/roughness = 0.52
+shader_parameter/rim = 0.18
+shader_parameter/brightness = 1.0

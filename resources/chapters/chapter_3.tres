@@ -1,0 +1,71 @@
+[gd_resource type="Resource" script_class="ChapterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_oa4fa"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_e4yjs"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="3_xv47s"]
+[ext_resource type="Resource" path="res://resources/missions/ch3_m01.tres" id="4_2qv11"]
+[ext_resource type="Resource" path="res://resources/missions/ch3_m02.tres" id="5_48u67"]
+[ext_resource type="Resource" path="res://resources/missions/ch3_m03.tres" id="6_0d832"]
+[ext_resource type="Resource" path="res://resources/missions/ch3_m04.tres" id="7_rjwm5"]
+[ext_resource type="Resource" path="res://resources/missions/ch3_m05.tres" id="8_7bmbf"]
+[ext_resource type="Resource" path="res://resources/missions/ch3_m06.tres" id="9_4rbhs"]
+[ext_resource type="Resource" path="res://resources/missions/ch3_m07.tres" id="10_fmgcq"]
+[ext_resource type="Script" path="res://scripts/resources/chapter_data.gd" id="11_e6whk"]
+
+[sub_resource type="Resource" id="Resource_62v3t"]
+script = ExtResource("2_e4yjs")
+from = Vector3(46, 20, 112)
+to = Vector3(30, 14, 96)
+look_from = Vector3(20, 2, 60)
+look_to = Vector3(4, 2, 44)
+fov = 52.0
+duration = 6.5
+speaker = "Narrator"
+text = "Beside the river Godavari, where five great banyan trees grow, lies Panchavati."
+voice = "ch3_film_1"
+sound = "conch"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_qnjn8"]
+script = ExtResource("2_e4yjs")
+from = Vector3(9, 2.6, 48)
+to = Vector3(6.5, 2.3, 46)
+look_from = Vector3(-1, 1.6, 32)
+look_to = Vector3(-1, 1.6, 32)
+fov = 46.0
+duration = 7.0
+speaker = "Narrator"
+text = "Here Lakshmana built a new home, and the last years of the exile passed like a gentle dream."
+voice = "ch3_film_2"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_ai8kg"]
+script = ExtResource("2_e4yjs")
+from = Vector3(0, 8, 54)
+to = Vector3(0, 9, 50)
+look_from = Vector3(-30, 40, -90)
+look_to = Vector3(0, 62, -90)
+fov = 52.0
+duration = 5.5
+speaker = "Narrator"
+text = "But far away in Lanka, a shadow had begun to move."
+voice = "ch3_film_3"
+shade = Color(0.12, 0, 0.02, 0.68)
+sound = "thunder"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_88twr"]
+script = ExtResource("1_oa4fa")
+shots = Array[ExtResource("2_e4yjs")]([SubResource("Resource_62v3t"), SubResource("Resource_qnjn8"), SubResource("Resource_ai8kg")])
+show_party = true
+
+[resource]
+script = ExtResource("11_e6whk")
+number = 3
+title = "The Abduction of Sita"
+place = "Panchavati"
+summary = "From peaceful days to a great loss."
+accent = Color(0.56078434, 0.23137255, 0.16470589, 1)
+level_scene = "res://scenes/levels/chapter_3_panchavati.tscn"
+film = SubResource("Resource_88twr")
+missions = Array[ExtResource("3_xv47s")]([ExtResource("4_2qv11"), ExtResource("5_48u67"), ExtResource("6_0d832"), ExtResource("7_rjwm5"), ExtResource("8_7bmbf"), ExtResource("9_4rbhs"), ExtResource("10_fmgcq")])

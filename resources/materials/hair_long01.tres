@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c87v3lygn5brx"]
+
+[ext_resource type="Shader" uid="uid://cpcdr12dx70oi" path="res://shaders/hair.gdshader" id="1_t25u1"]
+[ext_resource type="Texture2D" uid="uid://c2acbt85amo7f" path="res://assets/textures/characters/hair_long01.png" id="2_71fkd"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_t25u1")
+shader_parameter/albedo_map = ExtResource("2_71fkd")
+shader_parameter/cut = 0.38
+shader_parameter/brightness = 1.0

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_gosw7"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_l3fui"]
+
+[resource]
+script = ExtResource("2_l3fui")
+id = "ch5_m04"
+title = "City of gold"
+chapter = 5
+summary = "Search Lanka without being seen."
+outfit = "exile"
+intro = PackedStringArray()

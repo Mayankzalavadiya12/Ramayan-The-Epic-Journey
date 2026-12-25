@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/demon_archer.glb" id="1_ukb43"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="2_to3pq"]
+
+[resource]
+script = ExtResource("2_to3pq")
+id = &"demon_archer"
+display_name = "Demon archer"
+model = ExtResource("1_ukb43")
+health = 45.0
+damage = 9.0
+walk_speed = 1.5
+run_speed = 3.4
+sight = 28.0
+attack_range = 16.0
+attack_cooldown = 3.0
+ranged = true

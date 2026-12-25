@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ChapterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="1_fwex2"]
+[ext_resource type="Resource" path="res://resources/missions/ch5_m01.tres" id="2_ievp7"]
+[ext_resource type="Resource" path="res://resources/missions/ch5_m02.tres" id="3_5bmew"]
+[ext_resource type="Resource" path="res://resources/missions/ch5_m03.tres" id="4_fs6rv"]
+[ext_resource type="Resource" path="res://resources/missions/ch5_m04.tres" id="5_33qjo"]
+[ext_resource type="Resource" path="res://resources/missions/ch5_m05.tres" id="6_0gxtf"]
+[ext_resource type="Resource" path="res://resources/missions/ch5_m06.tres" id="7_rso63"]
+[ext_resource type="Script" path="res://scripts/resources/chapter_data.gd" id="8_px0ah"]
+
+[resource]
+script = ExtResource("8_px0ah")
+number = 5
+title = "Hanuman's Journey to Lanka"
+place = "The ocean and Lanka"
+summary = "Play as Hanuman and find Sita."
+accent = Color(0.8235294, 0.4117647, 0.11764706, 1)
+missions = Array[ExtResource("1_fwex2")]([ExtResource("2_ievp7"), ExtResource("3_5bmew"), ExtResource("4_fs6rv"), ExtResource("5_33qjo"), ExtResource("6_0gxtf"), ExtResource("7_rso63")])

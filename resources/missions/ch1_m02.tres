@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_4wfyy"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_2gidu"]
+
+[sub_resource type="Resource" id="Resource_n11cm"]
+script = ExtResource("1_4wfyy")
+text = "Go to the training ground in the east"
+target_id = &"training_ground"
+after = PackedStringArray("Lakshmana|Brother! Everyone says you never miss. Show me.|ch1_m02_step1_1", "Lakshmana|Hold to draw the bow, and release to shoot. The longer you draw, the stronger the arrow.|ch1_m02_step1_2")
+
+[sub_resource type="Resource" id="Resource_7hjof"]
+script = ExtResource("1_4wfyy")
+text = "Hit the targets"
+kind = 4
+target_id = &"practice_target"
+count = 10
+after = PackedStringArray("Lakshmana|Not one arrow wasted! With you beside me, I fear nothing.|ch1_m02_step2_1", "Rama|Skill is for protecting others, Lakshmana. Remember that before strength.|ch1_m02_step2_2")
+
+[resource]
+script = ExtResource("2_2gidu")
+id = "ch1_m02"
+title = "Training with Lakshmana"
+summary = "Practise with the bow."
+objectives = Array[ExtResource("1_4wfyy")]([SubResource("Resource_n11cm"), SubResource("Resource_7hjof")])
+intro = PackedStringArray("King Dasharatha|Rama, my son. I am old, and the people ask for you. Tomorrow I will crown you as their prince-regent.|ch1_m02_intro_1", "Rama|If that is your wish, father, I will serve them with all my heart.|ch1_m02_intro_2", "King Dasharatha|Then go, spend this day among your brothers and your people.|ch1_m02_intro_3")

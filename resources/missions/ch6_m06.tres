@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_u1g33"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_0siyn"]
+
+[resource]
+script = ExtResource("2_0siyn")
+id = "ch6_m06"
+title = "Crossing to Lanka"
+chapter = 6
+summary = "Lead the army across."
+outfit = "exile"
+intro = PackedStringArray()

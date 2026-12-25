@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_trwaq"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_08jem"]
+
+[resource]
+script = ExtResource("2_08jem")
+id = "ch6_m01"
+title = "March to the sea"
+chapter = 6
+summary = "Lead the army to the shore."
+outfit = "exile"
+intro = PackedStringArray()

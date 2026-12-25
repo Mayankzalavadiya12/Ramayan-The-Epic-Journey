@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/surface.gdshader" id="1_8aq2b"]
+[ext_resource type="Texture2D" path="res://assets/textures/thatch_albedo.jpg" id="2_vfkj5"]
+[ext_resource type="Texture2D" path="res://assets/textures/thatch_normal.jpg" id="3_2o11y"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_8aq2b")
+shader_parameter/albedo_map = ExtResource("2_vfkj5")
+shader_parameter/normal_map = ExtResource("3_2o11y")
+shader_parameter/scale = 0.8
+shader_parameter/roughness = 0.95
+shader_parameter/normal_strength = 1.0
+shader_parameter/tint = null
+shader_parameter/brightness = 1.1
+shader_parameter/moss = 0.0

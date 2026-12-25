@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/chapter_card.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/round.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icon_palace.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icon_lock.png" id="4"]
+
+[node name="ChapterCard" type="Button"]
+custom_minimum_size = Vector2(350, 206)
+theme_type_variation = &"CardButton"
+script = ExtResource("1")
+
+[node name="Medal" type="TextureRect" parent="."]
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
+offset_left = 20
+offset_top = 22
+offset_right = 112
+offset_bottom = 114
+
+[node name="Icon" type="TextureRect" parent="Medal"]
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+offset_left = 20
+offset_top = 20
+offset_right = 72
+offset_bottom = 72
+
+[node name="Number" type="Label" parent="."]
+theme_type_variation = &"Muted"
+anchor_right = 1
+offset_left = 126
+offset_top = 20
+offset_right = -20
+offset_bottom = 50
+
+[node name="Title" type="Label" parent="."]
+theme_type_variation = &"CardTitle"
+autowrap_mode = 3
+anchor_right = 1
+offset_left = 126
+offset_top = 48
+offset_right = -18
+offset_bottom = 136
+
+[node name="Status" type="Label" parent="."]
+theme_type_variation = &"Muted"
+anchor_left = 0
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 28
+offset_top = -66
+offset_right = -54
+offset_bottom = -36
+
+[node name="Progress" type="ProgressBar" parent="."]
+mouse_filter = 2
+show_percentage = false
+anchor_left = 0
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 30
+offset_top = -32
+offset_right = -30
+offset_bottom = -23
+
+[node name="Lock" type="TextureRect" parent="."]
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -66
+offset_top = -64
+offset_right = -26
+offset_bottom = -24
+

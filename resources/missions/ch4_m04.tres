@@ -1,0 +1,114 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_0bpju"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_y3stx"]
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="3_yj6va"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="4_txvid"]
+
+[sub_resource type="Resource" id="Resource_o11of"]
+script = ExtResource("2_y3stx")
+from = Vector3(18.6, 1.5, -81.6)
+to = Vector3(18.2, 1.6, -81.2)
+look_from = Vector3(16, 1.75, -78)
+look_to = Vector3(16, 1.75, -78)
+fov = 44.0
+speaker = "Narrator"
+text = "Sugriva stood before the gate of Kishkindha, and roared."
+voice = "ch4_m04_film_1"
+sound = "roar"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_rjuvr"]
+script = ExtResource("2_y3stx")
+from = Vector3(17.9, 2, -77)
+to = Vector3(17.6, 1.95, -77.4)
+look_from = Vector3(16, 1.83, -85)
+look_to = Vector3(16, 1.88, -80.6)
+fov = 38.0
+duration = 6.0
+speaker = "Vali"
+text = "Who dares to wake the king of the vanaras? Sugriva! Have you come here to die?"
+voice = "ch4_m04_film_2"
+cues = PackedStringArray("show ValiComes", "move ValiComes 16,.5,-90 16,.5,-80.4")
+
+[sub_resource type="Resource" id="Resource_hpiou"]
+script = ExtResource("2_y3stx")
+from = Vector3(20.4, 1.5, -63.2)
+to = Vector3(12.4, 1.7, -63)
+look_from = Vector3(16, 1.33, -68)
+look_to = Vector3(16, 1.33, -68)
+fov = 42.0
+duration = 6.0
+speaker = "Narrator"
+text = "The two brothers fought like two storms. Rama lifted his bow, but he did not shoot."
+voice = "ch4_m04_film_3"
+sound = "growl"
+cues = PackedStringArray("hide SugrivaCalls", "hide ValiComes", "show FirstDuel")
+
+[sub_resource type="Resource" id="Resource_4qpa5"]
+script = ExtResource("2_y3stx")
+from = Vector3(5.2, 1.95, -53.6)
+to = Vector3(5, 1.95, -53.4)
+look_from = Vector3(3.8, 1.81, -51)
+look_to = Vector3(3.8, 1.81, -51)
+fov = 34.0
+duration = 6.0
+speaker = "Rama"
+text = "They look the same, like a face and its mirror. If I am wrong, I will kill my friend."
+voice = "ch4_m04_film_4"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_dyoyt"]
+script = ExtResource("2_y3stx")
+from = Vector3(-15.2, 2.45, -39.6)
+to = Vector3(-15.4, 2.45, -39.8)
+look_from = Vector3(-17, 2.18, -42)
+look_to = Vector3(-17, 2.18, -42)
+fov = 36.0
+speaker = "Sugriva"
+text = "Where was your arrow, Rama? I trusted you, and he almost killed me!"
+voice = "ch4_m04_film_5"
+cues = PackedStringArray("show SugrivaFled")
+
+[sub_resource type="Resource" id="Resource_n518o"]
+script = ExtResource("1_0bpju")
+shots = Array[ExtResource("2_y3stx")]([SubResource("Resource_o11of"), SubResource("Resource_rjuvr"), SubResource("Resource_hpiou"), SubResource("Resource_4qpa5"), SubResource("Resource_dyoyt")])
+music = "music_battle"
+
+[sub_resource type="Resource" id="Resource_l5vgs"]
+script = ExtResource("3_yj6va")
+text = "Go to Kishkindha"
+target_id = &"kishkindha"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_2p8qg"]
+script = ExtResource("3_yj6va")
+kind = 6
+target_id = &"ch4_m04"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_qtnmk"]
+script = ExtResource("3_yj6va")
+text = "Collect white gajapushpi flowers"
+kind = 2
+target_id = &"gajapushpi"
+count = 4
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_loha4"]
+script = ExtResource("3_yj6va")
+text = "Give the garland to Sugriva"
+kind = 3
+target_id = &"sugriva_hurt"
+after = PackedStringArray()
+
+[resource]
+script = ExtResource("4_txvid")
+id = "ch4_m04"
+title = "Vali and Sugriva"
+chapter = 4
+summary = "Two brothers, as alike as a face and its mirror."
+outfit = "exile"
+objectives = Array[ExtResource("3_yj6va")]([SubResource("Resource_l5vgs"), SubResource("Resource_2p8qg"), SubResource("Resource_qtnmk"), SubResource("Resource_loha4")])
+intro = PackedStringArray()
+cinematic = SubResource("Resource_n518o")

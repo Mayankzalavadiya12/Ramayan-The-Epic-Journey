@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/textile.gdshader" id="1_hrqsp"]
+[ext_resource type="Texture2D" path="res://assets/textures/characters/fur_normal.png" id="2_b43y0"]
+[ext_resource type="Texture2D" path="res://assets/textures/characters/fur.png" id="3_8mfqx"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_hrqsp")
+shader_parameter/pattern_map = ExtResource("3_8mfqx")
+shader_parameter/normal_map = ExtResource("2_b43y0")
+shader_parameter/gold_color = null
+shader_parameter/all_gold = 0.25
+shader_parameter/depth = 0.7
+shader_parameter/roughness = 0.45
+shader_parameter/gold_roughness = null
+shader_parameter/sheen = 0.45

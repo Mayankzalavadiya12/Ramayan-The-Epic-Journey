@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/terrain.gdshader" id="1_ayeue"]
+[ext_resource type="Texture2D" path="res://assets/textures/grass_albedo.jpg" id="2_cyuo2"]
+[ext_resource type="Texture2D" path="res://assets/textures/grass_normal.jpg" id="3_huace"]
+[ext_resource type="Texture2D" path="res://assets/textures/rock_albedo.jpg" id="4_xyeb2"]
+[ext_resource type="Texture2D" path="res://assets/textures/rock_normal.jpg" id="5_8mgpr"]
+[ext_resource type="Texture2D" path="res://assets/textures/sand_albedo.jpg" id="6_lm3o6"]
+[ext_resource type="Texture2D" path="res://assets/textures/soil_albedo.jpg" id="7_tdps3"]
+[ext_resource type="Texture2D" path="res://assets/textures/soil_normal.jpg" id="8_26ihg"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ayeue")
+shader_parameter/grass_map = ExtResource("2_cyuo2")
+shader_parameter/soil_map = ExtResource("7_tdps3")
+shader_parameter/sand_map = ExtResource("6_lm3o6")
+shader_parameter/rock_map = ExtResource("4_xyeb2")
+shader_parameter/grass_normal = ExtResource("3_huace")
+shader_parameter/soil_normal = ExtResource("8_26ihg")
+shader_parameter/rock_normal = ExtResource("5_8mgpr")
+shader_parameter/bump = null
+shader_parameter/grass_tint = null

@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/surface.gdshader" id="1_i3qou"]
+[ext_resource type="Texture2D" path="res://assets/textures/soil_albedo.jpg" id="2_x0dhu"]
+[ext_resource type="Texture2D" path="res://assets/textures/soil_normal.jpg" id="3_4lpi4"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_i3qou")
+shader_parameter/albedo_map = ExtResource("2_x0dhu")
+shader_parameter/normal_map = ExtResource("3_4lpi4")
+shader_parameter/scale = 0.5
+shader_parameter/roughness = 0.95
+shader_parameter/normal_strength = 0.8
+shader_parameter/tint = null
+shader_parameter/brightness = 1.0
+shader_parameter/moss = 0.0

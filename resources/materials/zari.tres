@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dxyupkkrxxqyl"]
+
+[ext_resource type="Shader" uid="uid://cdq26wb1vpje4" path="res://shaders/textile.gdshader" id="1_6cbco"]
+[ext_resource type="Texture2D" uid="uid://fl8rxr6da84" path="res://assets/textures/characters/zari_normal.png" id="2_xcby8"]
+[ext_resource type="Texture2D" uid="uid://b4h1r5530wm2d" path="res://assets/textures/characters/zari.png" id="3_yn1k4"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_6cbco")
+shader_parameter/pattern_map = ExtResource("3_yn1k4")
+shader_parameter/normal_map = ExtResource("2_xcby8")
+shader_parameter/gold_color = Color(0.93, 0.7, 0.3, 1)
+shader_parameter/all_gold = 0.0
+shader_parameter/depth = 1.0
+shader_parameter/roughness = 0.55
+shader_parameter/gold_roughness = 0.34
+shader_parameter/sheen = 0.25

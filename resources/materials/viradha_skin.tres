@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/skin.gdshader" id="1_x3hjb"]
+[ext_resource type="Texture2D" path="res://assets/textures/characters/viradha_skin.jpg" id="2_0337w"]
+[ext_resource type="Texture2D" path="res://assets/textures/characters/skin_normal.jpg" id="3_eiaec"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_x3hjb")
+shader_parameter/albedo_map = ExtResource("2_0337w")
+shader_parameter/normal_map = ExtResource("3_eiaec")
+shader_parameter/detail = 0.5
+shader_parameter/roughness = null
+shader_parameter/rim = null
+shader_parameter/brightness = null

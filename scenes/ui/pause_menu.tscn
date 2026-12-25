@@ -1,0 +1,94 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_panel.tscn" id="2"]
+[ext_resource type="Script" path="res://scripts/ui/button_pointer.gd" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/divider.png" id="divider"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icon_play.png" id="i_play"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icon_dodge.png" id="i_flip"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icon_gear.png" id="i_gear"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icon_palace.png" id="i_palace"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+layer = 50
+script = ExtResource("1")
+
+[node name="Root" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Shade" type="ColorRect" parent="Root"]
+color = Color(0.012, 0.025, 0.06, 0.66)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Center" type="CenterContainer" parent="Root"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="Root/Center"]
+custom_minimum_size = Vector2(500, 0)
+
+[node name="Margin" type="MarginContainer" parent="Root/Center/Panel"]
+theme_override_constants/margin_left = 54
+theme_override_constants/margin_right = 54
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_bottom = 36
+
+[node name="Box" type="VBoxContainer" parent="Root/Center/Panel/Margin"]
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Root/Center/Panel/Margin/Box"]
+text = "Paused"
+theme_type_variation = &"Title"
+horizontal_alignment = 1
+
+[node name="Divider" type="TextureRect" parent="Root/Center/Panel/Margin/Box"]
+custom_minimum_size = Vector2(0, 24)
+mouse_filter = 2
+texture = ExtResource("divider")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Resume" type="Button" parent="Root/Center/Panel/Margin/Box"]
+custom_minimum_size = Vector2(350, 68)
+text = "Resume"
+theme_type_variation = &"PrimaryButton"
+icon = ExtResource("i_play")
+alignment = 0
+
+[node name="Restart" type="Button" parent="Root/Center/Panel/Margin/Box"]
+custom_minimum_size = Vector2(350, 68)
+text = "Restart mission"
+theme_type_variation = &"NavButton"
+icon = ExtResource("i_flip")
+alignment = 0
+
+[node name="Settings" type="Button" parent="Root/Center/Panel/Margin/Box"]
+custom_minimum_size = Vector2(350, 68)
+text = "Settings"
+theme_type_variation = &"NavButton"
+icon = ExtResource("i_gear")
+alignment = 0
+
+[node name="Menu" type="Button" parent="Root/Center/Panel/Margin/Box"]
+custom_minimum_size = Vector2(350, 68)
+text = "Main menu"
+theme_type_variation = &"NavButton"
+icon = ExtResource("i_palace")
+alignment = 0
+
+[node name="Pointer" type="Control" parent="Root"]
+mouse_filter = 2
+script = ExtResource("3")
+list = NodePath("../Center/Panel/Margin/Box")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Settings" parent="Root" instance=ExtResource("2")]
+visible = false
+layout_mode = 1

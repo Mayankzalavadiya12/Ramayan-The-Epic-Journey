@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bbkaecln5pi1d"]
+
+[ext_resource type="Shader" uid="uid://bfqk7socu4ogn" path="res://shaders/eye.gdshader" id="1_etmlv"]
+[ext_resource type="Texture2D" uid="uid://w37f0ukomf3j" path="res://assets/textures/characters/eye_real.png" id="2_dcwmv"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_etmlv")
+shader_parameter/albedo_map = ExtResource("2_dcwmv")

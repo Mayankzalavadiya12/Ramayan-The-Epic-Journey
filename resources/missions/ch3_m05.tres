@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_d58m7"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_jeymq"]
+
+[sub_resource type="Resource" id="Resource_18k6l"]
+script = ExtResource("1_d58m7")
+text = "Run back to the hut"
+target_id = &"panchavati_hut"
+after = PackedStringArray("Rama|Sita! Sita! The hut is empty.|ch3_m05_step1_1", "Rama|Trees of Panchavati, river Godavari, tell me, where is my Sita?|ch3_m05_step1_2")
+
+[sub_resource type="Resource" id="Resource_11e23"]
+script = ExtResource("1_d58m7")
+text = "Follow the signs in the forest"
+kind = 2
+target_id = &"signs"
+count = 5
+after = PackedStringArray("Lakshmana|Flowers from her hair, and great feathers. There was a battle here, brother.|ch3_m05_step2_1")
+
+[sub_resource type="Resource" id="Resource_fxd5j"]
+script = ExtResource("1_d58m7")
+text = "Go to Jatayu"
+kind = 3
+target_id = &"jatayu_wounded"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_bt87k"]
+script = ExtResource("1_d58m7")
+text = "Collect wood for Jatayu's last rites"
+kind = 2
+target_id = &"pyre_wood"
+count = 3
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_vi14e"]
+script = ExtResource("1_d58m7")
+text = "Return to Jatayu"
+target_id = &"jatayu_rest"
+after = PackedStringArray("Narrator|Rama lit the fire with his own hands, and honoured the old bird as a son honours his father.|ch3_m05_step5_1")
+
+[resource]
+script = ExtResource("2_jeymq")
+id = "ch3_m05"
+title = "The empty hut"
+chapter = 3
+summary = "Search the forest for Sita."
+outfit = "exile"
+objectives = Array[ExtResource("1_d58m7")]([SubResource("Resource_18k6l"), SubResource("Resource_11e23"), SubResource("Resource_fxd5j"), SubResource("Resource_bt87k"), SubResource("Resource_vi14e")])
+intro = PackedStringArray("Lakshmana|Brother! You are safe! We heard you cry out for help.|ch3_m05_intro_1", "Rama|That was Maricha! Lakshmana, why did you leave her alone? Come, quickly!|ch3_m05_intro_2")

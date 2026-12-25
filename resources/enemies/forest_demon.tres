@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/demon.glb" id="1_d0l6g"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="2_ytke1"]
+[ext_resource type="PackedScene" path="res://assets/environments/mace.glb" id="3_gqnwd"]
+
+[resource]
+script = ExtResource("2_ytke1")
+model = ExtResource("1_d0l6g")
+weapon = ExtResource("3_gqnwd")
+scale = 1.04
+walk_speed = 1.5
+run_speed = 4.0
+attack_cooldown = 1.9

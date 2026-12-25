@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/kabandha.glb" id="1_n3kxu"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="2_eww2f"]
+
+[resource]
+script = ExtResource("2_eww2f")
+id = &"kabandha"
+display_name = "Kabandha"
+model = ExtResource("1_n3kxu")
+scale = 2.25
+health = 760.0
+damage = 22.0
+walk_speed = 1.5
+run_speed = 3.4
+sight = 70.0
+attack_range = 3.8
+attack_cooldown = 2.3
+boss = true

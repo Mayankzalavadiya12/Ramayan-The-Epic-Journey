@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ChapterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="1_72dfj"]
+[ext_resource type="Resource" path="res://resources/missions/ch7_m01.tres" id="2_x2nma"]
+[ext_resource type="Resource" path="res://resources/missions/ch7_m02.tres" id="3_gn4gi"]
+[ext_resource type="Resource" path="res://resources/missions/ch7_m03.tres" id="4_qbn7j"]
+[ext_resource type="Resource" path="res://resources/missions/ch7_m04.tres" id="5_8lcfy"]
+[ext_resource type="Resource" path="res://resources/missions/ch7_m05.tres" id="6_14l1q"]
+[ext_resource type="Resource" path="res://resources/missions/ch7_m06.tres" id="7_50fbb"]
+[ext_resource type="Script" path="res://scripts/resources/chapter_data.gd" id="8_ajbwe"]
+
+[resource]
+script = ExtResource("8_ajbwe")
+number = 7
+title = "The Great War of Lanka"
+place = "Lanka"
+summary = "The greatest battles, and the victory of dharma."
+accent = Color(0.6392157, 0.13725491, 0.10980392, 1)
+missions = Array[ExtResource("1_72dfj")]([ExtResource("2_x2nma"), ExtResource("3_gn4gi"), ExtResource("4_qbn7j"), ExtResource("5_8lcfy"), ExtResource("6_14l1q"), ExtResource("7_50fbb")])

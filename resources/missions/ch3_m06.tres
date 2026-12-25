@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_ehg2i"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_1pugs"]
+
+[sub_resource type="Resource" id="Resource_d8fes"]
+script = ExtResource("1_ehg2i")
+text = "Walk on through the dark forest"
+target_id = &"kabandha_forest"
+after = PackedStringArray("Kabandha|Food! Two little men walk straight into my arms!|ch3_m06_step1_1", "Lakshmana|He has no head, brother! His face is in his belly!|ch3_m06_step1_2")
+
+[sub_resource type="Resource" id="Resource_og1rm"]
+script = ExtResource("1_ehg2i")
+text = "Defeat Kabandha"
+kind = 1
+target_id = &"kabandha"
+after = PackedStringArray("Kabandha|The curse is broken! Go to lake Pampa, Rama. Sugriva, the king of the vanaras, will help you to find Sita.|ch3_m06_step2_1")
+
+[resource]
+script = ExtResource("2_1pugs")
+id = "ch3_m06"
+title = "Kabandha"
+chapter = 3
+summary = "Free the forest from a monster with no head."
+outfit = "exile"
+objectives = Array[ExtResource("1_ehg2i")]([SubResource("Resource_d8fes"), SubResource("Resource_og1rm")])
+intro = PackedStringArray("Narrator|They walked south, day after day. Then, in a dark forest, the ground began to shake.|ch3_m06_intro_1")

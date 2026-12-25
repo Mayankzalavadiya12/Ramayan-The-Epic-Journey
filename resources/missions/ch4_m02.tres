@@ -1,0 +1,94 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_mwfyu"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_3qn2t"]
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="3_8pv1r"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="4_chbmw"]
+
+[sub_resource type="Resource" id="Resource_ukqgq"]
+script = ExtResource("2_3qn2t")
+from = Vector3(-37.6, 9.1, 35.2)
+to = Vector3(-39, 8.9, 35.6)
+look_from = Vector3(-42, 7.83, 29)
+look_to = Vector3(-42, 7.83, 29)
+fov = 42.0
+duration = 6.0
+speaker = "Narrator"
+text = "Hanuman lit a fire between them. And the two friends walked around it, side by side."
+voice = "ch4_m02_film_1"
+cues = PackedStringArray("move RamaFire -40.1,7,29.8 -42.3,7,31.1", "move SugrivaFire -44.0,7,28.2 -41.8,7,26.9")
+
+[sub_resource type="Resource" id="Resource_m8sso"]
+script = ExtResource("2_3qn2t")
+from = Vector3(-41.6, 8.75, 29.4)
+to = Vector3(-41.65, 8.75, 29.2)
+look_from = Vector3(-41.8, 8.35, 26.9)
+look_to = Vector3(-41.8, 8.35, 26.9)
+fov = 40.0
+duration = 6.0
+speaker = "Sugriva"
+text = "Now you are my friend. Your joy is my joy, and your sorrow is my sorrow."
+voice = "ch4_m02_film_2"
+cues = PackedStringArray("turn SugrivaFire 0", "turn RamaFire 180")
+
+[sub_resource type="Resource" id="Resource_sn7ll"]
+script = ExtResource("2_3qn2t")
+from = Vector3(-41.6, 8.75, 28.7)
+to = Vector3(-41.7, 8.72, 28.9)
+look_from = Vector3(-42.3, 8.35, 31.1)
+look_to = Vector3(-42.3, 8.35, 31.1)
+fov = 40.0
+duration = 6.0
+speaker = "Rama"
+text = "I will give you back your home. This is my promise, and I have never spoken a lie."
+voice = "ch4_m02_film_3"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_fsadi"]
+script = ExtResource("2_3qn2t")
+from = Vector3(-40.6, 8.7, 29.4)
+to = Vector3(-40.7, 8.7, 29.2)
+look_from = Vector3(-41.8, 8.35, 26.9)
+look_to = Vector3(-41.8, 8.37, 26.9)
+fov = 38.0
+duration = 7.0
+speaker = "Sugriva"
+text = "Not long ago, a demon flew over us with a weeping woman. She saw us, and dropped her jewels. We hid them around this cave."
+voice = "ch4_m02_film_4"
+cues = PackedStringArray("turn SugrivaFire 28")
+
+[sub_resource type="Resource" id="Resource_rwlx0"]
+script = ExtResource("1_mwfyu")
+shots = Array[ExtResource("2_3qn2t")]([SubResource("Resource_ukqgq"), SubResource("Resource_m8sso"), SubResource("Resource_sn7ll"), SubResource("Resource_fsadi")])
+
+[sub_resource type="Resource" id="Resource_dk7cv"]
+script = ExtResource("3_8pv1r")
+text = "Speak with Sugriva"
+kind = 3
+target_id = &"sugriva"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_uf3y1"]
+script = ExtResource("3_8pv1r")
+kind = 6
+target_id = &"ch4_m02"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_qn3yr"]
+script = ExtResource("3_8pv1r")
+text = "Find Sita's jewels around the cave"
+kind = 2
+target_id = &"sita_jewel"
+count = 3
+after = PackedStringArray("Rama|These are hers. My eyes are full of tears, and I cannot see. Lakshmana, look at them. Are they Sita\'s?|ch4_m02_step3_1", "Lakshmana|I do not know the necklace, and I do not know the armlets. But the anklets I know. I bowed at her feet every morning.|ch4_m02_step3_2", "Rama|Which way did he take her, Sugriva?|ch4_m02_step3_3", "Sugriva|To the south. I do not know where he lives. But I promise you, we will find her.|ch4_m02_step3_4")
+
+[resource]
+script = ExtResource("4_chbmw")
+id = "ch4_m02"
+title = "Sita's jewels"
+chapter = 4
+summary = "Become the friend of Sugriva, and find the jewels of Sita."
+outfit = "exile"
+objectives = Array[ExtResource("3_8pv1r")]([SubResource("Resource_dk7cv"), SubResource("Resource_uf3y1"), SubResource("Resource_qn3yr")])
+intro = PackedStringArray("Hanuman|King Sugriva, this is Rama, the son of Dasharatha. He never breaks his word, and he has come for your friendship.|ch4_m02_intro_1")
+cinematic = SubResource("Resource_rwlx0")

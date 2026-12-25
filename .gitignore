@@ -1,0 +1,20 @@
+.godot/
+.DS_Store
+build/
+android/build/
+*.apk
+*.aab
+*.idsig
+*.keystore
+*.jks
+*.blend1
+*service-account*.json
+export_credentials.cfg
+
+# Only on this computer
+_backup/
+_to_delete/
+free_assets/
+Claude outputs/
+__pycache__/
+*.tmp

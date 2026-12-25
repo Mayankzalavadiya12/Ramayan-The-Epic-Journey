@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dhp3fq3f63eb4"]
+
+[ext_resource type="Shader" uid="uid://b0d3k0sp6bel0" path="res://shaders/plant.gdshader" id="1_iyve8"]
+[ext_resource type="Texture2D" uid="uid://du5rt7fljt03c" path="res://assets/textures/plant_shrub.jpg" id="2_pwyn5"]
+[ext_resource type="Texture2D" uid="uid://4sv2tbcnx74a" path="res://assets/textures/plant_shrub_normal.jpg" id="3_1gyq1"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_iyve8")
+shader_parameter/albedo_map = ExtResource("2_pwyn5")
+shader_parameter/normal_map = ExtResource("3_1gyq1")
+shader_parameter/wind = 0.05
+shader_parameter/translucency = 0.35
+shader_parameter/tint = Color(1.25, 1.35, 1.1, 1)

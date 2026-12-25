@@ -1,0 +1,93 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_usvh2"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_4yt3w"]
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="3_yiu3f"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="4_44xgu"]
+
+[sub_resource type="Resource" id="Resource_ekov0"]
+script = ExtResource("2_4yt3w")
+from = Vector3(-7, 5.5, -26)
+to = Vector3(-4, 4, -30)
+look_from = Vector3(0, 3.2, -44)
+look_to = Vector3(0, 2.8, -44)
+duration = 6.0
+speaker = "Narrator"
+text = "Long ago, King Dasharatha promised Queen Kaikeyi two boons. That night, she asked for them."
+voice = "ch1_m05_film_1"
+shade = Color(0.02, 0.04, 0.16, 0.42)
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_p5raq"]
+script = ExtResource("2_4yt3w")
+from = Vector3(2.6, 3.2, -38.2)
+to = Vector3(2.2, 3.1, -38.6)
+look_from = Vector3(-1.4, 2.75, -41)
+look_to = Vector3(-1.4, 2.75, -41)
+fov = 25.0
+duration = 6.5
+speaker = "Kaikeyi"
+text = "Let my son Bharata be crowned. And let Rama live in the forest for fourteen years."
+voice = "ch1_m05_film_2"
+shade = Color(0.02, 0.04, 0.16, 0.42)
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_2v8th"]
+script = ExtResource("2_4yt3w")
+from = Vector3(-3.6, 3.1, -38.4)
+to = Vector3(-3.2, 3.1, -38.6)
+look_from = Vector3(1.4, 2.75, -41)
+look_to = Vector3(1.4, 2.75, -41)
+fov = 25.0
+duration = 6.0
+speaker = "King Dasharatha"
+text = "Rama... my son... forgive me. I am bound by my own word."
+voice = "ch1_m05_film_3"
+shade = Color(0.02, 0.04, 0.16, 0.42)
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_ua2i6"]
+script = ExtResource("2_4yt3w")
+from = Vector3(-1.6, 3, -40.2)
+to = Vector3(-1.1, 3, -40)
+look_from = Vector3(0, 2.8, -37)
+look_to = Vector3(0, 2.8, -37)
+fov = 24.0
+duration = 7.0
+speaker = "Rama"
+text = "A father's promise must be kept. I will go today, mother, and I will go gladly."
+voice = "ch1_m05_film_4"
+shade = Color(0.02, 0.04, 0.16, 0.42)
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_3o1vs"]
+script = ExtResource("2_4yt3w")
+from = Vector3(0, 6, -28)
+to = Vector3(0, 9, -20)
+look_from = Vector3(0, 3, -42)
+look_to = Vector3(0, 5, -48)
+duration = 6.0
+speaker = "Narrator"
+text = "Without anger, he gave away his royal clothes and put on the simple dress of the forest."
+voice = "ch1_m05_film_5"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_rpv54"]
+script = ExtResource("1_usvh2")
+shots = Array[ExtResource("2_4yt3w")]([SubResource("Resource_ekov0"), SubResource("Resource_p5raq"), SubResource("Resource_2v8th"), SubResource("Resource_ua2i6"), SubResource("Resource_3o1vs")])
+
+[sub_resource type="Resource" id="Resource_ltpsq"]
+script = ExtResource("3_yiu3f")
+kind = 6
+target_id = &"ch1_m05"
+after = PackedStringArray()
+
+[resource]
+script = ExtResource("4_44xgu")
+id = "ch1_m05"
+title = "Kaikeyi's two boons"
+summary = "Story scene."
+objectives = Array[ExtResource("3_yiu3f")]([SubResource("Resource_ltpsq")])
+intro = PackedStringArray()
+cinematic = SubResource("Resource_rpv54")
+quiet = true

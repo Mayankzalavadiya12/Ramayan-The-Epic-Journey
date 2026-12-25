@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_3oec1"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_htu0b"]
+
+[resource]
+script = ExtResource("2_htu0b")
+id = "ch7_m04"
+title = "The mountain of herbs"
+chapter = 7
+summary = "Bring the healing herbs in time."
+outfit = "exile"
+intro = PackedStringArray()

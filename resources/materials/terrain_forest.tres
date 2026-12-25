@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/terrain.gdshader" id="1_hvivs"]
+[ext_resource type="Texture2D" path="res://assets/textures/real_leaves_albedo.jpg" id="2_h1nib"]
+[ext_resource type="Texture2D" path="res://assets/textures/real_leaves_normal.jpg" id="3_ood35"]
+[ext_resource type="Texture2D" path="res://assets/textures/real_rock_albedo.jpg" id="4_uxxsa"]
+[ext_resource type="Texture2D" path="res://assets/textures/real_rock_normal.jpg" id="5_4o3jv"]
+[ext_resource type="Texture2D" path="res://assets/textures/real_path_albedo.jpg" id="6_mwvr5"]
+[ext_resource type="Texture2D" path="res://assets/textures/real_mud_albedo.jpg" id="7_axxha"]
+[ext_resource type="Texture2D" path="res://assets/textures/real_mud_normal.jpg" id="8_ma4oh"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_hvivs")
+shader_parameter/grass_map = ExtResource("2_h1nib")
+shader_parameter/soil_map = ExtResource("7_axxha")
+shader_parameter/sand_map = ExtResource("6_mwvr5")
+shader_parameter/rock_map = ExtResource("4_uxxsa")
+shader_parameter/grass_normal = ExtResource("3_ood35")
+shader_parameter/soil_normal = ExtResource("8_ma4oh")
+shader_parameter/rock_normal = ExtResource("5_4o3jv")
+shader_parameter/bump = 1.0
+shader_parameter/grass_tint = Color(0.8, 0.92, 0.66, 1)
