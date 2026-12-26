@@ -3,11 +3,28 @@
 [ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_46ith"]
 [ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_my6fw"]
 
+[sub_resource type="Resource" id="Resource_3ct5w"]
+script = ExtResource("1_46ith")
+text = "Gather rocks for Nala"
+kind = 2
+target_id = &"boulder"
+count = 6
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_snef0"]
+script = ExtResource("1_46ith")
+text = "Bring the trunks of fallen trees"
+kind = 2
+target_id = &"trunk"
+count = 4
+after = PackedStringArray("Nala|This is enough to begin. The whole army is carrying now.|ch6_m04_step2_1")
+
 [resource]
 script = ExtResource("2_my6fw")
 id = "ch6_m04"
 title = "Stones and trees"
 chapter = 6
-summary = "Carry material for the bridge."
+summary = "Gather what Nala needs."
 outfit = "exile"
-intro = PackedStringArray()
+objectives = Array[ExtResource("1_46ith")]([SubResource("Resource_3ct5w"), SubResource("Resource_snef0")])
+intro = PackedStringArray("Nala|Sal and ashwakarna trees, bamboo, and rocks as big as elephants. We need them all.|ch6_m04_intro_1")

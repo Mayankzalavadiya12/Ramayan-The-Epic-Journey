@@ -1,12 +1,73 @@
 [gd_resource type="Resource" script_class="MissionData" format=3]
 
-[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_abo1q"]
-[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_adavb"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_dkj2x"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_mql1k"]
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="3_xpvoi"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="4_0sga0"]
+
+[sub_resource type="Resource" id="Resource_jn3co"]
+script = ExtResource("2_mql1k")
+from = Vector3(8, 4, 94)
+to = Vector3(6, 3.4, 92)
+look_from = Vector3(0, 2, 82)
+look_to = Vector3(0, 2, 82)
+duration = 6.0
+speaker = "Narrator"
+text = "Sita came before Rama. Because the world might doubt her, she entered the fire with a fearless heart."
+voice = "ch8_m01_film_1"
+cues = PackedStringArray("move SitaFilm 0,1,70 0,1,80")
+
+[sub_resource type="Resource" id="Resource_2ynj2"]
+script = ExtResource("2_mql1k")
+from = Vector3(4, 3, 88)
+to = Vector3(3, 2.8, 86)
+look_from = Vector3(0, 2.4, 80)
+look_to = Vector3(0, 2.6, 80)
+fov = 42.0
+duration = 6.0
+speaker = "Agni"
+text = "Here is your Sita, Rama, pure in thought, word and deed. No fire can touch her."
+voice = "ch8_m01_film_2"
+sound = "bell"
+cues = PackedStringArray("show AgniFilm", "burst 0,2,80")
+
+[sub_resource type="Resource" id="Resource_2bf4k"]
+script = ExtResource("2_mql1k")
+from = Vector3(3, 2.6, 86)
+to = Vector3(2.4, 2.5, 85)
+look_from = Vector3(0, 2.2, 80)
+look_to = Vector3(0, 2.2, 80)
+fov = 36.0
+duration = 6.0
+speaker = "Rama"
+text = "I never doubted her. Now the whole world knows what I knew."
+voice = "ch8_m01_film_3"
+cues = PackedStringArray("hide AgniFilm")
+
+[sub_resource type="Resource" id="Resource_sg65m"]
+script = ExtResource("1_dkj2x")
+shots = Array[ExtResource("2_mql1k")]([SubResource("Resource_jn3co"), SubResource("Resource_2ynj2"), SubResource("Resource_2bf4k")])
+
+[sub_resource type="Resource" id="Resource_x51ew"]
+script = ExtResource("3_xpvoi")
+text = "Speak with King Vibhishana"
+kind = 3
+target_id = &"vibhishana"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_brk2d"]
+script = ExtResource("3_xpvoi")
+text = "Sita is brought to Rama"
+kind = 6
+after = PackedStringArray()
 
 [resource]
-script = ExtResource("2_adavb")
+script = ExtResource("4_0sga0")
 id = "ch8_m01"
 title = "Meeting Sita again"
 chapter = 8
-summary = "Story scene."
+summary = "The long separation ends."
+outfit = "exile"
+objectives = Array[ExtResource("3_xpvoi")]([SubResource("Resource_x51ew"), SubResource("Resource_brk2d")])
 intro = PackedStringArray()
+cinematic = SubResource("Resource_sg65m")

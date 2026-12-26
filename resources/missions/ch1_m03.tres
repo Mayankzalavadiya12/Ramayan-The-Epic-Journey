@@ -1,35 +1,31 @@
-[gd_resource type="Resource" script_class="MissionData" format=3]
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://dvrhtjnkr0veh"]
 
-[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_3i577"]
-[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_xucn8"]
+[ext_resource type="Script" uid="uid://c852g1qj6bgcg" path="res://scripts/resources/objective_data.gd" id="1_3i577"]
+[ext_resource type="Script" uid="uid://bo046hoq41lyy" path="res://scripts/resources/mission_data.gd" id="2_xucn8"]
 
 [sub_resource type="Resource" id="Resource_pt0fo"]
 script = ExtResource("1_3i577")
 text = "Speak with the flower seller"
 kind = 3
 target_id = &"flower_seller"
-after = PackedStringArray()
 
 [sub_resource type="Resource" id="Resource_0rla6"]
 script = ExtResource("1_3i577")
 text = "Speak with the merchant in the market"
 kind = 3
 target_id = &"merchant"
-after = PackedStringArray()
 
 [sub_resource type="Resource" id="Resource_vh2wj"]
 script = ExtResource("1_3i577")
 text = "Speak with the sage at the temple"
 kind = 3
 target_id = &"temple_sage"
-after = PackedStringArray()
 
 [sub_resource type="Resource" id="Resource_4i3ux"]
 script = ExtResource("1_3i577")
 text = "Speak with the guard at the city gate"
 kind = 3
 target_id = &"gate_guard"
-after = PackedStringArray()
 
 [resource]
 script = ExtResource("2_xucn8")
@@ -37,4 +33,3 @@ id = "ch1_m03"
 title = "Voices of the people"
 summary = "Listen to the people of the city."
 objectives = Array[ExtResource("1_3i577")]([SubResource("Resource_pt0fo"), SubResource("Resource_0rla6"), SubResource("Resource_vh2wj"), SubResource("Resource_4i3ux")])
-intro = PackedStringArray()

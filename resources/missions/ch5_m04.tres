@@ -3,11 +3,24 @@
 [ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_gosw7"]
 [ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_l3fui"]
 
+[sub_resource type="Resource" id="Resource_frn1i"]
+script = ExtResource("1_gosw7")
+text = "Search Ravana's palace. Do not let the guards see you"
+target_id = &"ravana_palace"
+after = PackedStringArray("Hanuman|Gold, jewels, sleeping queens. But Sita would neither sleep nor feast without Rama. She is not here.|ch5_m04_step1_1")
+
+[sub_resource type="Resource" id="Resource_0b6bp"]
+script = ExtResource("1_gosw7")
+text = "One garden is left: the Ashoka grove"
+target_id = &"ashoka_grove"
+after = PackedStringArray("Hanuman|Under that tree, thin with sorrow, yet shining. It can only be Sita.|ch5_m04_step2_1")
+
 [resource]
 script = ExtResource("2_l3fui")
 id = "ch5_m04"
 title = "City of gold"
 chapter = 5
 summary = "Search Lanka without being seen."
-outfit = "exile"
-intro = PackedStringArray()
+outfit = "hanuman_small"
+objectives = Array[ExtResource("1_gosw7")]([SubResource("Resource_frn1i"), SubResource("Resource_0b6bp")])
+intro = PackedStringArray("Hanuman|A great body will be seen. I will be small, and search every house while the city sleeps.|ch5_m04_intro_1")

@@ -210,9 +210,39 @@ LINES = [
 ("ch4_m07_film_2","Narrator","The great army went out in four directions, and the earth shook under their feet.","विशाल सेना चारों दिशाओं में निकल पड़ी, और उनके कदमों से धरती काँप उठी।"),
 ("ch4_m07_film_3","Hanuman","Victory to Rama!","जय श्री राम!"),
 ("ch4_m07_film_4","Narrator","And Hanuman turned to the south, towards the great ocean. Beyond it, in Lanka, Sita was waiting.","और हनुमान दक्षिण की ओर बढ़े, महासागर की ओर। उसके पार, लंका में, सीता प्रतीक्षा कर रही थीं।"),
+# ---- War section
+("war1_1","Narrator","The bridge is built. Before the golden walls of Lanka, two great armies stand face to face.","सेतु बन चुका है। लंका की स्वर्णिम दीवारों के सामने, दो विशाल सेनाएँ आमने-सामने खड़ी हैं।"),
+("war1_2","Sugriva","Vanaras! Today we fight for Mother Sita. Not one step back!","वानरो! आज हम माता सीता के लिए लड़ेंगे। कोई पीछे नहीं हटेगा!"),
+("war1_3","Rama","We fight for dharma, not for hatred. Protect one another.","हम धर्म के लिए लड़ते हैं, द्वेष के लिए नहीं। एक-दूसरे की रक्षा करना।"),
+("war1_win","Rama","The first wall of Lanka's pride has fallen. Stay watchful.","लंका के अहंकार की पहली दीवार गिर गई है। सावधान रहो।"),
+("war2_1","Angada","I am Angada, son of Vali. Come, rakshasas, and test my strength!","मैं अंगद हूँ, बाली का पुत्र। आओ राक्षसो, मेरा बल परखो!"),
+("war2_boss","Vajradamshtra","A young monkey dares to stand before Vajradamshtra? I will crush you!","एक बालक वानर वज्रदंष्ट्र के सामने खड़ा है? मैं तुझे कुचल दूँगा!"),
+("war2_win","Angada","Tell Lanka that the servants of Rama cannot be stopped.","लंका से कह दो, श्री राम के सेवकों को कोई नहीं रोक सकता।"),
+("war3_1","Hanuman","Jai Shri Ram! With his name in my heart, what army can frighten me?","जय श्री राम! जिसके हृदय में उनका नाम हो, उसे कोई सेना कैसे डरा सकती है?"),
+("war3_boss","Dhumraksha","So you are the monkey who burned our city. Now you will burn!","तो तू ही वह वानर है जिसने हमारी नगरी जलाई थी। अब तू जलेगा!"),
+("war3_win","Hanuman","My lord, the western gate is ours.","प्रभु, पश्चिम द्वार अब हमारा है।"),
+("war4_1","Vibhishana","Beware, Lakshmana. Indrajit fights by illusion, and strikes while unseen.","सावधान, लक्ष्मण। इंद्रजीत माया से लड़ता है और अदृश्य होकर वार करता है।"),
+("war4_boss","Indrajit","I once defeated Indra himself. What are you before me?","मैंने स्वयं इंद्र को हराया है। तुम मेरे सामने क्या हो?"),
+("war4_2","Lakshmana","No illusion can hide you from dharma, Indrajit!","इंद्रजीत, कोई माया तुम्हें धर्म से नहीं छिपा सकती!"),
+("war4_win","Vibhishana","Indrajit has fallen. Lanka has lost its strongest shield.","इंद्रजीत गिर चुका है। लंका की सबसे बड़ी ढाल टूट गई।"),
+("war5_1","Narrator","From a sleep of six months, Ravana woke his giant brother.","छह महीने की नींद से, रावण ने अपने विशालकाय भाई को जगाया।"),
+("war5_boss","Kumbhakarna","I told my brother he was wrong. Yet I will not leave his side. Fight me, Rama!","मैंने भाई से कहा था कि वह गलत है। फिर भी मैं उसका साथ नहीं छोड़ूँगा। मुझसे युद्ध करो, राम!"),
+("war5_2","Rama","I honour your loyalty, Kumbhakarna. But I cannot let adharma stand.","कुंभकर्ण, तुम्हारी निष्ठा का मैं सम्मान करता हूँ। पर अधर्म को टिकने नहीं दे सकता।"),
+("war5_win","Narrator","The mountain of a warrior fell, and the earth of Lanka trembled.","पर्वत जैसा वह योद्धा गिरा, और लंका की धरती काँप उठी।"),
+("war6_1","Ravana","So the exile has reached my gate. I am Ravana, lord of the three worlds!","तो वनवासी मेरे द्वार तक आ पहुँचा। मैं रावण हूँ, तीनों लोकों का स्वामी!"),
+("war6_2","Rama","Return Sita with honour, Ravana, and this war can still end.","रावण, सीता को सम्मान सहित लौटा दो। यह युद्ध अब भी रुक सकता है।"),
+("war6_3","Ravana","Never! Take up your bow!","कभी नहीं! अपना धनुष उठाओ!"),
+("war6_secret","Vibhishana","My lord, the nectar of life lies in his navel. Only the Brahmastra can end him.","प्रभु, उसकी नाभि में अमृत है। केवल ब्रह्मास्त्र ही उसका अंत कर सकता है।"),
+("war6_win","Narrator","The ten-headed king fell. Dharma had won, and the long night was over.","दशानन गिर पड़ा। धर्म की विजय हुई, और लंबी रात का अंत हुआ।"),
+("war6_win2","Rama","Honour him, Vibhishana. With death, all enmity ends.","विभीषण, उनका सम्मान से अंतिम संस्कार करो। मृत्यु के साथ सारा वैर समाप्त हो जाता है।"),
 ]
 # Trial lines for characters whose chapters are not built yet.
 PREVIEW = [
 ("preview_hanuman","Hanuman","I am Hanuman, servant of Rama. No ocean is wide enough to stop me!","मैं हनुमान हूँ, श्री राम का सेवक। कोई भी समुद्र मुझे रोक नहीं सकता!"),
 ("preview_ravana","Ravana","I am Ravana, king of Lanka! The gods themselves bow before me. Who is this Rama?","मैं रावण हूँ, लंका का राजा! देवता भी मेरे आगे झुकते हैं। यह राम कौन है?"),
 ]
+
+# Chapters 5 and 6 are written in story_5_6.py.
+import story_7_8  # Chapters 7 and 8 add their lines to the same list.
+from story_5_6 import LINES as _LATER
+LINES += _LATER

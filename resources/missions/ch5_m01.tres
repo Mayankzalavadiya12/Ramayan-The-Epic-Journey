@@ -1,13 +1,79 @@
 [gd_resource type="Resource" script_class="MissionData" format=3]
 
-[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_poojr"]
-[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_pqys2"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_coskd"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_l81x6"]
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="3_up6u2"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="4_rect5"]
+
+[sub_resource type="Resource" id="Resource_e82kp"]
+script = ExtResource("2_l81x6")
+from = Vector3(4, 2.6, 122)
+to = Vector3(3, 2.5, 121)
+look_from = Vector3(0, 2.2, 116)
+look_to = Vector3(0, 2.2, 116)
+fov = 40.0
+duration = 6.0
+speaker = "Jambavan"
+text = "Hero, why are you silent? You are the son of the wind. No one in the three worlds is your equal in strength."
+voice = "ch5_m01_film_1"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_qmmue"]
+script = ExtResource("2_l81x6")
+from = Vector3(-3, 2.4, 122)
+to = Vector3(-2.4, 2.3, 121)
+look_from = Vector3(3, 2.2, 117)
+look_to = Vector3(3, 2.2, 117)
+fov = 40.0
+duration = 6.0
+speaker = "Jambavan"
+text = "As a child you leapt at the rising sun, taking it for a fruit. Arise, Hanuman! All of us look to you."
+voice = "ch5_m01_film_2"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_hapbb"]
+script = ExtResource("2_l81x6")
+from = Vector3(14, 4, 132)
+to = Vector3(20, 7, 140)
+look_from = Vector3(3, 3, 117)
+look_to = Vector3(3, 8, 117)
+duration = 6.0
+speaker = "Narrator"
+text = "Hearing his own story, Hanuman grew, and grew, like the sea at the full moon."
+voice = "ch5_m01_film_3"
+sound = "roar"
+cues = PackedStringArray("grow HanumanFilm 4.5")
+
+[sub_resource type="Resource" id="Resource_ucnkp"]
+script = ExtResource("1_coskd")
+shots = Array[ExtResource("2_l81x6")]([SubResource("Resource_e82kp"), SubResource("Resource_qmmue"), SubResource("Resource_hapbb")])
+
+[sub_resource type="Resource" id="Resource_g5s8q"]
+script = ExtResource("3_up6u2")
+text = "Speak with Jambavan"
+kind = 3
+target_id = &"jambavan"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_h07s5"]
+script = ExtResource("3_up6u2")
+text = "Listen to Jambavan"
+kind = 6
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_4iqmg"]
+script = ExtResource("3_up6u2")
+text = "Climb Mount Mahendra for the leap"
+target_id = &"mahendra_peak"
+after = PackedStringArray("Hanuman|Like an arrow from the bow of Rama, I will fly to Lanka. If Sita is not there, I will search the heavens.|ch5_m01_step3_1")
 
 [resource]
-script = ExtResource("2_pqys2")
+script = ExtResource("4_rect5")
 id = "ch5_m01"
 title = "Remember your strength"
 chapter = 5
-summary = "Learn the great leap."
-outfit = "exile"
-intro = PackedStringArray()
+summary = "Jambavan reminds Hanuman who he is."
+outfit = "hanuman"
+objectives = Array[ExtResource("3_up6u2")]([SubResource("Resource_g5s8q"), SubResource("Resource_h07s5"), SubResource("Resource_4iqmg")])
+intro = PackedStringArray("Hanuman|They all speak of the sea, and I sit silent. What can one vanara do against it?|ch5_m01_intro_1")
+cinematic = SubResource("Resource_ucnkp")

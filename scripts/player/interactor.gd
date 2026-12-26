@@ -5,6 +5,7 @@ extends Area3D
 signal focus_changed(target: Interactable)
 
 var focus: Interactable
+var _used_at := -1000
 
 func _physics_process(_delta: float) -> void:
 	var best: Interactable = null
@@ -21,5 +22,9 @@ func _physics_process(_delta: float) -> void:
 		focus_changed.emit(focus)
 
 func interact() -> void:
+	# A double tap or a bouncing key counts once.
+	if Time.get_ticks_msec() - _used_at < 450:
+		return
 	if is_instance_valid(focus) and focus.can_interact():
+		_used_at = Time.get_ticks_msec()
 		focus.interact(owner)

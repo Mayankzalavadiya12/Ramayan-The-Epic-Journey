@@ -24,6 +24,7 @@ var flats: Array = []      # [x, z, radius, height]
 var paths: Array = []      # [PackedVector2Array, width]
 var sands: Array = []      # [x, z, radius]
 var rivers: Array = []     # [PackedVector2Array, width, depth]
+var seas: Array = []       # [Rect2, depth]
 var blocked: Array = []    # [x, z, radius]: no plants here
 var paved: Array = []      # [Rect2]: stone floor
 var meshes := {}
@@ -35,7 +36,7 @@ func _ready() -> void:
 	DirAccess.make_dir_recursive_absolute(MESHES)
 	# To build only one level: godot res://tools/build_levels.tscn -- chapter_3
 	var wanted := OS.get_cmdline_user_args()
-	for item: String in ["chapter_1", "chapter_2", "chapter_3", "chapter_4"]:
+	for item: String in ["chapter_1", "chapter_2", "chapter_3", "chapter_4", "chapter_5", "chapter_6", "chapter_7", "chapter_8_shore", "chapter_8_ayodhya"]:
 		if not SKIP.has(item) and (wanted.is_empty() or wanted.has(item)):
 			call("_build_" + item)
 	get_tree().quit()
@@ -44,7 +45,7 @@ func _ready() -> void:
 
 func _reset(name: String, level_size: float) -> void:
 	size = level_size
-	for list in [flats, paths, sands, rivers, blocked, paved]:
+	for list in [flats, paths, sands, rivers, seas, blocked, paved]:
 		list.clear()
 	root = Node3D.new()
 	root.name = name
@@ -73,6 +74,9 @@ func _along(line: PackedVector2Array, at: Vector2) -> float:
 func height(x: float, z: float) -> float:
 	var at := Vector2(x, z)
 	var h := noise.get_noise_2d(x, z) * hills + detail.get_noise_2d(x, z) * 0.25 * minf(hills, 1.0)
+	for sea: Array in seas:
+		var inside := minf(at.y - sea[0].position.y, sea[0].end.y - at.y)
+		h = lerpf(h, -sea[1], smoothstep(-6.0, 8.0, inside))
 	for flat: Array in flats:
 		var d := at.distance_to(Vector2(flat[0], flat[1]))
 		h = lerpf(flat[3], h, smoothstep(flat[2] * 0.75, flat[2] * 1.5, d))
@@ -332,6 +336,9 @@ func _many(name: String, places: Array, cell: float, group := "", seen_until := 
 
 func _is_clear(x: float, z: float, margin: float) -> bool:
 	var at := Vector2(x, z)
+	for sea: Array in seas: # Nothing grows in the sea.
+		if sea[0].grow(9.0).has_point(at):
+			return false
 	for item: Array in blocked:
 		if at.distance_to(Vector2(item[0], item[1])) < item[2] + margin:
 			return false
@@ -684,7 +691,7 @@ func _item(parent: Node, prop: String, id: String, prompt: String, at: Vector3, 
 
 # ------------------------------------------------------------------ Chapter 1
 
-func _build_chapter_1() -> void:
+func _ayodhya() -> DirectionalLight3D:
 	rng.seed = 11
 	noise.seed = 4
 	hills = 0.7
@@ -791,6 +798,11 @@ func _build_chapter_1() -> void:
 	_many("lotus", lotus, 50.0, "", 80.0)
 	_motes(Vector3(0, 3, 40), Vector3(20, 3, 50), 60, Color(1, 0.75, 0.35, 0.55))
 	var sun := _light(Vector3(-32, -128, 0), Color(1.0, 0.86, 0.66), 1.65, {"top": Color(0.20, 0.40, 0.66), "horizon": Color(0.95, 0.80, 0.60), "clouds": 0.48}, Color(0.86, 0.76, 0.62), 0.0022)
+	return sun
+
+func _build_chapter_1() -> void:
+	var sun := _ayodhya()
+	var people := root.get_node("People")
 	# Practice targets.
 	for item: Array in [[80, 10, 0.0], [82, 15, 0.0], [83, 20, 0.0], [82, 25, 0.0], [80, 30, 0.0], [74, 8, 0.0], [74, 32, 0.0], [77, 13, 1.6], [78, 20, 2.4], [77, 27, 1.6]]:
 		var target: ArcheryTarget = load("res://scenes/world/archery_target.tscn").instantiate()
@@ -1605,3 +1617,636 @@ func _spawner(parent: Node, at: Vector3, radius: float, waves: Array) -> void:
 		wave.enemies.assign(list)
 		node.waves.append(wave)
 	_add(parent, node)
+
+# ------------------------------------------------------------------ Chapters 5 and 6
+
+var story: Dictionary
+
+func _story(chapter: int) -> Dictionary:
+	if story.is_empty():
+		story = JSON.parse_string(FileAccess.get_file_as_string("res://tools/voice/chapters_5_6.json"))
+	return story[str(chapter)]
+
+## A person whose words are written in story_5_6.py under "who".
+func _teller(parent: Node, who: String, shown: String, model: String, at: Vector2, face: float, options := {}) -> Npc:
+	var node := _person(parent, who, shown, model, _ground(at.x, at.y), face, [], options)
+	node.lines = PackedStringArray(_story(chapter_number)["talk"][who])
+	node.talkable = true
+	return node
+
+## An actor who only stands or moves.
+func _actor(parent: Node, id: String, shown: String, model: String, at: Vector2, face: float, grow := 1.0, options := {}) -> Npc:
+	var node := _person(parent, id, shown, model, _ground(at.x, at.y), face, [], options)
+	node.size = grow
+	return node
+
+## A part of the army, standing in ranks.
+func _host(parent: Node, start: int, x: float, z: float, columns: int, rows: int, face: float) -> void:
+	for i in columns * rows:
+		var at := Vector2(x + (i % columns) * 2.1 + rng.randf_range(-0.4, 0.4), z + (i / columns) * 2.3 + rng.randf_range(-0.4, 0.4))
+		var person := _person(parent, "vanara_%d" % (start + i), "Vanara", "vanara", _ground(at.x, at.y), face + rng.randf_range(-0.2, 0.2), [], {"hand": "mace"} if i % 3 == 0 else {})
+		person.size = 0.92 + 0.05 * (i % 4)
+
+func _enemy(name: String) -> EnemyData:
+	return load("res://resources/enemies/%s.tres" % name)
+
+func _walls(z: float, reach: int) -> void:
+	for side in [-1.0, 1.0]:
+		for i in reach:
+			_prop("wall", _ground(side * (10.3 + i * 7.8), z))
+
+func _cliffs(places: Array) -> void:
+	for item: Array in places:
+		_rock("cliff", _ground(item[0], item[1]) - Vector3.UP * 0.9, item[0] * 1.7, item[2])
+		blocked.append([item[0], item[1], 6.0])
+
+func _build_chapter_5() -> void:
+	chapter_number = 5
+	rng.seed = 91
+	noise.seed = 41
+	hills = 2.4
+	edge_start = 143.0
+	_reset("Lanka", 320.0)
+	seas.append([Rect2(-200, -18, 400, 106), 5.0])
+	flats.append([0.0, 118.0, 22.0, 1.0])     # the shore where the vanaras sit
+	flats.append([-48.0, 112.0, 22.0, 9.0])   # Mount Mahendra
+	flats.append([22.0, 56.0, 9.0, 2.6])      # Mainaka
+	flats.append([-18.0, 30.0, 10.0, 1.2])    # where Surasa waits
+	flats.append([6.0, 4.0, 13.0, 1.0])       # the rock of Simhika
+	flats.append([0.0, -34.0, 16.0, 1.0])     # the landing
+	flats.append([0.0, -62.0, 14.0, 1.0])
+	flats.append([0.0, -92.0, 34.0, 1.0])     # the city
+	flats.append([22.0, -118.0, 22.0, 1.0])   # the palace
+	flats.append([-46.0, -106.0, 22.0, 1.0])  # the Ashoka grove
+	paths.append([PackedVector2Array([Vector2(0, 142), Vector2(0, 116), Vector2(-20, 112), Vector2(-40, 112)]), 3.6])
+	paths.append([PackedVector2Array([Vector2(0, -26), Vector2(0, -52), Vector2(0, -74), Vector2(10, -92), Vector2(22, -108)]), 5.0])
+	paths.append([PackedVector2Array([Vector2(0, -74), Vector2(-18, -86), Vector2(-36, -98)]), 4.0])
+	sands.append([0.0, 100.0, 16.0])
+	sands.append([0.0, -30.0, 14.0])
+	paved.append(Rect2(-12, -124, 50, 62))
+	_group("Places")
+	_group("People")
+	# The city behind its wall, with the gate that Lankini guards.
+	_prop("gate", _ground(0, -52), 0.0, 1.0, true)
+	_walls(-52, 8)
+	_cliffs([[-78, -52, 1.5], [78, -52, 1.5], [-80, -76, 1.4], [80, -76, 1.4], [-80, -104, 1.5], [80, -104, 1.5], [-70, -130, 1.6], [70, -130, 1.6], [-30, -138, 1.3], [-52, -136, 1.4]])
+	_prop("palace", _ground(22, -134), 0.0, 0.9, true)
+	for item: Array in [["house_a", -16, -68, 0.5], ["house_b", 17, -70, -0.5], ["house_c", -22, -80, 1.2], ["house_d", 30, -86, -1.57], ["house_a", -8, -90, 0.2],
+			["house_b", 40, -72, -0.9], ["house_c", -36, -72, 1.0], ["house_d", 46, -100, -1.4], ["house_a", -14, -114, 1.57], ["house_b", -8, -130, 0.3], ["house_c", 52, -86, -1.2], ["house_d", -52, -74, 0.9]]:
+		_prop(item[0], _ground(item[1], item[2]), item[3])
+	for x: float in [-7.0, 7.0]:
+		for z: float in [-60.0, -74.0, -96.0]:
+			_prop("lamp_post", _ground(x, z))
+			_fire(_ground(x, z) + Vector3.UP * 2.6, 0.45, z == -74.0)
+		_prop("banner", _ground(x, -57))
+	for item: Array in [[12, -108], [32, -108], [12, -122], [32, -122]]:
+		_prop("lamp_stone", _ground(item[0], item[1]))
+		_fire(_ground(item[0], item[1]) + Vector3.UP * 1.3, 0.55)
+	# Sita's tree in the grove.
+	var great: Array = [Transform3D(Basis(Vector3.UP, 0.4).scaled(Vector3(1.6, 1.5, 1.6)), _ground(-50, -110) - Vector3.UP * 0.4)]
+	_cylinder(_ground(-50, -110), 0.9, 5.0)
+	_many("tree_wide", great, 60.0)
+	var grove: Array = []
+	for i in 22:
+		var angle := TAU * i / 22.0
+		var at := Vector2(-46, -106) + Vector2(cos(angle), sin(angle)) * (15.0 + (i % 3) * 2.4)
+		if at.x < -38 or absf(at.y + 98) > 6.0:
+			grove.append(Transform3D(Basis(Vector3.UP, i * 2.1).scaled(Vector3.ONE * (0.9 + (i % 4) * 0.08)), _ground(at.x, at.y) - Vector3.UP * 0.1))
+	_many("tree_flower", grove, 40.0)
+	blocked.append([-46.0, -106.0, 20.0])
+	# Keep open where the films are taken and where the player walks.
+	for at: Vector3 in [Vector3(0, 118, 16), Vector3(14, 132, 8), Vector3(0, -34, 14), Vector3(0, -92, 34), Vector3(22, -112, 18), Vector3(-45, 112, 12), Vector3(8, 70, 6)]:
+		blocked.append([at.x, at.y, at.z])
+	for i in 25:
+		blocked.append([-84.0 + i * 7.0, -52.0, 7.0])
+	blocked.append([0.0, -95.0, 52.0])
+	blocked.append([2.0, 134.0, 9.0])
+	_terrain("lanka")
+	_water(-0.8, Rect2(-160, -40, 320, 150), "water_sea")
+	_mountains(70.0, Color(0.14, 0.19, 0.10), 57)
+	var everywhere := Rect2(-148, -150, 296, 296)
+	_trees({"tree_tall": 130, "tree_broad": 150, "tree_wide": 40, "tree_flower": 60}, everywhere, 5.5, 1.8)
+	_rocks({"rock_a": 70, "rock_b": 40}, Rect2(-130, -130, 260, 260))
+	_many("rock_c", _scatter(200, everywhere, 0.2, 0.0, 0.6, 1.7, [], 0.2), 50.0, "", 60.0)
+	_jungle(everywhere, 0.7)
+	_path_sides()
+	_many("grass_tuft", _scatter(6500, Rect2(-110, 90, 220, 55), 0.1, 0.0, 0.35, 0.85), 14.0, "grass", 34.0, false)
+	for item: Array in [["rock_a", 22, 56], ["rock_b", -18, 30], ["rock_b", 6, 4]]:
+		for i in 6:
+			var angle := TAU * i / 6.0 + float(item[1])
+			_prop(item[0], Vector3(item[1] + cos(angle) * 9.0, -1.1, item[2] + sin(angle) * 9.0), angle, 2.0)
+	_motes(Vector3(-46, 4, -106), Vector3(18, 4, 18), 70, Color(1, 0.8, 0.5, 0.6))
+	_motes(Vector3(0, 6, 40), Vector3(40, 6, 40), 90, Color(0.9, 0.95, 1.0, 0.5))
+	var sun := _light(Vector3(-24, 52, 0), Color(1.0, 0.77, 0.52), 1.7, {"top": Color(0.16, 0.28, 0.56), "horizon": Color(0.95, 0.66, 0.44), "clouds": 0.6}, Color(0.66, 0.56, 0.55), 0.0036, 1.05)
+	var flight := SeaFlight.new()
+	flight.name = "SeaFlight"
+	flight.sea = Rect2(-200, -16, 400, 102)
+	flight.islands.assign([Vector3(22, 56, 8.5), Vector3(-18, 30, 9.5), Vector3(6, 4, 12.0)])
+	_add(root, flight)
+	var size_change := SizeChange.new()
+	size_change.name = "SizeChange"
+	_add(root, size_change)
+	_place("mahendra_peak", -45, 112, 6.0)
+	_place("mainaka", 22, 56, 8.0)
+	_place("simhika_rock", 6, 8, 9.0)
+	_place("lanka_shore", 0, -30, 12.0)
+	_place("lanka_gate", 0, -42, 6.0)
+	_place("inside_lanka", 0, -64, 6.0)
+	_place("ravana_palace", 22, -108, 6.0)
+	_place("ashoka_grove", -36, -99, 6.0)
+	_place("ashoka_return", -45, -104, 6.0)
+	_actors_of_chapter_5()
+	_marker("Spawn", 2, 136)
+	_marker("Spawn_ch5_m02", -45, 110, 0.0, true)
+	_marker("Spawn_ch5_m03", 0, -30)
+	_marker("Spawn_ch5_m04", 0, -66, 0.0, true)
+	_marker("Back_palace", 20, -106)
+	_marker("Spawn_ch5_m05", -35, -98, 1.0, true)
+	_marker("Spawn_ch5_m06", -34, -96, -2.2)
+	_finish_level(5, "ambience_forest", sun, "res://scenes/levels/chapter_5_lanka.tscn")
+
+func _watch(parent: Node, at: Vector2, to: Vector2, back: String, model := "demon") -> void:
+	var guard := Watchman.new()
+	guard.name = "Watchman"
+	guard.character = load("res://assets/characters/%s.glb" % model)
+	guard.position = _ground(at.x, at.y)
+	guard.beat_end = _ground(to.x, to.y)
+	guard.back_to = NodePath("../../" + back)
+	_add(parent, guard)
+
+func _actors_of_chapter_5() -> void:
+	# On the southern shore.
+	var council := _content("Council", "ch5_m01", "")
+	_teller(council, "jambavan", "Jambavan", "jambavan", Vector2(0, 116), 0.1)
+	_actor(council, "angada", "Angada", "angada", Vector2(-2.6, 116.6), 0.5)
+	_host(council, 0, -13, 108, 4, 3, 0.4)
+	_host(council, 20, 6, 108, 4, 3, -0.4)
+	var growing := _content("Growing", "ch5_m01", "", 1, 1)
+	_actor(growing, "hanuman_film", "Hanuman", "hanuman", Vector2(3, 117), -0.4, 1.1, {"clip": "Sitting_Idle"})
+	# Surasa rises from the sea, and Simhika waits on her rock.
+	var serpent := _content("Serpent", "ch5_m02", "", 0, 1)
+	_teller(serpent, "surasa", "Surasa", "shurpanakha", Vector2(-18, 26), 0.6).size = 3.4
+	var shadow := _content("ShadowSeen", "ch5_m02", "", 2, 2)
+	_actor(shadow, "simhika_seen", "Simhika", "shurpanakha", Vector2(6, 0), 0.0, 2.4)
+	var catcher := _content("ShadowFight", "ch5_m02", "", 3, 3)
+	_spawner(catcher, _ground(6, 0), 0.5, [[_enemy("simhika")]])
+	var lady := _content("Guardian", "ch5_m03", "", 0, 0)
+	_actor(lady, "lankini_stands", "Lankini", "shurpanakha", Vector2(0, -47), 0.0, 1.55)
+	var fight := _content("GuardianFight", "ch5_m03", "", 1, 1)
+	_spawner(fight, _ground(0, -46), 0.5, [[_enemy("lankini")]])
+	# The watchmen of the sleeping city.
+	var night := _content("Night", "ch5_m04", "", 0, 0)
+	_watch(night, Vector2(-6, -76), Vector2(8, -76), "Spawn_ch5_m04")
+	_watch(night, Vector2(14, -90), Vector2(2, -84), "Spawn_ch5_m04", "demon_archer")
+	_watch(night, Vector2(26, -100), Vector2(14, -100), "Spawn_ch5_m04")
+	var deeper := _content("DeepNight", "ch5_m04", "", 1, 1)
+	_watch(deeper, Vector2(4, -90), Vector2(-4, -78), "Back_palace")
+	_watch(deeper, Vector2(-18, -96), Vector2(-24, -84), "Back_palace", "demon_archer")
+	_watch(deeper, Vector2(-30, -90), Vector2(-42, -92), "Back_palace")
+	# Sita under her tree.
+	var sorrow := _content("Grove", "ch5_m04", "end")
+	_teller(sorrow, "sita", "Sita", "sita", Vector2(-48, -108), 0.9, {"clip": "Sitting_Idle"})
+	_actor(sorrow, "grove_guard_1", "Demoness", "shurpanakha", Vector2(-53, -104), 1.9, 1.0, {"clip": "Sitting_Idle"})
+	_actor(sorrow, "grove_guard_2", "Demoness", "shurpanakha", Vector2(-45, -114), -0.4, 0.95, {"clip": "Sitting_Idle"})
+	var visit := _content("Visit", "ch5_m05", "", 0, 0)
+	_actor(visit, "ravana_grove", "Ravana", "ravana", Vector2(-40, -98), -2.3, 1.3)
+	_actor(visit, "trijata_film", "Trijata", "shabari", Vector2(-46, -106), -1.0).visible = false
+	# The destruction of the grove, and the princes of Lanka.
+	var broken := _content("GroveFight", "ch5_m06", "", 0, 0)
+	_spawner(broken, _ground(-24, -90), 7.0, [[_enemy("khara_demon"), _enemy("khara_demon"), _enemy("khara_demon"), _enemy("khara_demon")],
+		[_enemy("khara_demon"), _enemy("khara_demon"), _enemy("khara_demon"), _enemy("khara_demon")]])
+	var prince := _content("AkshaFight", "ch5_m06", "", 1, 1)
+	_spawner(prince, _ground(-14, -84), 3.0, [[_enemy("aksha")]])
+	var court := _content("Court", "ch5_m06", "", 2, 2)
+	_actor(court, "ravana_court", "Ravana", "ravana", Vector2(22, -117), 0.0, 1.35)
+	_actor(court, "hanuman_court", "Hanuman", "hanuman", Vector2(20, -112), 2.9, 1.1)
+	_actor(court, "vibhishana_court", "Vibhishana", "sumantra", Vector2(17, -115), 0.9)
+	for i in 6:
+		_actor(court, "court_guard_%d" % i, "Demon", "demon" if i % 2 else "demon_archer", Vector2(13.0 + (i % 3) * 9.0 + (i % 3) * 0.3, -113.0 - (i / 3) * 5.0), (1.2 if i % 3 == 0 else -1.2), 1.0, {"hand": "spear"})
+	var towers := _content("Towers", "ch5_m06", "")
+	for at: Vector2 in [Vector2(-16, -68), Vector2(17, -70), Vector2(-22, -80), Vector2(30, -86), Vector2(-8, -90), Vector2(40, -72), Vector2(-36, -72), Vector2(46, -100)]:
+		var spot := BurnSpot.new()
+		spot.name = "BurnSpot"
+		spot.position = _ground(at.x, at.y)
+		spot.radius = 6.5
+		_add(towers, spot)
+	var home := _content("Home", "ch5_m06", "", 5, 5)
+	_teller(home, "rama_waits", "Rama", "rama", Vector2(0, 118), 0.0, {"bow": true})
+	_actor(home, "lakshmana_waits", "Lakshmana", "lakshmana", Vector2(2.2, 118.4), -0.3, 1.0, {"bow": true})
+	_actor(home, "sugriva_waits", "Sugriva", "sugriva", Vector2(-2.4, 118.6), 0.3)
+	_host(home, 40, -10, 122, 4, 2, 0.2)
+
+## One length of Nala's bridge: stones and trunks, flat on the water.
+func _bridge_part(holder: Node, index: int, z: float) -> StaticBody3D:
+	var body := StaticBody3D.new()
+	body.name = "Span%d" % index
+	body.position = Vector3(0, 0, z)
+	_add(holder, body)
+	var shape := CollisionShape3D.new()
+	shape.shape = BoxShape3D.new()
+	shape.shape.size = Vector3(7.0, 1.0, 4.2)
+	shape.position.y = 0.0
+	_add(body, shape)
+	var deck := MeshInstance3D.new()
+	deck.name = "Deck"
+	deck.mesh = BoxMesh.new()
+	deck.mesh.size = Vector3(7.0, 0.9, 4.1)
+	var stone := StandardMaterial3D.new()
+	stone.albedo_texture = load("res://assets/textures/real_rock_albedo.jpg")
+	stone.normal_enabled = true
+	stone.normal_texture = load("res://assets/textures/real_rock_normal.jpg")
+	stone.albedo_color = Color(0.85, 0.76, 0.64)
+	stone.uv1_triplanar = true
+	stone.uv1_scale = Vector3.ONE * 0.3
+	deck.mesh.material = stone
+	_add(body, deck)
+	# A low wall that cannot be seen, so that nobody steps off the side.
+	for side: float in [-1.0, 1.0]:
+		var rail := CollisionShape3D.new()
+		rail.name = "Rail"
+		rail.shape = BoxShape3D.new()
+		rail.shape.size = Vector3(0.4, 1.8, 4.3)
+		rail.position = Vector3(side * 3.6, 1.2, 0)
+		_add(body, rail)
+	for side: float in [-1.0, 1.0]:
+		for i in 2:
+			var rock: Node3D = load(PROP % ["rock_a", "rock_b"][(index + i) % 2]).instantiate()
+			rock.name = "Edge"
+			rock.position = Vector3(side * 3.7, 0.0, -1.0 + i * 2.0)
+			rock.rotation.y = index * 1.7 + i
+			rock.scale = Vector3.ONE * (0.34 + ((index + i) % 3) * 0.06)
+			_add(body, rock)
+	return body
+
+func _build_chapter_6() -> void:
+	chapter_number = 6
+	rng.seed = 33
+	noise.seed = 53
+	hills = 2.6
+	edge_start = 143.0
+	_reset("Setu", 320.0)
+	seas.append([Rect2(-200, -78, 400, 104), 5.0])
+	flats.append([0.0, 118.0, 18.0, 1.2])
+	flats.append([0.0, 72.0, 24.0, 1.0])      # the camp of the army
+	flats.append([0.0, 36.0, 17.0, 0.7])      # the shore
+	flats.append([0.0, -96.0, 30.0, 0.9])     # the beach of Lanka
+	paths.append([PackedVector2Array([Vector2(0, 142), Vector2(6, 118), Vector2(-4, 96), Vector2(0, 72), Vector2(0, 26)]), 5.0])
+	paths.append([PackedVector2Array([Vector2(0, -78), Vector2(0, -112)]), 5.0])
+	sands.append([0.0, 36.0, 24.0])
+	sands.append([0.0, -92.0, 24.0])
+	_group("Places")
+	_group("People")
+	_cliffs([[-17, 112, 1.3], [23, 112, 1.3], [-22, 100, 1.1], [18, 98, 1.0]])
+	# The camp, the city beyond the sea, and its wall.
+	for item: Array in [[-18, 66], [20, 68], [-22, 82], [18, 86]]:
+		_prop("hut", _ground(item[0], item[1]), item[0] * 0.1)
+	for x: float in [-9.0, 9.0]:
+		_prop("banner", _ground(x, 58))
+		_prop("banner", _ground(x, 30))
+	_fire(_ground(-10, 74) + Vector3.UP * 0.5, 1.0)
+	_prop("firewood", _ground(-10, 74))
+	_prop("gate", _ground(0, -122), 0.0, 1.0, true)
+	_walls(-122, 7)
+	_prop("palace", _ground(0, -142), 0.0, 1.0, true)
+	for x: float in [-6.0, 6.0]:
+		_fire(_ground(x, -117) + Vector3.UP * 3.0, 0.9)
+	for at: Vector3 in [Vector3(0, 36, 20), Vector3(0, 72, 26), Vector3(0, -96, 24), Vector3(10, 52, 10)]:
+		blocked.append([at.x, at.y, at.z])
+	for i in 17:
+		blocked.append([-56.0 + i * 7.0, -122.0, 7.0])
+	blocked.append([0.0, 134.0, 9.0])
+	_terrain("setu")
+	_water(-0.8, Rect2(-160, -96, 320, 140), "water_sea")
+	_mountains(70.0, Color(0.15, 0.20, 0.11), 71)
+	var everywhere := Rect2(-148, -150, 296, 296)
+	_trees({"tree_tall": 160, "tree_broad": 150, "tree_wide": 40, "tree_flower": 40}, everywhere, 5.5, 2.0)
+	_rocks({"rock_a": 80, "rock_b": 50}, Rect2(-130, -130, 260, 260))
+	_many("rock_c", _scatter(200, everywhere, 0.2, 0.0, 0.6, 1.7, [], 0.2), 50.0, "", 60.0)
+	_jungle(everywhere, 0.6)
+	_path_sides()
+	_many("grass_tuft", _scatter(6000, Rect2(-100, 45, 200, 95), 0.1, 0.0, 0.35, 0.8), 14.0, "grass", 34.0, false)
+	var sun := _light(Vector3(-34, 40, 0), Color(1.0, 0.86, 0.66), 1.75, {"top": Color(0.20, 0.40, 0.68), "horizon": Color(0.96, 0.80, 0.62), "clouds": 0.5}, Color(0.70, 0.70, 0.68), 0.0036, 1.0)
+	var holder := _group("Bridge", world)
+	var parts: Array[NodePath] = []
+	for i in 24:
+		var span := _bridge_part(holder, i, 24.0 - i * 4.3)
+		parts.append(NodePath("../World/Bridge/Span%d" % i))
+	var work := BridgeWork.new()
+	work.name = "BridgeWork"
+	work.pile = _ground(2.5, 35)
+	work.start = Vector3(0, 0.6, 26)
+	work.step = Vector3(0, 0, -4.3)
+	work.parts = parts
+	work.per_stone = 4
+	_add(root, work)
+	for item: Array in [["rock_a", 0, 0, 2.2], ["rock_b", 1.4, 0.6, 1.8], ["rock_a", -1.2, 1.0, 1.5]]:
+		_rock(item[0], _ground(7.5 + item[1], 35 + item[2]) - Vector3.UP * 0.3, item[1], item[3])
+	_place("pass", 2, 100, 7.0)
+	_place("sea_shore", 0, 38, 7.0)
+	_place("prayer", 0, 28, 4.0)
+	_place("mid_sea", 0, -28, 5.0)
+	_place("lanka_beach", 0, -90, 8.0)
+	_actors_of_chapter_6()
+	_marker("Spawn", 0, 138)
+	_marker("Spawn_ch6_m02", 0, 46)
+	_marker("Spawn_ch6_m03", 0, 44)
+	_marker("Spawn_ch6_m04", 0, 50)
+	_marker("Spawn_ch6_m05", 0, 38)
+	_marker("Spawn_ch6_m06", 0, 34, 0.0, true)
+	_finish_level(6, "ambience_forest", sun, "res://scenes/levels/chapter_6_setu.tscn")
+
+func _actors_of_chapter_6() -> void:
+	var march := _content("March", "ch6_m01", "", 0, 1)
+	_host(march, 0, -9, 56, 8, 4, PI)
+	_actor(march, "sugriva_march", "Sugriva", "sugriva", Vector2(3, 42), PI)
+	var camp := _content("Camp", "ch6_m02", "ch6_m05")
+	_host(camp, 40, -20, 56, 6, 3, PI)
+	_host(camp, 70, 14, 56, 5, 3, PI)
+	_actor(camp, "lakshmana", "Lakshmana", "lakshmana", Vector2(-3.4, 40), 2.8, 1.0, {"bow": true})
+	_actor(camp, "nala", "Nala", "vanara", Vector2(-3, 31), 2.6, 1.1, {"hand": "mace"})
+	_teller(camp, "sugriva", "Sugriva", "sugriva", Vector2(-6, 45), 2.2)
+	_teller(camp, "hanuman", "Hanuman", "hanuman", Vector2(6, 45), -2.2, {"hand": "mace"})
+	var welcome := _content("Welcome", "ch6_m02", "")
+	_teller(welcome, "vibhishana", "Vibhishana", "sumantra", Vector2(0, 42), 0.0)
+	var flying := _content("Arrival", "ch6_m02", "", 0, 0)
+	_actor(flying, "vibhishana_air", "Vibhishana", "sumantra", Vector2(4, 20), 0.0, 1.0, {"clip": "Jump"}).walks = false
+	var waiting := _content("Ocean", "ch6_m03", "", 1, 1)
+	_actor(waiting, "rama_prays", "Rama", "rama", Vector2(0, 26), PI, 1.0, {"bow": true})
+	var sea := _actor(waiting, "sagara_film", "Sagara", "sage", Vector2(0, 8), 0.0, 3.2)
+	sea.visible = false
+	var stones := _content("Stones", "ch6_m04", "")
+	for i in 6:
+		_item(stones, "rock_a", "boulder", "Lift the rock", _ground(-24 + i * 9.6, 50 + (i % 3) * 7.0), 0.8, i)
+	for i in 4:
+		_item(stones, "stump", "trunk", "Carry the trunk", _ground(-20 + i * 13.0, 80 + (i % 2) * 6.0), 1.0, i * 2.0)
+	var crossing := _content("Crossing", "ch6_m06", "")
+	for i in 14:
+		var vanara := _person(crossing, "vanara_%d" % (100 + i), "Vanara", "vanara", Vector3((i % 3 - 1) * 2.2, 0.5, 14.0 - i * 6.0), PI, [], {"hand": "mace"} if i % 3 == 0 else {})
+		vanara.size = 0.92 + 0.04 * (i % 4)
+	_actor(crossing, "lakshmana_crosses", "Lakshmana", "lakshmana", Vector2(3, -90), PI, 1.0, {"bow": true})
+
+# ------------------------------------------------------------------ Chapters 7 and 8
+
+func _sena(parent: Node, at: Vector2, count: int, captains: Array = []) -> void:
+	var node := Sena.new()
+	node.name = "Sena"
+	node.count = count
+	node.captains = PackedStringArray(captains)
+	node.position = _ground(at.x, at.y)
+	_add(parent, node)
+
+func _flight(mission: String, vimana: bool, islands: Array, carry := -1) -> void:
+	var node := MissionFlight.new()
+	node.name = "MissionFlight"
+	node.mission_id = mission
+	node.vimana = vimana
+	node.carry_from_step = carry
+	node.islands.assign(islands)
+	_add(root, node)
+
+func _build_chapter_7() -> void:
+	chapter_number = 7
+	rng.seed = 61
+	noise.seed = 71
+	hills = 2.0
+	edge_start = 143.0
+	_reset("WarOfLanka", 320.0)
+	flats.append([0.0, 92.0, 26.0, 1.0])      # the camp of Rama
+	flats.append([0.0, 36.0, 42.0, 0.8])      # the battlefield
+	flats.append([0.0, -10.0, 34.0, 0.8])
+	flats.append([0.0, -44.0, 18.0, 1.0])     # the gate
+	flats.append([0.0, -82.0, 34.0, 1.0])     # the court of Ravana
+	flats.append([-62.0, 22.0, 20.0, 1.0])    # Nikumbhila
+	flats.append([100.0, 80.0, 22.0, 16.0])   # the mountain of herbs
+	paths.append([PackedVector2Array([Vector2(0, 112), Vector2(0, 40), Vector2(0, -40), Vector2(0, -92)]), 5.0])
+	paths.append([PackedVector2Array([Vector2(-4, 56), Vector2(-30, 40), Vector2(-60, 24)]), 4.0])
+	sands.append([0.0, 36.0, 30.0])
+	sands.append([0.0, -12.0, 26.0])
+	sands.append([0.0, 92.0, 16.0])
+	paved.append(Rect2(-18, -108, 36, 50))
+	_group("Places")
+	_group("People")
+	_prop("gate", _ground(0, -40), 0.0, 1.0, true)
+	_walls(-40, 8)
+	_cliffs([[-78, -40, 1.5], [78, -40, 1.5], [-80, -68, 1.4], [80, -68, 1.4], [-76, -100, 1.5], [76, -100, 1.5], [-50, -130, 1.6], [50, -130, 1.6]])
+	_prop("palace", _ground(0, -116), 0.0, 0.9, true)
+	for item: Array in [["house_a", -30, -60, 1.0], ["house_b", 32, -62, -1.0], ["house_c", -40, -84, 1.4], ["house_d", 40, -88, -1.4], ["house_a", -34, -104, 0.6], ["house_b", 36, -108, -0.7]]:
+		_prop(item[0], _ground(item[1], item[2]), item[3])
+	for x: float in [-9.0, 9.0]:
+		for z: float in [-56.0, -74.0, -94.0]:
+			_prop("lamp_post", _ground(x, z))
+			_fire(_ground(x, z) + Vector3.UP * 2.6, 0.45, z == -74.0)
+		_prop("banner", _ground(x, -45))
+		_prop("banner", _ground(x, 80))
+		_prop("banner", _ground(x * 1.6, 98))
+	for item: Array in [[-20, 90], [22, 92], [-24, 104], [20, 108]]:
+		_prop("hut", _ground(item[0], item[1]), item[0] * 0.1)
+	# What is left of broken chariots, and fires on the field.
+	for item: Array in [[-22, 28, 0.6], [24, 8, 2.3], [-18, -14, 4.0], [27, 42, 1.2]]:
+		_prop("chariot_broken", _ground(item[0], item[1]), item[2])
+		_fire(_ground(item[0], item[1]) + Vector3.UP * 0.6, 1.3)
+	_prop("fire_altar", _ground(-66, 18), 0.4, 1.3)
+	_fire(_ground(-66, 18) + Vector3.UP * 1.2, 1.4)
+	var grove: Array = []
+	for i in 18:
+		var angle := TAU * i / 18.0
+		var at := Vector2(-62, 22) + Vector2(cos(angle), sin(angle)) * (17.0 + (i % 3) * 2.0)
+		if at.x < -52:
+			grove.append(Transform3D(Basis(Vector3.UP, i * 2.1).scaled(Vector3.ONE * 1.1), _ground(at.x, at.y) - Vector3.UP * 0.1))
+	_many("tree_wide", grove, 40.0)
+	for at: Vector3 in [Vector3(0, 92, 30), Vector3(0, 36, 44), Vector3(0, -10, 36), Vector3(0, -82, 40), Vector3(-62, 22, 18), Vector3(100, 80, 18), Vector3(-30, 40, 10)]:
+		blocked.append([at.x, at.y, at.z])
+	for i in 25:
+		blocked.append([-84.0 + i * 7.0, -40.0, 7.0])
+	_terrain("war_of_lanka")
+	_mountains(70.0, Color(0.16, 0.16, 0.12), 83)
+	var everywhere := Rect2(-148, -150, 296, 296)
+	_trees({"tree_tall": 130, "tree_broad": 140, "tree_wide": 30}, everywhere, 6.0, 2.2)
+	_rocks({"rock_a": 90, "rock_b": 60}, Rect2(-130, -130, 260, 260))
+	_many("rock_c", _scatter(260, everywhere, 0.2, 0.0, 0.6, 1.7, [], 0.2), 50.0, "", 60.0)
+	_jungle(everywhere, 0.5)
+	_many("grass_tuft", _scatter(4500, Rect2(-100, 50, 200, 90), 0.1, 0.0, 0.3, 0.7), 14.0, "grass", 34.0, false)
+	for i in 14:
+		var angle := TAU * i / 14.0
+		_prop("rock_b", _ground(100 + cos(angle) * 17.0, 80 + sin(angle) * 17.0) - Vector3.UP * 0.6, angle * 3.0, 2.4)
+	_motes(Vector3(0, 3, 20), Vector3(40, 3, 50), 130, Color(1, 0.55, 0.25, 0.7))
+	_motes(Vector3(100, 19, 80), Vector3(12, 3, 12), 80, Color(0.6, 1.0, 0.7, 0.8))
+	var sun := _light(Vector3(-20, -46, 0), Color(1.0, 0.70, 0.46), 1.75, {"top": Color(0.17, 0.20, 0.42), "horizon": Color(0.90, 0.52, 0.34), "clouds": 0.68}, Color(0.60, 0.45, 0.42), 0.0046, 1.05)
+	_place("ravana_hall", 0, -76, 7.0)
+	_place("camp", 0, 86, 9.0)
+	_place("nikumbhila", -55, 23, 8.0)
+	_place("herb_peak", 100, 80, 12.0)
+	_flight("ch7_m04", false, [Vector3(100, 80, 14)], 3)
+	_actors_of_chapter_7()
+	_marker("Spawn", 0, 82)
+	_marker("Spawn_ch7_m02", 0, 52, 0.0, true)
+	_marker("Spawn_ch7_m03", 0, 14)
+	_marker("Spawn_ch7_m04", 0, 82, 0.0, true)
+	_marker("Spawn_ch7_m05", -34, 42, 1.0, true)
+	_marker("Spawn_ch7_m06", 0, 24, 0.0, true)
+	_finish_level(7, "ambience_forest", sun, "res://scenes/levels/chapter_7_war.tscn")
+
+func _actors_of_chapter_7() -> void:
+	var camp := _content("RamaCamp", "ch7_m01", "ch7_m03")
+	_actor(camp, "rama_camp", "Rama", "rama", Vector2(0, 90), PI, 1.0, {"bow": true})
+	_actor(camp, "lakshmana_camp", "Lakshmana", "lakshmana", Vector2(2.4, 90.6), PI, 1.0, {"bow": true})
+	_actor(camp, "sugriva_camp", "Sugriva", "sugriva", Vector2(-2.6, 90.6), 2.8)
+	_host(camp, 0, -15, 96, 5, 3, PI)
+	_host(camp, 20, 6, 96, 5, 3, PI)
+	var court := _content("Court", "ch7_m01", "", 0, 1)
+	_teller(court, "ravana_throne", "Ravana", "ravana", Vector2(0, -92), 0.0).size = 1.4
+	for i in 4:
+		_actor(court, "hall_guard_%d" % i, "Demon", "demon" if i % 2 else "demon_archer", Vector2([-7.0, 7.0, -7.0, 7.0][i], [-88.0, -88.0, -80.0, -80.0][i]), [1.4, -1.4, 1.4, -1.4][i], 1.0, {"hand": "spear"})
+	var seize := _content("Seize", "ch7_m01", "", 2, 2)
+	_spawner(seize, _ground(0, -80), 6.0, [[_enemy("khara_demon"), _enemy("khara_demon"), _enemy("khara_demon"), _enemy("khara_demon")]])
+	var army := _content("Army", "ch7_m02", "")
+	_sena(army, Vector2(0, 46), 10, ["Sugriva", "Angada"])
+	var ranks := _content("Ranks", "ch7_m02", "", 0, 0)
+	var forest := _enemy("khara_demon")
+	var archer := _enemy("demon_archer")
+	_spawner(ranks, _ground(0, 6), 10.0, [[forest, forest, forest, forest, archer], [forest, archer, forest, forest, forest]])
+	var gatekeeper := _content("Gatekeeper", "ch7_m02", "", 1, 1)
+	_spawner(gatekeeper, _ground(0, -24), 1.0, [[_enemy("dhumraksha")]])
+	var risen := _content("Risen", "ch7_m03", "", 0, 0)
+	_actor(risen, "kumbhakarna_film", "Kumbhakarna", "viradha", Vector2(0, -44), 0.0, 3.0, {"hand": "mace"})
+	var giant := _content("Giant", "ch7_m03", "", 1, 1)
+	_spawner(giant, _ground(0, -18), 0.5, [[_enemy("kumbhakarna")]])
+	var help := _content("Help", "ch7_m03", "")
+	_sena(help, Vector2(0, 16), 8, ["Sugriva"])
+	var fallen := _content("Fallen", "ch7_m04", "")
+	_actor(fallen, "jambavan", "Jambavan", "jambavan", Vector2(0, 86), 0.0, 1.0, {"clip": "Sitting_Idle"})
+	_actor(fallen, "lakshmana_fallen", "Lakshmana", "lakshmana", Vector2(-3, 88), 1.0, 1.0, {"clip": "Death01"}).walks = false
+	for i in 9:
+		_actor(fallen, "wounded_%d" % i, "Vanara", "vanara", Vector2(-12 + i * 3.0, 92.0 + (i % 3) * 3.0), i * 1.3, 0.95, {"clip": "Death01"}).walks = false
+	var herbs := _content("Herbs", "ch7_m04", "", 2)
+	for i in 4:
+		_item(herbs, "bush_flower", "herb", "Gather the herb", _ground([93.0, 106.0, 101.0, 96.0][i], [77.0, 75.0, 87.0, 85.0][i]), 1.0, i)
+	var side := _content("Nikumbhila", "ch7_m05", "")
+	_actor(side, "vibhishana_guide", "Vibhishana", "sumantra", Vector2(-50, 30), 2.4)
+	_actor(side, "hanuman_guide", "Hanuman", "hanuman", Vector2(-46, 27), 2.6, 1.0, {"hand": "mace"})
+	var rite := _content("Rite", "ch7_m05", "", 0, 0)
+	_actor(rite, "indrajit_rite", "Indrajit", "khara", Vector2(-64, 19), 1.4, 1.2, {"clip": "Sitting_Idle"})
+	var wardens := _content("Wardens", "ch7_m05", "", 1, 1)
+	_spawner(wardens, _ground(-58, 22), 6.0, [[forest, forest, forest], [forest, archer, forest]])
+	var prince := _content("Prince", "ch7_m05", "", 2, 2)
+	_spawner(prince, _ground(-64, 19), 0.5, [[_enemy("indrajit")]])
+	var comes := _content("RavanaComes", "ch7_m06", "", 0, 0)
+	_actor(comes, "ravana_film", "Ravana", "ravana", Vector2(0, -8), 0.0, 1.55)
+	_actor(comes, "agastya", "Agastya", "sage", Vector2(0, 30), 0.0)
+	var duel := _content("Duel", "ch7_m06", "", 1, 1)
+	_spawner(duel, _ground(0, -10), 0.5, [[_enemy("ravana")]])
+	var last := _content("LastArrow", "ch7_m06", "", 2, 2)
+	_actor(last, "ravana_end", "Ravana", "ravana", Vector2(0, -8), 0.0, 1.55)
+	var host := _content("WarHost", "ch7_m06", "")
+	_sena(host, Vector2(0, 34), 8, ["Hanuman", "Sugriva"])
+	var car: Node3D = load(PROP % "chariot").instantiate()
+	car.name = "ChariotOfIndra"
+	car.position = _ground(8, 30)
+	car.rotation.y = PI
+	_add(host, car)
+
+func _build_chapter_8_shore() -> void:
+	chapter_number = 8
+	rng.seed = 19
+	noise.seed = 37
+	hills = 2.6
+	edge_start = 143.0
+	_reset("FarewellToLanka", 320.0)
+	seas.append([Rect2(-200, -32, 400, 78), 5.0])
+	flats.append([0.0, 86.0, 28.0, 1.0])
+	flats.append([-32.0, -66.0, 22.0, 9.0])   # the hills of Kishkindha
+	flats.append([20.0, -118.0, 22.0, 1.0])   # Panchavati
+	paths.append([PackedVector2Array([Vector2(0, 112), Vector2(0, 52)]), 5.0])
+	sands.append([0.0, 56.0, 18.0])
+	_group("Places")
+	_group("People")
+	for x: float in [-10.0, 10.0]:
+		_prop("banner", _ground(x, 76))
+		_prop("banner", _ground(x, 96))
+	_fire(_ground(0, 79) + Vector3.UP * 0.3, 1.6)
+	_prop("pavilion", _ground(0, 108), PI, 1.6, true)
+	_cliffs([[-50, -70, 1.6], [-20, -82, 1.3], [-46, -52, 1.2]])
+	_prop("cave", _ground(-36, -72), 0.4, 1.0, true)
+	_prop("hut", _ground(20, -122), 0.2, 1.3, true)
+	_prop("fire_altar", _ground(24, -114), 0.3, 0.9)
+	var great: Array = []
+	for i in 5:
+		great.append(Transform3D(Basis(Vector3.UP, i * 1.3).scaled(Vector3.ONE * 1.5), _ground(20 + cos(i * 1.26) * 16.0, -118 + sin(i * 1.26) * 14.0) - Vector3.UP * 0.4))
+	_many("tree_wide", great, 60.0)
+	var holder := _group("Bridge", world)
+	for i in 21:
+		_bridge_part(holder, i, 46.0 - i * 4.0)
+	for at: Vector3 in [Vector3(0, 86, 32), Vector3(-32, -66, 20), Vector3(20, -118, 20)]:
+		blocked.append([at.x, at.y, at.z])
+	_terrain("farewell")
+	_water(-0.8, Rect2(-160, -52, 320, 118), "water_sea")
+	_mountains(70.0, Color(0.15, 0.21, 0.11), 97)
+	var everywhere := Rect2(-148, -150, 296, 296)
+	_trees({"tree_tall": 160, "tree_broad": 160, "tree_wide": 40, "tree_flower": 80}, everywhere, 5.5, 2.0)
+	_rocks({"rock_a": 70, "rock_b": 40}, Rect2(-130, -130, 260, 260))
+	_jungle(everywhere, 0.6)
+	_many("grass_tuft", _scatter(4500, Rect2(-100, 50, 200, 90), 0.1, 0.0, 0.3, 0.7), 14.0, "grass", 34.0, false)
+	_motes(Vector3(0, 4, 82), Vector3(20, 4, 20), 70, Color(1, 0.85, 0.5, 0.7))
+	var sun := _light(Vector3(-30, 30, 0), Color(1.0, 0.84, 0.62), 1.7, {"top": Color(0.20, 0.38, 0.68), "horizon": Color(0.98, 0.78, 0.56), "clouds": 0.5}, Color(0.74, 0.68, 0.62), 0.0030, 1.05)
+	_place("view_setu", 0, 0, 16.0)
+	_place("view_hills", -28, -62, 18.0)
+	_place("view_hut", 20, -114, 18.0)
+	_flight("ch8_m02", true, [])
+	var gathering := _content("Gathering", "ch8_m01", "")
+	_teller(gathering, "vibhishana", "Vibhishana", "sumantra", Vector2(3, 72), 0.0)
+	_actor(gathering, "lakshmana_farewell", "Lakshmana", "lakshmana", Vector2(-4, 83), 2.6, 1.0, {"bow": true})
+	_actor(gathering, "hanuman_farewell", "Hanuman", "hanuman", Vector2(5, 84), -2.4)
+	_host(gathering, 0, -18, 90, 5, 3, PI)
+	_host(gathering, 20, 9, 90, 5, 3, PI)
+	var reunion := _content("Reunion", "ch8_m01", "", 1, 1)
+	_actor(reunion, "rama_reunion", "Rama", "rama", Vector2(-1.4, 82), PI, 1.0, {"bow": true})
+	_actor(reunion, "sita_film", "Sita", "sita", Vector2(0, 70), 0.0)
+	_actor(reunion, "agni_film", "Agni", "sage", Vector2(1.6, 78), 0.0, 1.5).visible = false
+	var hills_folk := _content("HillFolk", "ch8_m02", "")
+	_host(hills_folk, 40, -38, -66, 4, 3, 0.0)
+	_marker("Spawn", 0, 90)
+	_marker("Spawn_ch8_m02", 0, 58, 0.0, true)
+	_finish_level(8, "ambience_forest", sun, "res://scenes/levels/chapter_8_shore.tscn")
+
+func _build_chapter_8_ayodhya() -> void:
+	chapter_number = 8
+	rng.seed = 11
+	noise.seed = 4
+	hills = 0.7
+	edge_start = 98.0
+	var sun := _ayodhya()
+	var people := root.get_node("People")
+	_prop("hut", _ground(-58, 66), 1.2, 1.2)
+	_fire(_ground(-54, 62) + Vector3.UP * 0.4, 0.8)
+	var homecoming := _content("Homecoming", "ch8_m03", "")
+	_teller(homecoming, "bharata", "Bharata", "bharata", Vector2(-50, 60), 1.9)
+	var lamps := _content("Lamps", "ch8_m04", "")
+	for i in 10:
+		var at := Vector2(-4.2 if i % 2 == 0 else 4.2, 64.0 - (i / 2) * 18.0)
+		var stone: Node3D = load(PROP % "lamp_stone").instantiate()
+		stone.name = "LampStone"
+		stone.position = _ground(at.x, at.y)
+		_add(lamps, stone)
+		var spot := BurnSpot.new()
+		spot.name = "LampSpot"
+		spot.target_id = &"diya"
+		spot.gentle = true
+		spot.radius = 2.4
+		spot.position = _ground(at.x, at.y)
+		_add(lamps, spot)
+	var feast := _content("Feast", "ch8_m04", "end")
+	for i in 16:
+		var side := -1.0 if i % 2 else 1.0
+		_person(feast, "joyful_%d" % i, "Citizen", "citizen_woman" if i % 3 else "citizen_man", Vector3(side * (8.0 + (i % 3)), 0, 60.0 - i * 5.0), -side * PI / 2, [], {"clip": "Idle_Talking"})
+	var crown := _content("Coronation", "ch8_m05", "")
+	_person(crown, "rama_king", "Rama", "rama_royal", Vector3(0, 1.34, -40), 0.0, [], {"clip": "Namaste"})
+	_person(crown, "sita_queen", "Sita", "sita", Vector3(-1.3, 1.34, -40), 0.0, [], {"clip": "Namaste"})
+	_person(crown, "vasishtha", "Vasishtha", "sage", Vector3(1.6, 1.34, -39.4), -1.2)
+	_person(crown, "lakshmana_court", "Lakshmana", "lakshmana", Vector3(-3.4, 1.34, -39), 0.3, [], {"bow": true})
+	_person(crown, "bharata_court", "Bharata", "bharata", Vector3(3.6, 1.34, -39), -0.3)
+	_teller(crown, "hanuman", "Hanuman", "hanuman", Vector2(3.0, -27), 0.0)
+	_host(crown, 0, -12, -28, 3, 3, PI)
+	_marker("Spawn", -44, 62, 1.4)
+	_marker("Spawn_ch8_m04", 0, 74, 0.0, true)
+	_marker("Spawn_ch8_m05", 0, -22, 0.0, true)
+	_finish_level(8, "ambience_city", sun, "res://scenes/levels/chapter_8_ayodhya.tscn")

@@ -1,19 +1,53 @@
 [gd_resource type="Resource" script_class="ChapterData" format=3]
 
-[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="1_72dfj"]
-[ext_resource type="Resource" path="res://resources/missions/ch7_m01.tres" id="2_x2nma"]
-[ext_resource type="Resource" path="res://resources/missions/ch7_m02.tres" id="3_gn4gi"]
-[ext_resource type="Resource" path="res://resources/missions/ch7_m03.tres" id="4_qbn7j"]
-[ext_resource type="Resource" path="res://resources/missions/ch7_m04.tres" id="5_8lcfy"]
-[ext_resource type="Resource" path="res://resources/missions/ch7_m05.tres" id="6_14l1q"]
-[ext_resource type="Resource" path="res://resources/missions/ch7_m06.tres" id="7_50fbb"]
-[ext_resource type="Script" path="res://scripts/resources/chapter_data.gd" id="8_ajbwe"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_gn4gi"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_qbn7j"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="3_8lcfy"]
+[ext_resource type="Resource" path="res://resources/missions/ch7_m01.tres" id="4_14l1q"]
+[ext_resource type="Resource" path="res://resources/missions/ch7_m02.tres" id="5_50fbb"]
+[ext_resource type="Resource" path="res://resources/missions/ch7_m03.tres" id="6_ajbwe"]
+[ext_resource type="Resource" path="res://resources/missions/ch7_m04.tres" id="7_i44no"]
+[ext_resource type="Resource" path="res://resources/missions/ch7_m05.tres" id="8_hohmi"]
+[ext_resource type="Resource" path="res://resources/missions/ch7_m06.tres" id="9_ud5vm"]
+[ext_resource type="Script" path="res://scripts/resources/chapter_data.gd" id="10_owmup"]
+
+[sub_resource type="Resource" id="Resource_xmakh"]
+script = ExtResource("2_qbn7j")
+from = Vector3(40, 22, 130)
+to = Vector3(20, 14, 110)
+look_from = Vector3(0, 3, 40)
+look_to = Vector3(0, 5, -40)
+duration = 6.0
+speaker = "Narrator"
+text = "The army of the vanaras closed around Lanka on every side. Inside, Ravana made ready for war."
+voice = "ch7_film_1"
+sound = "war_drums"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_t1cgo"]
+script = ExtResource("2_qbn7j")
+from = Vector3(5, 3, 96)
+to = Vector3(3, 2.8, 93)
+look_from = Vector3(0, 2.2, 86)
+look_to = Vector3(0, 2.2, 86)
+fov = 40.0
+duration = 6.0
+speaker = "Rama"
+text = "Before the first arrow flies, let one more chance for peace be given. Angada, go to Ravana."
+voice = "ch7_film_2"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_8gulk"]
+script = ExtResource("1_gn4gi")
+shots = Array[ExtResource("2_qbn7j")]([SubResource("Resource_xmakh"), SubResource("Resource_t1cgo")])
 
 [resource]
-script = ExtResource("8_ajbwe")
+script = ExtResource("10_owmup")
 number = 7
 title = "The Great War of Lanka"
 place = "Lanka"
 summary = "The greatest battles, and the victory of dharma."
 accent = Color(0.6392157, 0.13725491, 0.10980392, 1)
-missions = Array[ExtResource("1_72dfj")]([ExtResource("2_x2nma"), ExtResource("3_gn4gi"), ExtResource("4_qbn7j"), ExtResource("5_8lcfy"), ExtResource("6_14l1q"), ExtResource("7_50fbb")])
+level_scene = "res://scenes/levels/chapter_7_war.tscn"
+film = SubResource("Resource_8gulk")
+missions = Array[ExtResource("3_8lcfy")]([ExtResource("4_14l1q"), ExtResource("5_50fbb"), ExtResource("6_ajbwe"), ExtResource("7_i44no"), ExtResource("8_hohmi"), ExtResource("9_ud5vm")])

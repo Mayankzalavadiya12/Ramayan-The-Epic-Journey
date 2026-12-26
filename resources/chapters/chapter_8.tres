@@ -1,18 +1,39 @@
 [gd_resource type="Resource" script_class="ChapterData" format=3]
 
-[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="1_et6qh"]
-[ext_resource type="Resource" path="res://resources/missions/ch8_m01.tres" id="2_4yv3d"]
-[ext_resource type="Resource" path="res://resources/missions/ch8_m02.tres" id="3_5038t"]
-[ext_resource type="Resource" path="res://resources/missions/ch8_m03.tres" id="4_u28qt"]
-[ext_resource type="Resource" path="res://resources/missions/ch8_m04.tres" id="5_xtlsr"]
-[ext_resource type="Resource" path="res://resources/missions/ch8_m05.tres" id="6_dollq"]
-[ext_resource type="Script" path="res://scripts/resources/chapter_data.gd" id="7_sda7u"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_5038t"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_u28qt"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="3_xtlsr"]
+[ext_resource type="Resource" path="res://resources/missions/ch8_m01.tres" id="4_dollq"]
+[ext_resource type="Resource" path="res://resources/missions/ch8_m02.tres" id="5_sda7u"]
+[ext_resource type="Resource" path="res://resources/missions/ch8_m03.tres" id="6_dnjry"]
+[ext_resource type="Resource" path="res://resources/missions/ch8_m04.tres" id="7_eke45"]
+[ext_resource type="Resource" path="res://resources/missions/ch8_m05.tres" id="8_ym5fc"]
+[ext_resource type="Script" path="res://scripts/resources/chapter_data.gd" id="9_26ji2"]
+
+[sub_resource type="Resource" id="Resource_ya7lx"]
+script = ExtResource("2_u28qt")
+from = Vector3(24, 10, 116)
+to = Vector3(14, 7, 106)
+look_from = Vector3(0, 3, 86)
+look_to = Vector3(0, 3, 70)
+duration = 6.0
+speaker = "Narrator"
+text = "The war was over. Vibhishana was crowned king of Lanka, and Hanuman ran to give Sita the news."
+voice = "ch8_film_1"
+sound = "conch"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_uiik6"]
+script = ExtResource("1_5038t")
+shots = Array[ExtResource("2_u28qt")]([SubResource("Resource_ya7lx")])
 
 [resource]
-script = ExtResource("7_sda7u")
+script = ExtResource("9_26ji2")
 number = 8
 title = "Return to Ayodhya"
 place = "Ayodhya"
 summary = "Lamps, joy and the coronation."
-accent = Color(0.8784314, 0.6901961, 0.2509804, 1)
-missions = Array[ExtResource("1_et6qh")]([ExtResource("2_4yv3d"), ExtResource("3_5038t"), ExtResource("4_u28qt"), ExtResource("5_xtlsr"), ExtResource("6_dollq")])
+accent = Color(0.8784314, 0.64705884, 0.14901961, 1)
+level_scene = "res://scenes/levels/chapter_8_shore.tscn"
+film = SubResource("Resource_uiik6")
+missions = Array[ExtResource("3_xtlsr")]([ExtResource("4_dollq"), ExtResource("5_sda7u"), ExtResource("6_dnjry"), ExtResource("7_eke45"), ExtResource("8_ym5fc")])

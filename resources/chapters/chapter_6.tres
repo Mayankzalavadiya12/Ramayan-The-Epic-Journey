@@ -1,19 +1,52 @@
 [gd_resource type="Resource" script_class="ChapterData" format=3]
 
-[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="1_skwf3"]
-[ext_resource type="Resource" path="res://resources/missions/ch6_m01.tres" id="2_nuscm"]
-[ext_resource type="Resource" path="res://resources/missions/ch6_m02.tres" id="3_y04np"]
-[ext_resource type="Resource" path="res://resources/missions/ch6_m03.tres" id="4_cxjem"]
-[ext_resource type="Resource" path="res://resources/missions/ch6_m04.tres" id="5_7cdx2"]
-[ext_resource type="Resource" path="res://resources/missions/ch6_m05.tres" id="6_jhn6r"]
-[ext_resource type="Resource" path="res://resources/missions/ch6_m06.tres" id="7_phll1"]
-[ext_resource type="Script" path="res://scripts/resources/chapter_data.gd" id="8_p0tad"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_y04np"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_cxjem"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="3_7cdx2"]
+[ext_resource type="Resource" path="res://resources/missions/ch6_m01.tres" id="4_jhn6r"]
+[ext_resource type="Resource" path="res://resources/missions/ch6_m02.tres" id="5_phll1"]
+[ext_resource type="Resource" path="res://resources/missions/ch6_m03.tres" id="6_p0tad"]
+[ext_resource type="Resource" path="res://resources/missions/ch6_m04.tres" id="7_b0fr8"]
+[ext_resource type="Resource" path="res://resources/missions/ch6_m05.tres" id="8_wvlsh"]
+[ext_resource type="Resource" path="res://resources/missions/ch6_m06.tres" id="9_hdw34"]
+[ext_resource type="Script" path="res://scripts/resources/chapter_data.gd" id="10_8k4qt"]
+
+[sub_resource type="Resource" id="Resource_tr7ux"]
+script = ExtResource("2_cxjem")
+from = Vector3(50, 24, 150)
+to = Vector3(24, 16, 130)
+look_from = Vector3(0, 2, 90)
+look_to = Vector3(0, 2, 30)
+duration = 6.0
+speaker = "Narrator"
+text = "With Sugriva's army behind him, Rama marched south to the shore of the great ocean."
+voice = "ch6_film_1"
+sound = "war_drums"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_wkb1w"]
+script = ExtResource("2_cxjem")
+from = Vector3(8, 4, 70)
+to = Vector3(5, 3, 62)
+look_from = Vector3(0, 2, 40)
+look_to = Vector3(0, 2, -60)
+duration = 6.0
+speaker = "Narrator"
+text = "Before them lay a hundred yojanas of water. Beyond it stood Lanka."
+voice = "ch6_film_2"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_jetma"]
+script = ExtResource("1_y04np")
+shots = Array[ExtResource("2_cxjem")]([SubResource("Resource_tr7ux"), SubResource("Resource_wkb1w")])
 
 [resource]
-script = ExtResource("8_p0tad")
+script = ExtResource("10_8k4qt")
 number = 6
 title = "The Construction of Ram Setu"
 place = "The sea shore"
 summary = "Build the bridge together."
 accent = Color(0.24705882, 0.5254902, 0.627451, 1)
-missions = Array[ExtResource("1_skwf3")]([ExtResource("2_nuscm"), ExtResource("3_y04np"), ExtResource("4_cxjem"), ExtResource("5_7cdx2"), ExtResource("6_jhn6r"), ExtResource("7_phll1")])
+level_scene = "res://scenes/levels/chapter_6_setu.tscn"
+film = SubResource("Resource_jetma")
+missions = Array[ExtResource("3_7cdx2")]([ExtResource("4_jhn6r"), ExtResource("5_phll1"), ExtResource("6_p0tad"), ExtResource("7_b0fr8"), ExtResource("8_wvlsh"), ExtResource("9_hdw34")])

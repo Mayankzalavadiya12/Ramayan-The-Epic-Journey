@@ -44,6 +44,9 @@ func _ready() -> void:
 		node.visible = false
 	touch.visible = GameManager.is_touch()
 	$Play/Keys.visible = not GameManager.is_touch()
+	if GameManager.is_touch(): # Larger words for a small screen.
+		for label: Label in [mission_title, mission_text, hint, arrow_name]:
+			label.add_theme_font_size_override("font_size", label.get_theme_font_size("font_size") + 6)
 	EventBus.mission_started.connect(_on_mission_started)
 	EventBus.objective_changed.connect(_on_objective_changed)
 	EventBus.mission_completed.connect(_on_mission_completed)
@@ -56,8 +59,19 @@ func _ready() -> void:
 		defeat.visible = true
 		UiEffects.open(defeat.get_node("Text")))
 	GameManager.state_changed.connect(_on_state)
+	get_viewport().size_changed.connect(_fit_screen)
+	_fit_screen()
 	_connect_player(_level.get_node("Player"))
 	_on_state(GameManager.state)
+
+## Keeps the bars and buttons clear of a notch or rounded corners.
+func _fit_screen() -> void:
+	var edge := GameManager.safe_margins()
+	for part: Control in [play_ui, touch]:
+		part.offset_left = edge.x
+		part.offset_top = edge.y
+		part.offset_right = -edge.z
+		part.offset_bottom = -edge.w
 
 func _exit_tree() -> void:
 	GameManager.state_changed.disconnect(_on_state)

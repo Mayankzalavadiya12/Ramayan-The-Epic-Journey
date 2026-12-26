@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/viradha.glb" id="1_y7j1o"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="2_rkyav"]
+[ext_resource type="PackedScene" path="res://assets/environments/mace.glb" id="3_ixecw"]
+
+[resource]
+script = ExtResource("2_rkyav")
+id = &"dhumraksha"
+display_name = "Dhumraksha"
+model = ExtResource("1_y7j1o")
+weapon = ExtResource("3_ixecw")
+scale = 1.15
+health = 320.0
+damage = 14.0
+walk_speed = 1.3
+run_speed = 3.4
+sight = 60.0
+attack_range = 2.3
+attack_cooldown = 2.3
+boss = true

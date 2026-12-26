@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" path="res://assets/textures/ui/icon_music.png" id="i_music"]
 [ext_resource type="Texture2D" path="res://assets/textures/ui/icon_back.png" id="i_back"]
 [ext_resource type="Texture2D" path="res://assets/textures/ui/icon_check.png" id="i_check"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icon_war.png" id="i_war"]
 [ext_resource type="Texture2D" path="res://assets/textures/ui/divider.png" id="divider"]
 [ext_resource type="Texture2D" path="res://assets/textures/ui/flank.png" id="flank"]
 [ext_resource type="Texture2D" path="res://assets/textures/ui/logo_en.png" id="logo"]
@@ -102,7 +103,7 @@ offset_right = 500
 offset_bottom = 268
 
 [node name="Buttons" type="VBoxContainer" parent="Title"]
-theme_override_constants/separation = 13
+theme_override_constants/separation = 9
 anchor_left = 0
 anchor_top = 0
 anchor_right = 0
@@ -113,42 +114,49 @@ offset_right = 434
 offset_bottom = 830
 
 [node name="Continue" type="Button" parent="Title/Buttons"]
-custom_minimum_size = Vector2(350, 68)
+custom_minimum_size = Vector2(350, 62)
 text = "Continue"
 theme_type_variation = &"NavButton"
 icon = ExtResource("i_play")
 alignment = 0
 
 [node name="NewGame" type="Button" parent="Title/Buttons"]
-custom_minimum_size = Vector2(350, 68)
+custom_minimum_size = Vector2(350, 62)
 text = "New game"
 theme_type_variation = &"NavButton"
 icon = ExtResource("i_scroll")
 alignment = 0
 
 [node name="Chapters" type="Button" parent="Title/Buttons"]
-custom_minimum_size = Vector2(350, 68)
+custom_minimum_size = Vector2(350, 62)
 text = "Chapters"
 theme_type_variation = &"NavButton"
 icon = ExtResource("i_book")
 alignment = 0
 
+[node name="War" type="Button" parent="Title/Buttons"]
+custom_minimum_size = Vector2(350, 62)
+text = "War"
+theme_type_variation = &"NavButton"
+icon = ExtResource("i_war")
+alignment = 0
+
 [node name="Settings" type="Button" parent="Title/Buttons"]
-custom_minimum_size = Vector2(350, 68)
+custom_minimum_size = Vector2(350, 62)
 text = "Settings"
 theme_type_variation = &"NavButton"
 icon = ExtResource("i_gear")
 alignment = 0
 
 [node name="Credits" type="Button" parent="Title/Buttons"]
-custom_minimum_size = Vector2(350, 68)
+custom_minimum_size = Vector2(350, 62)
 text = "Credits"
 theme_type_variation = &"NavButton"
 icon = ExtResource("i_star")
 alignment = 0
 
 [node name="Quit" type="Button" parent="Title/Buttons"]
-custom_minimum_size = Vector2(350, 68)
+custom_minimum_size = Vector2(350, 62)
 text = "Quit"
 theme_type_variation = &"NavButton"
 icon = ExtResource("i_exit")

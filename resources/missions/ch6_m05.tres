@@ -3,11 +3,20 @@
 [ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_llfuy"]
 [ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_hahwo"]
 
+[sub_resource type="Resource" id="Resource_gtw4g"]
+script = ExtResource("1_llfuy")
+text = "Carry stones from the pile to the end of the bridge"
+kind = 2
+target_id = &"bridge_part"
+count = 6
+after = PackedStringArray("Narrator|On the first day they laid fourteen yojanas. In five days, the bridge touched Lanka.|ch6_m05_step1_1", "Nala|It is done, lord. A road across the ocean.|ch6_m05_step1_2")
+
 [resource]
 script = ExtResource("2_hahwo")
 id = "ch6_m05"
 title = "Building the bridge"
 chapter = 6
-summary = "Place every part of the bridge."
+summary = "Lay the bridge across the sea."
 outfit = "exile"
-intro = PackedStringArray()
+objectives = Array[ExtResource("1_llfuy")]([SubResource("Resource_gtw4g")])
+intro = PackedStringArray("Nala|Measure with the cords! Keep the line straight!|ch6_m05_intro_1")

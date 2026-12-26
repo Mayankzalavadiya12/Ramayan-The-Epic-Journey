@@ -3,11 +3,32 @@
 [ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_iu16y"]
 [ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_psymr"]
 
+[sub_resource type="Resource" id="Resource_vole8"]
+script = ExtResource("1_iu16y")
+text = "Go to the grove of Nikumbhila"
+target_id = &"nikumbhila"
+after = PackedStringArray("Vibhishana|If he finishes this sacrifice, no one can defeat him. Stop it now.|ch7_m05_step1_1")
+
+[sub_resource type="Resource" id="Resource_xq121"]
+script = ExtResource("1_iu16y")
+text = "Break the guard around the sacrifice"
+kind = 1
+count = 6
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_tkn5k"]
+script = ExtResource("1_iu16y")
+text = "Defeat Indrajit"
+kind = 1
+target_id = &"indrajit"
+after = PackedStringArray("Lakshmana|If Rama is true to dharma, let this arrow not fail.|ch7_m05_step3_1", "Narrator|So fell Indrajit, the greatest warrior of Lanka.|ch7_m05_step3_2")
+
 [resource]
 script = ExtResource("2_psymr")
 id = "ch7_m05"
 title = "Lakshmana and Indrajit"
 chapter = 7
-summary = "Fight beside Lakshmana."
-outfit = "exile"
-intro = PackedStringArray()
+summary = "Stop the sacrifice at Nikumbhila."
+outfit = "lakshmana"
+objectives = Array[ExtResource("1_iu16y")]([SubResource("Resource_vole8"), SubResource("Resource_xq121"), SubResource("Resource_tkn5k")])
+intro = PackedStringArray("Lakshmana|Brother, give me leave. I will not return while Indrajit fights.|ch7_m05_intro_1")

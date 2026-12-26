@@ -3,11 +3,26 @@
 [ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_vu2ai"]
 [ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_nnnmd"]
 
+[sub_resource type="Resource" id="Resource_jvvmk"]
+script = ExtResource("1_vu2ai")
+text = "Break the first ranks of Lanka"
+kind = 1
+count = 10
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_314k6"]
+script = ExtResource("1_vu2ai")
+text = "Defeat Dhumraksha at the gate"
+kind = 1
+target_id = &"dhumraksha"
+after = PackedStringArray("Sugriva|The gate is ours! Forward, vanaras!|ch7_m02_step2_1")
+
 [resource]
 script = ExtResource("2_nnnmd")
 id = "ch7_m02"
 title = "The gates of Lanka"
 chapter = 7
-summary = "Open the gate of the city."
-outfit = "exile"
-intro = PackedStringArray()
+summary = "Lead the army to the city gate."
+outfit = "hanuman"
+objectives = Array[ExtResource("1_vu2ai")]([SubResource("Resource_jvvmk"), SubResource("Resource_314k6")])
+intro = PackedStringArray("Sugriva|Trees and rocks in every hand! Today Lanka will hear us.|ch7_m02_intro_1")

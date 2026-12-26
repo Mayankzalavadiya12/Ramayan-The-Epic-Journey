@@ -25,7 +25,7 @@ func arrow() -> ArrowData:
 	return arrows[current]
 
 func available(index: int) -> bool:
-	return arrows[index].ability == &"" or SaveManager.has_ability(arrows[index].ability)
+	return GameManager.in_war() or arrows[index].ability == &"" or SaveManager.has_ability(arrows[index].ability)
 
 func next_arrow() -> void:
 	for step in range(1, arrows.size() + 1):

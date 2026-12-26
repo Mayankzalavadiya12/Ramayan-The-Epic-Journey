@@ -12,6 +12,13 @@ const TIPS: PackedStringArray = [
 const NIGHT := Color(0.022, 0.034, 0.066)
 const TEXTURES := "res://assets/textures/%s"
 
+## The new picture is now fully on screen: films and voices may begin.
+signal revealed
+
+## Frames drawn behind the cover before it opens. A phone builds its shaders
+## in the first frames, which would otherwise stutter or show black.
+const WARM_UP := 6
+
 var busy := false
 var _shade: ColorRect
 var _title: Label
@@ -101,10 +108,20 @@ func change_scene(path: String, title := "") -> void:
 	else:
 		get_tree().change_scene_to_packed(packed)
 		await get_tree().scene_changed
-		await get_tree().process_frame
+		for i in WARM_UP:
+			await get_tree().process_frame
 	busy = false
 	await fade_in()
 	_decorate(false, "") # The next film or blink is plain.
+	revealed.emit()
+
+## True while the screen is hidden or still fading.
+func is_covering() -> bool:
+	return busy or visible
+
+func until_revealed() -> void:
+	while is_covering():
+		await get_tree().process_frame
 
 ## A plain, soft change to a scene that is already being loaded (the splash screen uses it).
 func switch_to(path: String) -> void:
@@ -114,9 +131,11 @@ func switch_to(path: String) -> void:
 		await get_tree().process_frame
 	get_tree().change_scene_to_packed(ResourceLoader.load_threaded_get(path))
 	await get_tree().scene_changed
-	await get_tree().process_frame
+	for i in WARM_UP:
+		await get_tree().process_frame
 	busy = false
 	await fade_in(0.7)
+	revealed.emit()
 
 func fade_out(time := 0.45) -> void:
 	if not visible:

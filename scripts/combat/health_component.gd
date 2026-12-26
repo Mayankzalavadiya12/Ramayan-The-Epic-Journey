@@ -12,6 +12,8 @@ signal died
 
 var value := 100.0
 var invulnerable := false
+## Health cannot fall below this. A story fight can hold an enemy here.
+var floor_value := 0.0
 var _since_hit := 99.0
 
 func _ready() -> void:
@@ -29,7 +31,7 @@ func take(amount: float) -> bool:
 	if invulnerable or is_dead() or amount <= 0.0:
 		return false
 	_since_hit = 0.0
-	value = maxf(value - amount, 0.0)
+	value = maxf(value - amount, floor_value)
 	changed.emit(value, maximum)
 	damaged.emit(amount)
 	if is_dead():

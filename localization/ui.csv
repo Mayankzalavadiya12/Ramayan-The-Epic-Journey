@@ -247,3 +247,166 @@ Angada,अंगद
 Nila,नील
 Jambavan,जाम्बवान
 Vanara,वानर
+War,युद्ध
+Gada,गदा
+Victory,विजय
+The battle is lost,युद्ध हार गए
+Fight again,फिर से लड़ें
+Back to War,युद्ध सूची पर लौटें
+Dharma has won the day.,आज धर्म की जीत हुई।
+%s vs %s,%s बनाम %s
+Army of %s,%s की सेना
+Lead the vanara sena against the army of Lanka,लंका की सेना के विरुद्ध वानर सेना का नेतृत्व करें
+Break the rakshasa army,राक्षस सेना को तोड़ें
+Defeat %s,%s को हराएँ
+Meghnad,मेघनाद
+Kumbhakarna,कुंभकर्ण
+Meghnad has vanished!,मेघनाद अदृश्य हो गया!
+Ravana is furious. His guards are coming!,रावण क्रोधित है। उसके रक्षक आ रहे हैं!
+Ram Sena,राम सेना
+Ravan Sena,रावण सेना
+Select battle,युद्ध चुनें
+Start battle,युद्ध आरंभ करें
+vs %s,बनाम %s
+Rakshasa,राक्षस
+Demon archer,राक्षस धनुर्धर
+Vibhishana,विभीषण
+Indrajit,इंद्रजीत
+Vajradamshtra,वज्रदंष्ट्र
+Dhumraksha,धूम्राक्ष
+Rakshasa army,राक्षस सेना
+Lanka Battlefield Begins,लंका का रणक्षेत्र
+Vanar Sena vs Rakshasa Sena,वानर सेना बनाम राक्षस सेना
+Hanuman's Powerful Battle,हनुमान का महायुद्ध
+Lakshmana vs Indrajit,लक्ष्मण बनाम इंद्रजीत
+Kumbhakarna Battle,कुंभकर्ण से युद्ध
+Final Battle: Rama vs Ravana,अंतिम युद्ध: राम बनाम रावण
+Break the first line of the rakshasa army before the gates of Lanka.,लंका के द्वार पर राक्षस सेना की पहली पंक्ति तोड़िए।
+Lead the vanaras as Angada and defeat the commander Vajradamshtra.,अंगद बनकर वानरों का नेतृत्व कीजिए और सेनापति वज्रदंष्ट्र को हराइए।
+Win the western gate with the gada. Dhumraksha shakes the ground: jump or move away.,गदा से पश्चिम द्वार जीतिए। धूम्राक्ष धरती हिलाता है: कूदिए या दूर हटिए।
+Indrajit vanishes by his magic. Watch for him and strike when he appears.,इंद्रजीत माया से अदृश्य होता है। उस पर नज़र रखिए और प्रकट होते ही वार कीजिए।
+The giant has woken. Keep your distance and dodge when the ground glows.,"महाकाय जाग उठा है। दूरी रखिए, और धरती चमके तो बचिए।"
+"Weaken Ravana, then end the war with the Brahmastra.","रावण को निर्बल कीजिए, फिर ब्रह्मास्त्र से युद्ध समाप्त कीजिए।"
+Missions,अभियान
+Free battle,मुक्त युद्ध
+Difficulty,कठिनाई
+Missions won: %d of %d,जीते गए अभियान: %d / %d
+Win the mission before this one to open it.,इसे खोलने के लिए पिछला अभियान जीतिए।
+Next mission,अगला अभियान
+Time %d:%02d    Enemies defeated %d    Health %d%%,समय %d:%02d    पराजित शत्रु %d    स्वास्थ्य %d%%
+Brahmastra,ब्रह्मास्त्र
+Indrastra,इंद्रास्त्र
+Gada Prahar,गदा प्रहार
+Bhumi Prahar,भूमि प्रहार
+Brahmastra!,ब्रह्मास्त्र!
+Indrastra!,इंद्रास्त्र!
+Gada Prahar!,गदा प्रहार!
+Bhumi Prahar!,भूमि प्रहार!
+READY,तैयार
+The astra is not ready yet,अस्त्र अभी तैयार नहीं है
+No enemy to strike,सामने कोई शत्रु नहीं
+Too tired,बहुत थक गए हैं
+%s has vanished!,%s अदृश्य हो गया!
+Use the Brahmastra now!,अब ब्रह्मास्त्र चलाइए!
+Strike with the Brahmastra,ब्रह्मास्त्र से प्रहार कीजिए
+Ravana looses burning arrows. Move!,रावण अग्नि बाण छोड़ रहा है। हटिए!
+WASD move   Space jump   Ctrl dodge   Left mouse: bow   F astra   V shield   R sword   Esc pause,WASD चलें   Space कूदें   Ctrl बचें   बायाँ क्लिक: धनुष   F अस्त्र   V ढाल   R तलवार   Esc रोकें
+WASD move   Space jump   Ctrl dodge   Left mouse: gada   F astra   V shield   R gada blow   Esc pause,WASD चलें   Space कूदें   Ctrl बचें   बायाँ क्लिक: गदा   F अस्त्र   V ढाल   R गदा प्रहार   Esc रोकें
+Remember your strength,अपना बल याद करो
+Speak with Jambavan,जाम्बवान से बात करो
+Listen to Jambavan,जाम्बवान की बात सुनो
+Climb Mount Mahendra for the leap,छलांग के लिए महेन्द्र पर्वत पर चढ़ो
+Across the ocean,सागर पार
+Leap south over the ocean,समुद्र के ऊपर दक्षिण की ओर छलांग लगाओ
+"Face Surasa, the mother of serpents",नागमाता सुरसा का सामना करो
+Something is dragging your shadow. Go down to the rock,कोई तुम्हारी छाया खींच रहा है। चट्टान पर उतरो
+"Defeat Simhika, who catches shadows",छाया पकड़ने वाली सिंहिका को हराओ
+Fly on to the shore of Lanka,लंका के तट तक उड़ो
+The gate of Lanka,लंका का द्वार
+Go to the gate of Lanka,लंका के द्वार तक जाओ
+"Defeat Lankini, the guardian",नगर की रक्षिका लंकिनी को हराओ
+Enter the city,नगर में प्रवेश करो
+City of gold,सोने की लंका
+Search Ravana's palace. Do not let the guards see you,रावण का महल खोजो। पहरेदार तुम्हें देख न पाएँ
+One garden is left: the Ashoka grove,"एक उपवन बाकी है, अशोक वाटिका"
+Rama's message,राम का संदेश
+Hide in the tree,वृक्ष पर छिपे रहो
+Come down and speak with Sita,नीचे उतरकर सीता से बात करो
+Lanka on fire,लंका दहन
+Break the grove and beat Ravana's soldiers,वाटिका उजाड़ो और रावण के सैनिकों को हराओ
+Defeat prince Aksha,राजकुमार अक्ष को हराओ
+Stand before Ravana,रावण के सामने खड़े हो
+Set the towers of Lanka alight,लंका के महलों में आग लगाओ
+See that Sita is safe,देखो कि सीता सुरक्षित हैं
+Leap home and bring Rama the news,लौटकर श्रीराम को समाचार दो
+March to the sea,सागर की ओर कूच
+Lead the army through the pass,सेना को घाटी से आगे ले चलो
+Reach the shore of the ocean,समुद्र के तट पर पहुँचो
+Vibhishana comes,विभीषण का आगमन
+Someone is coming across the sky,आकाश से कोई आ रहा है
+Ask Sugriva what he fears,सुग्रीव से उनकी शंका पूछो
+Ask Hanuman for his counsel,हनुमान की सलाह लो
+Welcome Vibhishana,विभीषण का स्वागत करो
+The ocean answers,सागर का उत्तर
+Go to the water's edge to pray,प्रार्थना के लिए जल के पास जाओ
+Wait for the ocean,समुद्र की प्रतीक्षा करो
+Stones and trees,पत्थर और पेड़
+Gather rocks for Nala,नल के लिए शिलाएँ इकट्ठी करो
+Bring the trunks of fallen trees,गिरे पेड़ों के तने लाओ
+Building the bridge,सेतु निर्माण
+Carry stones from the pile to the end of the bridge,ढेर से पत्थर उठाकर सेतु के सिरे तक पहुँचाओ
+Crossing to Lanka,लंका की ओर
+Walk the bridge to the middle of the sea,सेतु पर चलकर समुद्र के बीच पहुँचो
+Step onto the shore of Lanka,लंका के तट पर कदम रखो
+Look upon Lanka,लंका को देखो
+Mainaka,मैनाक
+Surasa,सुरसा
+Simhika,सिंहिका
+Lankini,लंकिनी
+Trijata,त्रिजटा
+Sagara,सागर
+Nala,नल
+Demoness,राक्षसी
+Demon,राक्षस
+Prince Aksha,राजकुमार अक्ष
+A guard saw you! Stay out of the light on the ground.,पहरेदार ने तुम्हें देख लिया! ज़मीन पर पड़ी रोशनी से दूर रहो।
+The sea is deep here,यहाँ समुद्र गहरा है
+Lift the rock,शिला उठाओ
+Carry the trunk,तना उठाओ
+WASD move   Space jump   Ctrl dodge   Left mouse: gada   E speak   Esc pause,WASD चलो   Space कूदो   Ctrl बचो   बायाँ माउस: गदा   E बात करो   Esc रोकें
+Angada's message,अंगद का संदेश
+Walk into Lanka as Rama's envoy,श्रीराम के दूत बनकर लंका में जाओ
+Give Ravana the message,रावण को संदेश सुनाओ
+Throw off Ravana's guards,रावण के सैनिकों को झटक दो
+Return to Rama,श्रीराम के पास लौटो
+The gates of Lanka,लंका के द्वार
+Break the first ranks of Lanka,लंका की पहली पंक्ति को तोड़ो
+Defeat Dhumraksha at the gate,द्वार पर धूम्राक्ष को हराओ
+The ground shakes,धरती काँप रही है
+Stop Kumbhakarna,कुम्भकर्ण को रोको
+The mountain of herbs,संजीवनी पर्वत
+Night on the battlefield,रणभूमि में रात
+Fly to the mountain of herbs,उड़कर औषधि पर्वत पर पहुँचो
+Find the four healing herbs,चारों औषधियाँ खोजो
+Carry the peak back to the camp,पर्वत को शिविर तक ले चलो
+Lakshmana and Indrajit,लक्ष्मण और इन्द्रजीत
+Go to the grove of Nikumbhila,निकुम्भिला के उपवन में जाओ
+Break the guard around the sacrifice,यज्ञ के पहरेदारों को हराओ
+Defeat Indrajit,इन्द्रजीत को हराओ
+Rama and Ravana,राम-रावण युद्ध
+Ravana comes to the field,रावण रणभूमि में आता है
+Fight Ravana,रावण से युद्ध करो
+The arrow of Brahma,ब्रह्मास्त्र
+Meeting Sita again,सीता से पुनर्मिलन
+Speak with King Vibhishana,राजा विभीषण से बात करो
+Sita is brought to Rama,सीता को राम के पास लाया जाता है
+The Pushpaka Vimana,पुष्पक विमान
+Fly over the bridge to the sea,विमान से सेतु के ऊपर उड़ो
+Fly over Kishkindha,किष्किन्धा के ऊपर से गुज़रो
+Fly over Panchavati,पंचवटी के ऊपर से गुज़रो
+Bharata's wait,भरत की प्रतीक्षा
+Send Hanuman's news to Bharata: go to Nandigrama,नन्दिग्राम जाकर भरत से मिलो
+City of lamps,दीपों की नगरी
+Light the lamps along the royal road,राजमार्ग के दीप जलाओ
+The coronation,राज्याभिषेक
+Speak with Hanuman,हनुमान से बात करो

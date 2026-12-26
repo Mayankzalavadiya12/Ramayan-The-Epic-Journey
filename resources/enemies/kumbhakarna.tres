@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/viradha.glb" id="1_wag6m"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="2_620dj"]
+[ext_resource type="PackedScene" path="res://assets/environments/mace.glb" id="3_rm1es"]
+
+[resource]
+script = ExtResource("2_620dj")
+id = &"kumbhakarna"
+display_name = "Kumbhakarna"
+model = ExtResource("1_wag6m")
+weapon = ExtResource("3_rm1es")
+scale = 2.8
+health = 900.0
+damage = 20.0
+walk_speed = 1.4
+run_speed = 2.6
+sight = 60.0
+attack_range = 4.2
+attack_cooldown = 2.8
+boss = true

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/khara.glb" id="1_0bocs"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="2_rs2aw"]
+[ext_resource type="PackedScene" path="res://assets/environments/mace.glb" id="3_s6782"]
+
+[resource]
+script = ExtResource("2_rs2aw")
+id = &"aksha"
+display_name = "Prince Aksha"
+model = ExtResource("1_0bocs")
+weapon = ExtResource("3_s6782")
+health = 360.0
+damage = 14.0
+sight = 60.0
+attack_range = 2.1
+attack_cooldown = 2.0
+boss = true

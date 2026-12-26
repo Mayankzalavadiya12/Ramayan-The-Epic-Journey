@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="MissionData" format=3]
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://ck745k4xcu5d5"]
 
-[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_8fvp8"]
-[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_nd8i2"]
+[ext_resource type="Script" uid="uid://c852g1qj6bgcg" path="res://scripts/resources/objective_data.gd" id="1_8fvp8"]
+[ext_resource type="Script" uid="uid://bo046hoq41lyy" path="res://scripts/resources/mission_data.gd" id="2_nd8i2"]
 
 [sub_resource type="Resource" id="Resource_pvfxo"]
 script = ExtResource("1_8fvp8")
@@ -9,7 +9,6 @@ text = "Collect firewood"
 kind = 2
 target_id = &"wood"
 count = 4
-after = PackedStringArray()
 
 [sub_resource type="Resource" id="Resource_edakd"]
 script = ExtResource("1_8fvp8")
@@ -17,20 +16,17 @@ text = "Collect leaves for the roof"
 kind = 2
 target_id = &"leaves"
 count = 3
-after = PackedStringArray()
 
 [sub_resource type="Resource" id="Resource_ru1qc"]
 script = ExtResource("1_8fvp8")
 text = "Fill the pot at the stream"
 kind = 2
 target_id = &"water"
-after = PackedStringArray()
 
 [sub_resource type="Resource" id="Resource_svelg"]
 script = ExtResource("1_8fvp8")
 text = "Return to the clearing"
 target_id = &"clearing"
-after = PackedStringArray("Lakshmana|It is finished! Small, but strong.|ch2_m02_step4_1", "Sita|I would not exchange it for any palace.|ch2_m02_step4_2")
 
 [resource]
 script = ExtResource("2_nd8i2")
@@ -40,4 +36,3 @@ chapter = 2
 summary = "Collect what is needed for a hut."
 outfit = "exile"
 objectives = Array[ExtResource("1_8fvp8")]([SubResource("Resource_pvfxo"), SubResource("Resource_edakd"), SubResource("Resource_ru1qc"), SubResource("Resource_svelg")])
-intro = PackedStringArray("Rama|This is a good place. Clear water, and shade from the great trees.|ch2_m02_intro_1", "Lakshmana|Rest, both of you. Only bring me wood and leaves, and I will build our home before evening.|ch2_m02_intro_2")

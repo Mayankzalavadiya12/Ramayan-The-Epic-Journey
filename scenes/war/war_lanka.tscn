@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/war/war_level.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/ui/war_end.tscn" id="5"]
+[ext_resource type="Script" path="res://scripts/world/cinematic_player.gd" id="6"]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_material"]
+sky_top_color = Color(0.13, 0.08, 0.2, 1)
+sky_horizon_color = Color(0.86, 0.38, 0.2, 1)
+ground_horizon_color = Color(0.55, 0.26, 0.17, 1)
+ground_bottom_color = Color(0.1, 0.05, 0.04, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_material")
+radiance_size = 2
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 3
+ambient_light_energy = 1.2
+tonemap_mode = 3
+tonemap_exposure = 1.15
+tonemap_white = 6.0
+glow_enabled = true
+glow_intensity = 0.5
+fog_enabled = true
+fog_light_color = Color(0.48, 0.34, 0.34, 1)
+fog_density = 0.006
+
+[node name="WarLanka" type="Node3D" node_paths=PackedStringArray("sun")]
+script = ExtResource("1")
+sun = NodePath("Sun")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.7880108, -0.37903908, 0.4851479, 0, 0.7880108, 0.6156615, -0.6156615, -0.4851479, 0.620961, 0, 0, 0)
+light_color = Color(1, 0.88, 0.76, 1)
+light_energy = 1.45
+shadow_enabled = true
+directional_shadow_mode = 1
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="Spawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 14)
+
+[node name="Player" parent="." instance=ExtResource("2")]
+
+[node name="Hud" parent="." instance=ExtResource("3")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("4")]
+
+[node name="WarEnd" parent="." instance=ExtResource("5")]
+
+[node name="CinematicPlayer" type="CanvasLayer" parent="."]
+script = ExtResource("6")

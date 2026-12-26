@@ -1,13 +1,75 @@
 [gd_resource type="Resource" script_class="MissionData" format=3]
 
-[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_3oec1"]
-[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_htu0b"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_6d5jb"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_n17sv"]
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="3_5rb4o"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="4_wesyw"]
+
+[sub_resource type="Resource" id="Resource_von5t"]
+script = ExtResource("2_n17sv")
+from = Vector3(14, 7, 104)
+to = Vector3(10, 5, 100)
+look_from = Vector3(0, 1, 88)
+look_to = Vector3(0, 1, 88)
+duration = 6.0
+speaker = "Narrator"
+text = "From behind the clouds Indrajit loosed the weapon of Brahma, and the field fell silent."
+voice = "ch7_m04_film_1"
+shade = Color(0.02, 0.04, 0.14, 0.45)
+sound = "thunder"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_bmiya"]
+script = ExtResource("2_n17sv")
+from = Vector3(3, 2.6, 92)
+to = Vector3(2.4, 2.5, 91)
+look_from = Vector3(0, 2, 86)
+look_to = Vector3(0, 2, 86)
+fov = 40.0
+duration = 6.0
+speaker = "Jambavan"
+text = "Hanuman, fly to the Himalaya. Between Rishabha and Kailasa stands a peak of healing herbs. Go!"
+voice = "ch7_m04_film_2"
+shade = Color(0.02, 0.04, 0.14, 0.45)
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_6jyq0"]
+script = ExtResource("1_6d5jb")
+shots = Array[ExtResource("2_n17sv")]([SubResource("Resource_von5t"), SubResource("Resource_bmiya")])
+
+[sub_resource type="Resource" id="Resource_h0yag"]
+script = ExtResource("3_5rb4o")
+text = "Night on the battlefield"
+kind = 6
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_y7u0p"]
+script = ExtResource("3_5rb4o")
+text = "Fly to the mountain of herbs"
+target_id = &"herb_peak"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_vtwox"]
+script = ExtResource("3_5rb4o")
+text = "Find the four healing herbs"
+kind = 2
+target_id = &"herb"
+count = 4
+after = PackedStringArray("Hanuman|They hide their light, and there is no time. I will carry the whole peak!|ch7_m04_step3_1")
+
+[sub_resource type="Resource" id="Resource_n38u0"]
+script = ExtResource("3_5rb4o")
+text = "Carry the peak back to the camp"
+target_id = &"camp"
+after = PackedStringArray("Narrator|At the scent of the herbs, Lakshmana and the fallen vanaras rose as if from sleep.|ch7_m04_step4_1")
 
 [resource]
-script = ExtResource("2_htu0b")
+script = ExtResource("4_wesyw")
 id = "ch7_m04"
 title = "The mountain of herbs"
 chapter = 7
 summary = "Bring the healing herbs in time."
-outfit = "exile"
+outfit = "hanuman"
+objectives = Array[ExtResource("3_5rb4o")]([SubResource("Resource_h0yag"), SubResource("Resource_y7u0p"), SubResource("Resource_vtwox"), SubResource("Resource_n38u0")])
 intro = PackedStringArray()
+cinematic = SubResource("Resource_6jyq0")

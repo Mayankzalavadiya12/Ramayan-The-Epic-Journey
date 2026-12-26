@@ -41,7 +41,10 @@ func _ready() -> void:
 		var number := int(only[0].get_slice("_", 1))
 		await until(func() -> bool: return not root.get_node("SceneLoader").busy, 20)
 		await wait(3.0)
-		saves.unlock_chapter(number)
+		# A chapter opens only after the ones before it are complete.
+		for before in range(1, number):
+			for mission in game.chapter(before).missions:
+				saves.complete_mission(mission.id)
 		game.start_chapter(number)
 		for data in game.chapter(number).missions:
 			await play(data.id)
@@ -74,7 +77,16 @@ func _ready() -> void:
 	for id in ["ch4_m01", "ch4_m02", "ch4_m03", "ch4_m04", "ch4_m05", "ch4_m06", "ch4_m07"]:
 		await play(id)
 	await until(func() -> bool: return missions.mission == null, 10)
-	check(saves.unlocked_chapters().has(5) and not game.chapter(5).is_playable(), "chapter 5 unlocks but is marked as being built")
+	check(saves.unlocked_chapters().has(5) and game.chapter(5).is_playable(), "chapter 5 unlocks and can be played")
+	for number in [5, 6, 7, 8]:
+		game.start_chapter(number)
+		for data in game.chapter(number).missions:
+			await play(data.id)
+		await until(func() -> bool: return missions.mission == null, 10)
+		if number < 8:
+			check(saves.unlocked_chapters().has(number + 1), "chapter %d unlocks" % (number + 1))
+		else:
+			check(saves.is_chapter_complete(game.chapter(8)), "the whole story is complete")
 	saves.backend.remove(99)
 	print("RESULT: %s" % ("ALL PASSED" if failures == 0 else "%d FAILED" % failures))
 	tree.quit(failures)
@@ -130,6 +142,8 @@ func step(delta: float) -> void:
 	if not is_instance_valid(player):
 		return
 	_press -= delta
+	if tree.current_scene == null or root.get_node("SceneLoader").busy:
+		return
 	var dialogue := tree.current_scene.get_node_or_null("DialogueBox")
 	if dialogue and dialogue.visible:
 		Input.action_release("shoot")
@@ -143,6 +157,8 @@ func step(delta: float) -> void:
 	if game.state != 1:
 		player.touch_move = Vector2.ZERO
 		return
+	for guard: Node in tree.current_scene.find_children("Watchman*", "Node3D", true, false):
+		guard.set_physics_process(false) # The guards are checked on their own.
 	var goals: Array = tree.current_scene.goals()
 	if goals.is_empty():
 		player.touch_move = Vector2.ZERO
@@ -156,7 +172,16 @@ func step(delta: float) -> void:
 	var rig: Node3D = player.camera_rig
 	var to := goal - player.global_position
 	var flat := Vector2(to.x, to.z).length()
-	if kind in [1, 4, 5]: # defeat, hit, light
+	if player.melee and kind == 1 and flat < 3.2: # strike with the gada
+		rig.yaw = atan2(-to.x, -to.z)
+		player.touch_move = Vector2.ZERO
+		if _press <= 0.0:
+			_press = 0.9
+			Input.action_press("shoot")
+		else:
+			Input.action_release("shoot")
+		return
+	if kind in [1, 4, 5] and not player.melee and missions.mission.id != "ch8_m04": # defeat, hit, light (lamps are lit by walking up)
 		var aim := goal - Vector3.UP * (0.85 if kind == 1 else (0.75 if kind == 4 else 0.9))
 		if kind == 4 and not tree.get_nodes_in_group("deer").is_empty():
 			aim.y -= 0.4 # a deer is lower than a practice target
@@ -213,6 +238,9 @@ func step(delta: float) -> void:
 		way = Vector3(to.x, 0, to.z).normalized().rotated(Vector3.UP, _side * 1.9)
 	var local := way.rotated(Vector3.UP, -rig.yaw)
 	player.touch_move = Vector2(local.x, local.z) if flat > 1.2 else Vector2.ZERO
-	if player.interactor.focus and _press <= 0.0:
+	var focus: Node = player.interactor.focus
+	if focus and focus.get_parent() is Npc and missions.objective().kind == 3 and focus.get_parent().npc_id != missions.objective().target_id:
+		focus = null # A person would not keep asking someone else.
+	if focus and _press <= 0.0:
 		_press = 0.5
 		player.interactor.interact()

@@ -3,10 +3,30 @@
 [ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_ebopb"]
 [ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_hxaxt"]
 
+[sub_resource type="Resource" id="Resource_knl84"]
+script = ExtResource("1_ebopb")
+text = "Fly over the bridge to the sea"
+target_id = &"view_setu"
+after = PackedStringArray("Rama|Look, Sita. There is the bridge Nala built for your sake.|ch8_m02_step1_1")
+
+[sub_resource type="Resource" id="Resource_s54hq"]
+script = ExtResource("1_ebopb")
+text = "Fly over Kishkindha"
+target_id = &"view_hills"
+after = PackedStringArray("Rama|That is Kishkindha, where I found Sugriva, and the truest of friends.|ch8_m02_step2_1")
+
+[sub_resource type="Resource" id="Resource_a8rux"]
+script = ExtResource("1_ebopb")
+text = "Fly over Panchavati"
+target_id = &"view_hut"
+after = PackedStringArray("Sita|Our little hut by the Godavari. How far we have come.|ch8_m02_step3_1")
+
 [resource]
 script = ExtResource("2_hxaxt")
 id = "ch8_m02"
 title = "The Pushpaka Vimana"
 chapter = 8
 summary = "See the whole journey from above."
-intro = PackedStringArray()
+outfit = "exile"
+objectives = Array[ExtResource("1_ebopb")]([SubResource("Resource_knl84"), SubResource("Resource_s54hq"), SubResource("Resource_a8rux")])
+intro = PackedStringArray("Vibhishana|The Pushpaka flies wherever you wish, lord. It will carry you home today.|ch8_m02_intro_1")

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/ravana.glb" id="1_uge2i"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="2_rleym"]
+[ext_resource type="PackedScene" path="res://assets/environments/mace.glb" id="3_nf6lw"]
+
+[resource]
+script = ExtResource("2_rleym")
+id = &"ravana"
+display_name = "Ravana"
+model = ExtResource("1_uge2i")
+weapon = ExtResource("3_nf6lw")
+scale = 1.55
+health = 800.0
+damage = 17.0
+walk_speed = 1.5
+run_speed = 3.4
+sight = 60.0
+attack_range = 3.0
+attack_cooldown = 2.2
+boss = true

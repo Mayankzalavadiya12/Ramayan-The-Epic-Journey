@@ -3,11 +3,44 @@
 [ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_nht5a"]
 [ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_xce00"]
 
+[sub_resource type="Resource" id="Resource_r58u7"]
+script = ExtResource("1_nht5a")
+text = "Leap south over the ocean"
+target_id = &"mainaka"
+after = PackedStringArray("Mainaka|I am Mainaka, risen from the sea. Your father once saved me. Rest on my peak, son of the wind.|ch5_m02_step1_1", "Hanuman|Your love has refreshed me already. But I promised not to stop until my master\'s work is done.|ch5_m02_step1_2")
+
+[sub_resource type="Resource" id="Resource_d5otp"]
+script = ExtResource("1_nht5a")
+text = "Face Surasa, the mother of serpents"
+kind = 3
+target_id = &"surasa"
+after = PackedStringArray("Surasa|You entered my mouth, and came out again! The gods sent me to test you. Go, and bring Sita and Rama together.|ch5_m02_step2_1")
+
+[sub_resource type="Resource" id="Resource_xm2h7"]
+script = ExtResource("1_nht5a")
+text = "Something is dragging your shadow. Go down to the rock"
+target_id = &"simhika_rock"
+after = PackedStringArray("Simhika|At last, a big meal! I catch the shadow, and the flier falls into my mouth.|ch5_m02_step3_1")
+
+[sub_resource type="Resource" id="Resource_ilu4w"]
+script = ExtResource("1_nht5a")
+text = "Defeat Simhika, who catches shadows"
+kind = 1
+target_id = &"simhika"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_fguvx"]
+script = ExtResource("1_nht5a")
+text = "Fly on to the shore of Lanka"
+target_id = &"lanka_shore"
+after = PackedStringArray()
+
 [resource]
 script = ExtResource("2_xce00")
 id = "ch5_m02"
 title = "Across the ocean"
 chapter = 5
 summary = "Fly over the ocean to Lanka."
-outfit = "exile"
-intro = PackedStringArray()
+outfit = "hanuman"
+objectives = Array[ExtResource("1_nht5a")]([SubResource("Resource_r58u7"), SubResource("Resource_d5otp"), SubResource("Resource_xm2h7"), SubResource("Resource_ilu4w"), SubResource("Resource_fguvx")])
+intro = PackedStringArray("Hanuman|Jai Shri Ram!|ch5_m02_intro_1")

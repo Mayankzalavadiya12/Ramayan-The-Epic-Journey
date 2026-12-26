@@ -40,6 +40,8 @@ func _draw() -> void:
 			draw_rect(Rect2(at - Vector2(3, 3), Vector2(6, 6)), Color(0.86, 0.78, 0.62, 0.55))
 	for enemy: Node3D in get_tree().get_nodes_in_group("enemy"):
 		draw_circle(_to_map(enemy.global_position), 4.0, Color("e0452f"))
+	for ally: Node3D in get_tree().get_nodes_in_group("ally"):
+		draw_circle(_to_map(ally.global_position), 3.5, Color("6fbf5a"))
 	for goal in goals:
 		var at := _to_map(goal)
 		draw_colored_polygon(PackedVector2Array([at + Vector2(0, -7), at + Vector2(6, 0), at + Vector2(0, 7), at + Vector2(-6, 0)]), Color("ffc447"))

@@ -3,10 +3,20 @@
 [ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_c0dvn"]
 [ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_bgmbf"]
 
+[sub_resource type="Resource" id="Resource_1d45o"]
+script = ExtResource("1_c0dvn")
+text = "Send Hanuman's news to Bharata: go to Nandigrama"
+kind = 3
+target_id = &"bharata"
+after = PackedStringArray("Narrator|Bharata placed the sandals before his brother\'s feet, and gave back the kingdom he had only guarded.|ch8_m03_step1_1")
+
 [resource]
 script = ExtResource("2_bgmbf")
 id = "ch8_m03"
 title = "Bharata's wait"
 chapter = 8
 summary = "The brothers meet again."
-intro = PackedStringArray()
+outfit = "exile"
+objectives = Array[ExtResource("1_c0dvn")]([SubResource("Resource_1d45o")])
+intro = PackedStringArray("Hanuman|Lord, I flew ahead. Bharata has counted every day of fourteen years.|ch8_m03_intro_1")
+level = "res://scenes/levels/chapter_8_ayodhya.tscn"

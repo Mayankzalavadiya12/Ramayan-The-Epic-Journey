@@ -22,6 +22,10 @@ var _fov := 62.0
 
 func _ready() -> void:
 	top_level = true
+	# The camera moves every drawn frame, so it must not also be smoothed
+	# between physics steps, and it must follow Rama's smoothed position.
+	# Without this the picture trembles on 90 and 120 Hz phone screens.
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	arm.add_excluded_object(target.get_rid())
 	snap()
 
@@ -45,7 +49,7 @@ func _process(delta: float) -> void:
 	var stick := Input.get_vector("look_left", "look_right", "look_up", "look_down")
 	if stick != Vector2.ZERO:
 		look(stick * 900.0 * delta)
-	var goal := target.global_position + Vector3.UP * height
+	var goal := target.get_global_transform_interpolated().origin + Vector3.UP * height
 	global_position = global_position.lerp(goal, 1.0 - exp(-16.0 * delta))
 	rotation = Vector3(pitch, yaw, 0)
 	var smooth := 1.0 - exp(-9.0 * delta)

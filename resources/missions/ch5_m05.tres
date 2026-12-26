@@ -1,13 +1,103 @@
 [gd_resource type="Resource" script_class="MissionData" format=3]
 
-[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_8tpk7"]
-[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_pi474"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_rrb7w"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_h8sbv"]
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="3_oq1pf"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="4_04ox6"]
+
+[sub_resource type="Resource" id="Resource_5184u"]
+script = ExtResource("2_h8sbv")
+from = Vector3(-30, 4, -92)
+to = Vector3(-36, 3.4, -98)
+look_from = Vector3(-48, 2.6, -108)
+look_to = Vector3(-48, 2.6, -108)
+duration = 6.0
+speaker = "Narrator"
+text = "Before dawn Ravana came to the grove, with his queens and their lamps."
+voice = "ch5_m05_film_1"
+shade = Color(0.02, 0.04, 0.14, 0.45)
+sound = "conch"
+cues = PackedStringArray("move RavanaGrove -44,1.5,-100 -46.5,1.5,-106")
+
+[sub_resource type="Resource" id="Resource_ohys3"]
+script = ExtResource("2_h8sbv")
+from = Vector3(-43, 3.2, -103)
+to = Vector3(-44, 3.1, -104)
+look_from = Vector3(-46.5, 3.2, -106)
+look_to = Vector3(-46.5, 3.2, -106)
+fov = 40.0
+duration = 6.0
+speaker = "Ravana"
+text = "Sita, why do you weep for a man who wanders the forest? Be my queen. I give you two months to decide."
+voice = "ch5_m05_film_2"
+shade = Color(0.02, 0.04, 0.14, 0.45)
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_34ljl"]
+script = ExtResource("2_h8sbv")
+from = Vector3(-46, 2.6, -105)
+to = Vector3(-46.6, 2.5, -105.6)
+look_from = Vector3(-48, 2.3, -108)
+look_to = Vector3(-48, 2.3, -108)
+fov = 36.0
+duration = 6.0
+speaker = "Sita"
+text = "Turn your heart away from me. Return me to Rama, and save your city. A blade of grass is worth more to me than you."
+voice = "ch5_m05_film_3"
+shade = Color(0.02, 0.04, 0.14, 0.45)
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_ar2h2"]
+script = ExtResource("2_h8sbv")
+from = Vector3(-40, 3, -100)
+to = Vector3(-38, 3.4, -97)
+look_from = Vector3(-48, 2.4, -108)
+look_to = Vector3(-48, 2.4, -108)
+duration = 6.0
+speaker = "Trijata"
+text = "Sisters, do not trouble her. I dreamed that Rama came for her, and that Lanka burned."
+voice = "ch5_m05_film_4"
+shade = Color(0.02, 0.04, 0.14, 0.45)
+cues = PackedStringArray("hide RavanaGrove", "show TrijataFilm")
+
+[sub_resource type="Resource" id="Resource_j7atc"]
+script = ExtResource("2_h8sbv")
+from = Vector3(-45.5, 2.8, -104)
+to = Vector3(-46, 2.7, -104.6)
+look_from = Vector3(-48, 2.8, -108)
+look_to = Vector3(-48, 2.8, -108)
+fov = 40.0
+duration = 6.0
+speaker = "Hanuman"
+text = "If I appear at once, she may fear a trick of Ravana. I will first sing softly of Rama."
+voice = "ch5_m05_film_5"
+shade = Color(0.02, 0.04, 0.14, 0.45)
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_if1tg"]
+script = ExtResource("1_rrb7w")
+shots = Array[ExtResource("2_h8sbv")]([SubResource("Resource_5184u"), SubResource("Resource_ohys3"), SubResource("Resource_34ljl"), SubResource("Resource_ar2h2"), SubResource("Resource_j7atc")])
+
+[sub_resource type="Resource" id="Resource_xfkks"]
+script = ExtResource("3_oq1pf")
+text = "Hide in the tree"
+kind = 6
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_mih72"]
+script = ExtResource("3_oq1pf")
+text = "Come down and speak with Sita"
+kind = 3
+target_id = &"sita"
+after = PackedStringArray("Hanuman|Sit on my back, mother. I will carry you to Rama this very day.|ch5_m05_step3_1", "Sita|No, my son. Rama himself must come, defeat Ravana, and take me home with honour.|ch5_m05_step3_2", "Sita|Take this jewel from my hair. Give it to him, and tell him I will live one month more.|ch5_m05_step3_3")
 
 [resource]
-script = ExtResource("2_pi474")
+script = ExtResource("4_04ox6")
 id = "ch5_m05"
 title = "Rama's message"
 chapter = 5
-summary = "Give Sita the ring."
-outfit = "exile"
+summary = "Give Sita the ring of Rama."
+outfit = "hanuman_small"
+objectives = Array[ExtResource("3_oq1pf")]([SubResource("Resource_xfkks"), SubResource("Resource_mih72")])
 intro = PackedStringArray()
+cinematic = SubResource("Resource_if1tg")

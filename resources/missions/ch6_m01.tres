@@ -3,6 +3,18 @@
 [ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_trwaq"]
 [ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_08jem"]
 
+[sub_resource type="Resource" id="Resource_yrt3h"]
+script = ExtResource("1_trwaq")
+text = "Lead the army through the pass"
+target_id = &"pass"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_bxux8"]
+script = ExtResource("1_trwaq")
+text = "Reach the shore of the ocean"
+target_id = &"sea_shore"
+after = PackedStringArray("Sugriva|Here is the ocean, Rama. How shall so many cross it?|ch6_m01_step2_1")
+
 [resource]
 script = ExtResource("2_08jem")
 id = "ch6_m01"
@@ -10,4 +22,5 @@ title = "March to the sea"
 chapter = 6
 summary = "Lead the army to the shore."
 outfit = "exile"
-intro = PackedStringArray()
+objectives = Array[ExtResource("1_trwaq")]([SubResource("Resource_yrt3h"), SubResource("Resource_bxux8")])
+intro = PackedStringArray("Rama|Hanuman has brought us hope. Sugriva, let the army march today, while the stars are good.|ch6_m01_intro_1")

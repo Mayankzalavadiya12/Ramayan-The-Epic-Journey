@@ -1,13 +1,65 @@
 [gd_resource type="Resource" script_class="MissionData" format=3]
 
-[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_u1g33"]
-[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_0siyn"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_uxh5v"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_n0vh4"]
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="3_lhdk1"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="4_1vtk0"]
+
+[sub_resource type="Resource" id="Resource_v1ng7"]
+script = ExtResource("2_n0vh4")
+from = Vector3(20, 9, -96)
+to = Vector3(10, 7, -104)
+look_from = Vector3(0, 3, -110)
+look_to = Vector3(0, 4, -136)
+duration = 6.0
+speaker = "Narrator"
+text = "So the army of the vanaras crossed the ocean, and its roar was louder than the waves."
+voice = "ch6_m06_film_1"
+sound = "war_cry"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_n2uwt"]
+script = ExtResource("2_n0vh4")
+from = Vector3(3, 2.8, -100)
+to = Vector3(2, 2.7, -101)
+look_from = Vector3(0, 2.6, -106)
+look_to = Vector3(0, 2.6, -106)
+fov = 40.0
+duration = 6.0
+speaker = "Rama"
+text = "There is Lanka, Lakshmana. Somewhere within it, Sita is waiting. The time has come."
+voice = "ch6_m06_film_2"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_63spt"]
+script = ExtResource("1_uxh5v")
+shots = Array[ExtResource("2_n0vh4")]([SubResource("Resource_v1ng7"), SubResource("Resource_n2uwt")])
+
+[sub_resource type="Resource" id="Resource_dkpg2"]
+script = ExtResource("3_lhdk1")
+text = "Walk the bridge to the middle of the sea"
+target_id = &"mid_sea"
+after = PackedStringArray("Lakshmana|Look, brother. The army covers the bridge from shore to shore.|ch6_m06_step1_1")
+
+[sub_resource type="Resource" id="Resource_td3si"]
+script = ExtResource("3_lhdk1")
+text = "Step onto the shore of Lanka"
+target_id = &"lanka_beach"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_feb30"]
+script = ExtResource("3_lhdk1")
+text = "Look upon Lanka"
+kind = 6
+after = PackedStringArray()
 
 [resource]
-script = ExtResource("2_0siyn")
+script = ExtResource("4_1vtk0")
 id = "ch6_m06"
 title = "Crossing to Lanka"
 chapter = 6
 summary = "Lead the army across."
 outfit = "exile"
-intro = PackedStringArray()
+objectives = Array[ExtResource("3_lhdk1")]([SubResource("Resource_dkpg2"), SubResource("Resource_td3si"), SubResource("Resource_feb30")])
+intro = PackedStringArray("Sugriva|Ride on Hanuman, Rama, and let Lakshmana ride on Angada.|ch6_m06_intro_1", "Rama|Not yet. Today I will walk on the bridge my friends have built.|ch6_m06_intro_2")
+cinematic = SubResource("Resource_63spt")

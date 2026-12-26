@@ -1,20 +1,18 @@
-[gd_resource type="Resource" script_class="MissionData" format=3]
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://dk8ul4f2biyec"]
 
-[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_y0qdi"]
-[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_t4lww"]
+[ext_resource type="Script" uid="uid://c852g1qj6bgcg" path="res://scripts/resources/objective_data.gd" id="1_y0qdi"]
+[ext_resource type="Script" uid="uid://bo046hoq41lyy" path="res://scripts/resources/mission_data.gd" id="2_t4lww"]
 
 [sub_resource type="Resource" id="Resource_ulab2"]
 script = ExtResource("1_y0qdi")
 text = "Follow the path to the dark rocks"
 target_id = &"viradha_rocks"
-after = PackedStringArray("Viradha|Two men and a woman, in MY forest? No weapon can kill me, little archers!|ch2_m05_step1_1", "Lakshmana|Brother, he is enormous.|ch2_m05_step1_2", "Rama|Stay with Sita. Watch his feet: he lowers his head before he charges.|ch2_m05_step1_3")
 
 [sub_resource type="Resource" id="Resource_mykip"]
 script = ExtResource("1_y0qdi")
 text = "Defeat Viradha"
 kind = 1
 target_id = &"viradha"
-after = PackedStringArray("Viradha|I was once a gandharva, bound to this body by a curse. You have freed me, Rama. Go to the great sages. They will guide you.|ch2_m05_step2_1", "Rama|Go in peace.|ch2_m05_step2_2")
 
 [resource]
 script = ExtResource("2_t4lww")
@@ -24,4 +22,3 @@ chapter = 2
 summary = "Face the giant of the forest."
 outfit = "exile"
 objectives = Array[ExtResource("1_y0qdi")]([SubResource("Resource_ulab2"), SubResource("Resource_mykip")])
-intro = PackedStringArray()

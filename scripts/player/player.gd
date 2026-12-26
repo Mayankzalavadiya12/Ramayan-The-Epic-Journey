@@ -24,6 +24,26 @@ const OUTFITS := {
 ## Set by the touch controls. Keyboard and gamepad use the Input Map.
 var touch_move := Vector2.ZERO
 var touch_shoot := false
+var touch_jump := false
+## In the War section, Hanuman fights with his mace instead of a bow.
+var melee := false
+var hero_name := "Rama"
+var jump_power := 1.0
+## War section: the raised shield, and no harm while a victory or an astra plays.
+var blocking := false
+var shielded := false
+## Over the sea in Chapter 5.
+var flying := false
+## Standing in the Pushpaka Vimana, not flying by his own strength.
+var riding := false
+var _rama_health := 100.0
+const FLY_SPEED := 13.0
+const FLY_HEIGHT := 4.5
+signal blocked(from: Vector3)
+
+const MACE_DAMAGE := 55.0
+const MACE_REACH := 3.0
+var _swing_wait := 0.0
 
 var _dodge_left := 0.0
 var _dodge_direction := Vector3.ZERO
@@ -50,15 +70,45 @@ func _ready() -> void:
 	_safe_position = global_position
 	bow.restore()
 	add_to_group("actor")
+	_rama_health = health.maximum
 	EventBus.player_ready.emit(self)
 
 func actor_name() -> String:
-	return "Rama"
+	return hero_name
+
+## Turns the player into a hero of the War section.
+func become_hero(hero: Dictionary) -> void:
+	hero_name = hero["name"]
+	melee = hero["mace"]
+	jump_power = hero["jump"]
+	_outfit = "war"
+	model.has_bow = not melee
+	model.right_hand = load("res://assets/environments/mace.glb") if melee else null
+	model.scale = Vector3.ONE * float(hero["size"])
+	model.character = load(WarCatalog.CHARACTER % hero["model"])
+	health.setup(hero["health"])
 
 func set_outfit(outfit: String) -> void:
-	if _outfit != outfit:
-		_outfit = outfit
+	if _outfit == outfit:
+		return
+	var who := outfit.get_slice("_", 0)
+	if WarCatalog.HEROES.has(who):
+		var hero: Dictionary = WarCatalog.HEROES[who].duplicate()
+		if outfit == "hanuman_small": # He made himself small to search Lanka unseen.
+			hero["size"] = 0.55
+			hero["jump"] = 1.3
+		become_hero(hero)
+	else:
+		if _outfit != "" and not OUTFITS.has(_outfit): # He was someone else until now.
+			hero_name = "Rama"
+			melee = false
+			jump_power = 1.0
+			model.has_bow = true
+			model.right_hand = null
+			model.scale = Vector3.ONE
+			health.setup(_rama_health)
 		model.character = OUTFITS[outfit]
+	_outfit = outfit
 
 func place(at: Transform3D) -> void:
 	global_position = at.origin
@@ -74,7 +124,10 @@ func place(at: Transform3D) -> void:
 
 func _physics_process(delta: float) -> void:
 	var active := GameManager.can_play() and not health.is_dead()
-	_apply_gravity(delta)
+	if flying:
+		_fly(delta)
+	else:
+		_apply_gravity(delta)
 	var direction := _wanted_direction() if active else Vector3.ZERO
 	if active:
 		_read_actions(direction)
@@ -83,10 +136,13 @@ func _physics_process(delta: float) -> void:
 		_dodge_left -= delta
 		velocity.x = _dodge_direction.x * DODGE_SPEED
 		velocity.z = _dodge_direction.z * DODGE_SPEED
-		health.invulnerable = _dodge_left > 0.15
+		health.invulnerable = shielded or _dodge_left > 0.15
 	else:
-		health.invulnerable = false
-		_walk(direction, delta)
+		health.invulnerable = shielded
+		if flying:
+			_glide(direction, delta)
+		else:
+			_walk(direction, delta)
 	move_and_slide()
 	_after_move(delta)
 
@@ -96,6 +152,29 @@ func _apply_gravity(delta: float) -> void:
 	else:
 		_coyote -= delta
 		velocity.y -= GRAVITY * delta
+
+func set_flying(value: bool) -> void:
+	flying = value
+	if value:
+		model.set_grounded(false)
+	else:
+		model.rotation.x = 0.0
+
+func _fly(delta: float) -> void:
+	var up := GameManager.can_play() and (touch_jump or Input.is_action_pressed("jump"))
+	var floor_query := PhysicsRayQueryParameters3D.create(global_position + Vector3.UP * 30.0, global_position + Vector3.DOWN * 60.0, 1, [get_rid()])
+	var below := get_world_3d().direct_space_state.intersect_ray(floor_query)
+	var height := (maxf(below.position.y, 0.0) if below else 0.0) + FLY_HEIGHT + (5.0 if riding else 0.0) + (6.0 if up else 0.0) + sin(Time.get_ticks_msec() * 0.0022) * 0.35
+	velocity.y = lerpf(velocity.y, clampf((height - global_position.y) * 2.2, -7.0, 9.0), 1.0 - exp(-6.0 * delta))
+
+func _glide(direction: Vector3, delta: float) -> void:
+	var goal := direction.normalized() * FLY_SPEED if direction.length() > 0.12 else Vector3.ZERO
+	var flat := Vector3(velocity.x, 0, velocity.z).lerp(goal, 1.0 - exp(-3.0 * delta))
+	velocity.x = flat.x
+	velocity.z = flat.z
+	if goal != Vector3.ZERO:
+		model.turn_to(goal, 6.0 * delta)
+	model.rotation.x = lerpf(model.rotation.x, 0.0 if riding else (1.15 if goal != Vector3.ZERO else 0.25), 1.0 - exp(-4.0 * delta))
 
 func _wanted_direction() -> Vector3:
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
@@ -116,7 +195,7 @@ func _read_actions(direction: Vector3) -> void:
 func jump() -> void:
 	if _coyote > 0.0 and _dodge_left <= 0.0 and GameManager.can_play():
 		_coyote = 0.0
-		velocity.y = JUMP_VELOCITY
+		velocity.y = JUMP_VELOCITY * jump_power
 
 func dodge(direction := Vector3.ZERO) -> void:
 	if _dodge_left > 0.0 or not is_on_floor() or not GameManager.can_play():
@@ -135,7 +214,10 @@ func dodge(direction := Vector3.ZERO) -> void:
 
 func _update_bow(delta: float, active: bool) -> void:
 	var can_shoot := active and _dodge_left <= 0.0
-	var wants := can_shoot and (Input.is_action_pressed("shoot") or touch_shoot)
+	var wants := can_shoot and not blocking and (Input.is_action_pressed("shoot") or touch_shoot)
+	if melee:
+		_update_mace(delta, wants)
+		return
 	if not can_shoot:
 		if bow.drawing or _aim_hold > 0.0:
 			bow.cancel()
@@ -154,12 +236,46 @@ func _update_bow(delta: float, active: bool) -> void:
 	camera_rig.aiming = _aim_hold > 0.0
 	model.aim_pitch = camera_rig.pitch + 0.04
 
+func _update_mace(delta: float, wants: bool) -> void:
+	_swing_wait -= delta
+	if not wants or _swing_wait > 0.0:
+		return
+	_swing_wait = 0.8
+	var near := _enemy_within(6.0, -1.0)
+	model.turn_to(near.global_position - global_position if near else camera_rig.flat_forward(), 1.0)
+	model.action(&"Sword_Attack", 1.5)
+	AudioManager.play("swing", -4.0)
+	await get_tree().create_timer(0.3, false).timeout
+	if health.is_dead() or not GameManager.can_play():
+		return
+	var hit := false
+	for enemy: Node3D in get_tree().get_nodes_in_group("enemy"):
+		if enemy is Enemy and enemy.visible and _in_reach(enemy, MACE_REACH, 0.2):
+			enemy.take_hit(MACE_DAMAGE, enemy.global_position + Vector3.UP, self)
+			hit = true
+	if hit:
+		AudioManager.play_at("arrow_hit", global_position, 2.0, 0.6)
+		camera_rig.shake(0.35)
+
+func _in_reach(enemy: Enemy, reach: float, facing: float) -> bool:
+	var to := (enemy.global_position - global_position) * Vector3(1, 0, 1)
+	var front := model.global_basis.z.normalized()
+	return to.length() < reach + 0.4 * enemy.data.scale and (facing < 0.0 or front.dot(to.normalized()) > facing)
+
+func _enemy_within(reach: float, facing: float) -> Enemy:
+	var best: Enemy = null
+	for enemy: Node3D in get_tree().get_nodes_in_group("enemy"):
+		if enemy is Enemy and enemy.visible and _in_reach(enemy, reach, facing):
+			if best == null or global_position.distance_to(enemy.global_position) < global_position.distance_to(best.global_position):
+				best = enemy
+	return best
+
 func _walk(direction: Vector3, delta: float) -> void:
 	var strength := minf(direction.length(), 1.0)
 	var aiming := camera_rig.aiming
 	var sprinting := false
 	var speed := RUN_SPEED if strength > 0.55 else WALK_SPEED
-	if aiming:
+	if aiming or blocking:
 		speed = AIM_SPEED
 	elif strength > 0.55 and Input.is_action_pressed("run") and stamina.value > 1.0 and is_on_floor():
 		sprinting = true
@@ -177,6 +293,11 @@ func _walk(direction: Vector3, delta: float) -> void:
 		model.turn_to(goal, TURN_SPEED * delta)
 
 func _after_move(delta: float) -> void:
+	if flying:
+		model.set_move(0.0)
+		model.set_grounded(false)
+		_was_grounded = true
+		return
 	var speed := Vector2(velocity.x, velocity.z).length()
 	model.set_move(speed)
 	var grounded := is_on_floor()
@@ -196,6 +317,11 @@ func _after_move(delta: float) -> void:
 		velocity = Vector3.ZERO
 
 func take_hit(amount: float, from: Vector3, _source: Node = null, _data: ArrowData = null) -> void:
+	if blocking and GameManager.can_play() and not health.invulnerable:
+		var towards := (from - global_position) * Vector3(1, 0, 1)
+		if model.global_basis.z.normalized().dot(towards.normalized()) > -0.25 and stamina.spend(8.0):
+			amount *= 0.18
+			blocked.emit(from)
 	if not GameManager.can_play() or not health.take(amount):
 		return
 	var push := (global_position - from) * Vector3(1, 0, 1)

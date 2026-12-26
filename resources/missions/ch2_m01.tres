@@ -1,20 +1,18 @@
-[gd_resource type="Resource" script_class="MissionData" format=3]
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://c2am8028xmqga"]
 
-[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_ie3hx"]
-[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_cb0n0"]
+[ext_resource type="Script" uid="uid://c852g1qj6bgcg" path="res://scripts/resources/objective_data.gd" id="1_ie3hx"]
+[ext_resource type="Script" uid="uid://bo046hoq41lyy" path="res://scripts/resources/mission_data.gd" id="2_cb0n0"]
 
 [sub_resource type="Resource" id="Resource_3x2sa"]
 script = ExtResource("1_ie3hx")
 text = "Find Guha by the river"
 kind = 3
 target_id = &"guha"
-after = PackedStringArray()
 
 [sub_resource type="Resource" id="Resource_1wg81"]
 script = ExtResource("1_ie3hx")
 text = "Walk to the clearing"
 target_id = &"clearing"
-after = PackedStringArray()
 
 [resource]
 script = ExtResource("2_cb0n0")
@@ -24,4 +22,3 @@ chapter = 2
 summary = "Ask Guha for help to cross the river."
 outfit = "exile"
 objectives = Array[ExtResource("1_ie3hx")]([SubResource("Resource_3x2sa"), SubResource("Resource_1wg81")])
-intro = PackedStringArray("Sita|How quiet it is here. Even the river seems to be waiting for us.|ch2_m01_intro_1", "Lakshmana|That must be the boat of Guha, chief of the Nishadas. He is a friend, brother.|ch2_m01_intro_2")

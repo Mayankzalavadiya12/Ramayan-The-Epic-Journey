@@ -31,7 +31,7 @@ func start(id: String) -> void:
 		if mission == null or mission.id != id:
 			return
 	# Wait until the screen is clear, if the player is being moved.
-	while SceneLoader.busy:
+	while SceneLoader.is_covering():
 		await get_tree().process_frame
 	if mission == null or mission.id != id:
 		return

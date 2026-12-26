@@ -1,13 +1,60 @@
 [gd_resource type="Resource" script_class="MissionData" format=3]
 
-[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_r5m7c"]
-[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_fh386"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_pxmie"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_5mtnf"]
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="3_32s05"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="4_2ii2h"]
+
+[sub_resource type="Resource" id="Resource_0b2cx"]
+script = ExtResource("2_5mtnf")
+from = Vector3(14, 5, 6)
+to = Vector3(10, 4, 10)
+look_from = Vector3(0, 5, -22)
+look_to = Vector3(0, 6, -18)
+duration = 6.0
+speaker = "Narrator"
+text = "Ravana woke his brother Kumbhakarna, the giant who sleeps for months together."
+voice = "ch7_m03_film_1"
+sound = "roar"
+cues = PackedStringArray("move KumbhakarnaFilm 0,1,-44 0,1,-18")
+
+[sub_resource type="Resource" id="Resource_vearf"]
+script = ExtResource("2_5mtnf")
+from = Vector3(5, 4, -8)
+to = Vector3(4, 4.5, -9)
+look_from = Vector3(0, 5.5, -18)
+look_to = Vector3(0, 5.5, -18)
+fov = 45.0
+duration = 6.0
+speaker = "Kumbhakarna"
+text = "Brother, you did a wrong thing, and I told you so. But I will not leave you. I go to fight."
+voice = "ch7_m03_film_2"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_lmxws"]
+script = ExtResource("1_pxmie")
+shots = Array[ExtResource("2_5mtnf")]([SubResource("Resource_0b2cx"), SubResource("Resource_vearf")])
+
+[sub_resource type="Resource" id="Resource_42an3"]
+script = ExtResource("3_32s05")
+text = "The ground shakes"
+kind = 6
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_k6q0h"]
+script = ExtResource("3_32s05")
+text = "Stop Kumbhakarna"
+kind = 1
+target_id = &"kumbhakarna"
+after = PackedStringArray("Rama|He stood by his brother, though he knew his brother was wrong. Honour him.|ch7_m03_step2_1")
 
 [resource]
-script = ExtResource("2_fh386")
+script = ExtResource("4_2ii2h")
 id = "ch7_m03"
 title = "Kumbhakarna"
 chapter = 7
 summary = "Face the giant."
 outfit = "exile"
+objectives = Array[ExtResource("3_32s05")]([SubResource("Resource_42an3"), SubResource("Resource_k6q0h")])
 intro = PackedStringArray()
+cinematic = SubResource("Resource_lmxws")

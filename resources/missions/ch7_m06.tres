@@ -1,13 +1,124 @@
 [gd_resource type="Resource" script_class="MissionData" format=3]
 
-[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_pou58"]
-[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_7bkbh"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_w7llj"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_76l7i"]
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="3_amop2"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="4_egcty"]
+
+[sub_resource type="Resource" id="Resource_8elp8"]
+script = ExtResource("2_76l7i")
+from = Vector3(12, 5, 14)
+to = Vector3(9, 4, 16)
+look_from = Vector3(0, 3, -8)
+look_to = Vector3(0, 3, -8)
+duration = 6.0
+speaker = "Narrator"
+text = "At last Ravana himself drove out. From heaven Indra sent Rama his chariot, with Matali to drive it."
+voice = "ch7_m06_film_1"
+sound = "war_cry"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_8wj0u"]
+script = ExtResource("2_76l7i")
+from = Vector3(4, 3, 36)
+to = Vector3(3, 2.8, 35)
+look_from = Vector3(0, 2.2, 30)
+look_to = Vector3(0, 2.2, 30)
+fov = 40.0
+duration = 6.0
+speaker = "Agastya"
+text = "Rama, praise the Sun, who gives life to all. With the Aditya Hridayam in your heart, you will win."
+voice = "ch7_m06_film_2"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_pgi3s"]
+script = ExtResource("2_76l7i")
+from = Vector3(4, 3.4, 0)
+to = Vector3(3, 3.2, -2)
+look_from = Vector3(0, 3, -8)
+look_to = Vector3(0, 3, -8)
+fov = 44.0
+duration = 6.0
+speaker = "Ravana"
+text = "So the hermit comes to die. Today I will pay you for all my fallen."
+voice = "ch7_m06_film_3"
+sound = "roar"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_sn7ny"]
+script = ExtResource("1_w7llj")
+shots = Array[ExtResource("2_76l7i")]([SubResource("Resource_8elp8"), SubResource("Resource_8wj0u"), SubResource("Resource_pgi3s")])
+
+[sub_resource type="Resource" id="Resource_pxc3v"]
+script = ExtResource("2_76l7i")
+from = Vector3(6, 3, 4)
+to = Vector3(4, 2.8, 2)
+look_from = Vector3(0, 2.6, -8)
+look_to = Vector3(0, 2.6, -8)
+fov = 44.0
+duration = 6.0
+speaker = "Matali"
+text = "Cut off his heads, and they grow again. Use the weapon of Brahma, lord. His hour has come."
+voice = "ch7_m06_final_1"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_oyqvj"]
+script = ExtResource("2_76l7i")
+from = Vector3(8, 4, 16)
+to = Vector3(6, 3.4, 12)
+look_from = Vector3(0, 2.5, -8)
+look_to = Vector3(0, 2, -8)
+duration = 6.0
+speaker = "Narrator"
+text = "Rama set the blazing arrow to his bow. It flew like thunder, and pierced the heart of Ravana."
+voice = "ch7_m06_final_2"
+sound = "astra"
+cues = PackedStringArray("burst 0,3,-8", "clip RavanaEnd Death01 0.6")
+
+[sub_resource type="Resource" id="Resource_q6dp1"]
+script = ExtResource("2_76l7i")
+from = Vector3(-5, 3, 2)
+to = Vector3(-6, 4, 6)
+look_from = Vector3(0, 1.4, -8)
+look_to = Vector3(0, 1.4, -8)
+fov = 44.0
+duration = 6.0
+speaker = "Rama"
+text = "Vibhishana, enmity ends with death. Give your brother the rites a king deserves."
+voice = "ch7_m06_final_3"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_ek3sx"]
+script = ExtResource("1_w7llj")
+shots = Array[ExtResource("2_76l7i")]([SubResource("Resource_pxc3v"), SubResource("Resource_oyqvj"), SubResource("Resource_q6dp1")])
+
+[sub_resource type="Resource" id="Resource_evg2w"]
+script = ExtResource("3_amop2")
+text = "Ravana comes to the field"
+kind = 6
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_50unt"]
+script = ExtResource("3_amop2")
+text = "Fight Ravana"
+kind = 1
+target_id = &"ravana"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_hwu0n"]
+script = ExtResource("3_amop2")
+text = "The arrow of Brahma"
+kind = 6
+after = PackedStringArray()
 
 [resource]
-script = ExtResource("2_7bkbh")
+script = ExtResource("4_egcty")
 id = "ch7_m06"
 title = "Rama and Ravana"
 chapter = 7
 summary = "The final battle."
 outfit = "exile"
+objectives = Array[ExtResource("3_amop2")]([SubResource("Resource_evg2w"), SubResource("Resource_50unt"), SubResource("Resource_hwu0n")])
 intro = PackedStringArray()
+cinematic = SubResource("Resource_sn7ny")
+finale = SubResource("Resource_ek3sx")

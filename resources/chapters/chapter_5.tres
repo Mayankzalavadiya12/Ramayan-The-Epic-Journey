@@ -1,19 +1,66 @@
 [gd_resource type="Resource" script_class="ChapterData" format=3]
 
-[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="1_fwex2"]
-[ext_resource type="Resource" path="res://resources/missions/ch5_m01.tres" id="2_ievp7"]
-[ext_resource type="Resource" path="res://resources/missions/ch5_m02.tres" id="3_5bmew"]
-[ext_resource type="Resource" path="res://resources/missions/ch5_m03.tres" id="4_fs6rv"]
-[ext_resource type="Resource" path="res://resources/missions/ch5_m04.tres" id="5_33qjo"]
-[ext_resource type="Resource" path="res://resources/missions/ch5_m05.tres" id="6_0gxtf"]
-[ext_resource type="Resource" path="res://resources/missions/ch5_m06.tres" id="7_rso63"]
-[ext_resource type="Script" path="res://scripts/resources/chapter_data.gd" id="8_px0ah"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_5bmew"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_fs6rv"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="3_33qjo"]
+[ext_resource type="Resource" path="res://resources/missions/ch5_m01.tres" id="4_0gxtf"]
+[ext_resource type="Resource" path="res://resources/missions/ch5_m02.tres" id="5_rso63"]
+[ext_resource type="Resource" path="res://resources/missions/ch5_m03.tres" id="6_px0ah"]
+[ext_resource type="Resource" path="res://resources/missions/ch5_m04.tres" id="7_wpo4u"]
+[ext_resource type="Resource" path="res://resources/missions/ch5_m05.tres" id="8_st0it"]
+[ext_resource type="Resource" path="res://resources/missions/ch5_m06.tres" id="9_0otk5"]
+[ext_resource type="Script" path="res://scripts/resources/chapter_data.gd" id="10_3m5nw"]
+
+[sub_resource type="Resource" id="Resource_v55lg"]
+script = ExtResource("2_fs6rv")
+from = Vector3(60, 26, 150)
+to = Vector3(30, 20, 140)
+look_from = Vector3(0, 4, 100)
+look_to = Vector3(0, 4, 40)
+duration = 6.0
+speaker = "Narrator"
+text = "The vanaras searched the south for Sita until their time was over. At the edge of the ocean, they could go no further."
+voice = "ch5_film_1"
+sound = "conch"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_yyctg"]
+script = ExtResource("2_fs6rv")
+from = Vector3(10, 3, 126)
+to = Vector3(7, 2.8, 124)
+look_from = Vector3(0, 2.4, 116)
+look_to = Vector3(0, 2.4, 116)
+fov = 44.0
+duration = 6.0
+speaker = "Narrator"
+text = "There the old eagle Sampati told them: Sita is in Lanka, a hundred yojanas across the sea."
+voice = "ch5_film_2"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_2cctv"]
+script = ExtResource("2_fs6rv")
+from = Vector3(-6, 2.6, 124)
+to = Vector3(-4, 2.5, 123)
+look_from = Vector3(0, 2.2, 116)
+look_to = Vector3(0, 2.2, 116)
+fov = 40.0
+duration = 6.0
+speaker = "Angada"
+text = "Who among us can leap a hundred yojanas, and come back again? Speak, heroes."
+voice = "ch5_film_3"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_fxx6t"]
+script = ExtResource("1_5bmew")
+shots = Array[ExtResource("2_fs6rv")]([SubResource("Resource_v55lg"), SubResource("Resource_yyctg"), SubResource("Resource_2cctv")])
 
 [resource]
-script = ExtResource("8_px0ah")
+script = ExtResource("10_3m5nw")
 number = 5
 title = "Hanuman's Journey to Lanka"
 place = "The ocean and Lanka"
 summary = "Play as Hanuman and find Sita."
 accent = Color(0.8235294, 0.4117647, 0.11764706, 1)
-missions = Array[ExtResource("1_fwex2")]([ExtResource("2_ievp7"), ExtResource("3_5bmew"), ExtResource("4_fs6rv"), ExtResource("5_33qjo"), ExtResource("6_0gxtf"), ExtResource("7_rso63")])
+level_scene = "res://scenes/levels/chapter_5_lanka.tscn"
+film = SubResource("Resource_fxx6t")
+missions = Array[ExtResource("3_33qjo")]([ExtResource("4_0gxtf"), ExtResource("5_rso63"), ExtResource("6_px0ah"), ExtResource("7_wpo4u"), ExtResource("8_st0it"), ExtResource("9_0otk5")])

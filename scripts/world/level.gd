@@ -44,7 +44,12 @@ func _spawn(id: String) -> Marker3D:
 	return marker if marker else $Spawn as Marker3D
 
 func _on_mission_started(mission: MissionData) -> void:
+	if not scene_file_path.is_empty() and GameManager.level_of(mission) != scene_file_path:
+		MissionManager.stop()
+		GameManager.travel(mission.chapter)
+		return
 	player.set_outfit(mission.outfit)
+	_dress_hud(mission.outfit.get_slice("_", 0))
 	player.health.heal(999.0)
 	player.energy.value = player.energy.maximum
 	var marker := _spawn(mission.id)
@@ -55,13 +60,34 @@ func _on_mission_started(mission: MissionData) -> void:
 		await get_tree().create_timer(0.7).timeout
 		await _play_film(mission)
 
+var _keys := ""
+
+## The picture and controls of whoever is being played.
+func _dress_hud(who: String) -> void:
+	var hud := $Hud as Hud
+	var keys: Label = hud.get_node("Play/Keys")
+	if _keys.is_empty():
+		_keys = keys.text
+	var face := who if WarCatalog.HEROES.has(who) else "rama"
+	hud.get_node("Play/Portrait").texture = load("res://assets/textures/ui/portrait_%s.png" % face)
+	if player.melee:
+		keys.text = "WASD move   Space jump   Ctrl dodge   Left mouse: gada   E speak   Esc pause"
+		hud.touch.bow_icon = load("res://assets/textures/ui/icon_mace.png")
+		hud.arrow_name.text = "Gada"
+		hud.arrow_name.modulate = Color(1.0, 0.86, 0.5)
+	else:
+		keys.text = _keys
+		hud.touch.bow_icon = null
+		hud.arrow_name.text = player.bow.arrow().display_name
+
 ## The film of a mission can also be a later step.
 func _on_objective_changed(goal: ObjectiveData, _count: int) -> void:
 	if goal.kind == ObjectiveData.Kind.WATCH and MissionManager.objective_index > 0:
 		await _play_film(MissionManager.mission)
 
 func _play_film(mission: MissionData) -> void:
-	await cinematics.play(mission.cinematic)
+	var later := MissionManager.objective_index > 0 and mission.finale != null
+	await cinematics.play(mission.finale if later else mission.cinematic)
 	EventBus.progress.emit(&"watch", StringName(mission.id))
 
 func _on_player_defeated() -> void:
@@ -77,6 +103,9 @@ func goals() -> Array[Vector3]:
 	var goal := MissionManager.objective()
 	if goal == null:
 		return result
+	for spot: Node3D in get_tree().get_nodes_in_group("goal_spot"):
+		if spot.target_id == goal.target_id:
+			return [spot.goal_position()] as Array[Vector3]
 	match goal.kind:
 		ObjectiveData.Kind.DEFEAT:
 			for enemy: Node3D in get_tree().get_nodes_in_group("enemy"):

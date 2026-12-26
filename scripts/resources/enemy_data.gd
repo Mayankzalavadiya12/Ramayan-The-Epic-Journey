@@ -16,3 +16,5 @@ extends Resource
 ## Shoots arrows and keeps its distance instead of running in.
 @export var ranged := false
 @export var boss := false
+## A boss rushes at the player now and then.
+@export var charges := true

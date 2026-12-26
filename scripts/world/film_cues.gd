@@ -7,10 +7,12 @@ extends RefCounted
 ##   move Name x,y,z [x,y,z]     from here (or from the first place) to a place.
 ##                               Name can also be a group of people.
 ##   burst x,y,z                 golden light
+##   grow Name times             become larger during the shot
 ## Name is the name of a node in the level.
 
 var level: Node
 var _moves: Array[Dictionary] = []
+var _grows: Array[Dictionary] = []
 
 func _init(level_node: Node) -> void:
 	level = level_node
@@ -27,6 +29,7 @@ func start(cues: PackedStringArray) -> void:
 			push_error("Film cue: no actor called " + words[1])
 			continue
 		match words[0]:
+			"grow": _grows.append({"actor": actor, "from": actor.scale, "to": actor.scale * float(words[2])})
 			"show": actor.visible = true
 			"hide": actor.visible = false
 			"turn": _turn(actor, deg_to_rad(float(words[2])))
@@ -53,6 +56,8 @@ func _turn(actor: Node3D, yaw: float) -> void:
 
 ## t runs from 0 to 1 during the shot, like the camera.
 func update(t: float, seconds: float) -> void:
+	for item in _grows:
+		item["actor"].scale = item["from"].lerp(item["to"], smoothstep(0.0, 0.85, t))
 	for item in _moves:
 		var actor: Node3D = item["actor"]
 		if not is_instance_valid(actor):
@@ -76,3 +81,7 @@ func finish() -> void:
 			if item["actor"] is Npc and item["actor"].model is HumanoidModel:
 				item["actor"].model.set_move(0.0)
 	_moves.clear()
+	for item in _grows:
+		if is_instance_valid(item["actor"]):
+			item["actor"].scale = item["to"]
+	_grows.clear()

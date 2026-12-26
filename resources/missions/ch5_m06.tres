@@ -1,13 +1,127 @@
 [gd_resource type="Resource" script_class="MissionData" format=3]
 
-[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_4vhbv"]
-[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_v51me"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_nc65t"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_yqwg3"]
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="3_xkq17"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="4_n43vw"]
+
+[sub_resource type="Resource" id="Resource_mb4tr"]
+script = ExtResource("2_yqwg3")
+from = Vector3(10, 5, -104)
+to = Vector3(14, 4.2, -107)
+look_from = Vector3(22, 3, -116)
+look_to = Vector3(22, 3, -116)
+duration = 6.0
+speaker = "Ravana"
+text = "Who are you, monkey, and who sent you to break my garden?"
+voice = "ch5_m06_film_1"
+sound = "war_drums"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_ch7n0"]
+script = ExtResource("2_yqwg3")
+from = Vector3(24, 3, -108)
+to = Vector3(23, 2.8, -109)
+look_from = Vector3(20, 2.6, -113)
+look_to = Vector3(20, 2.6, -113)
+fov = 40.0
+duration = 6.0
+speaker = "Hanuman"
+text = "I am the messenger of Rama. Return Sita with honour, or no one in the three worlds can save you."
+voice = "ch5_m06_film_2"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_lu8v0"]
+script = ExtResource("2_yqwg3")
+from = Vector3(14, 3, -108)
+to = Vector3(15, 2.8, -109)
+look_from = Vector3(17, 2.6, -115)
+look_to = Vector3(17, 2.6, -115)
+fov = 40.0
+duration = 6.0
+speaker = "Vibhishana"
+text = "Brother, a messenger must not be killed. Punish him if you will, but spare his life."
+voice = "ch5_m06_film_3"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_h5jla"]
+script = ExtResource("2_yqwg3")
+from = Vector3(17, 5, -106)
+to = Vector3(20, 4, -107)
+look_from = Vector3(21, 2.5, -115)
+look_to = Vector3(21, 2.5, -115)
+duration = 6.0
+speaker = "Ravana"
+text = "A monkey loves his tail. Wrap it in oiled cloth, set it on fire, and drive him through the streets!"
+voice = "ch5_m06_film_4"
+sound = "roar"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_ig6hq"]
+script = ExtResource("2_yqwg3")
+from = Vector3(27, 4, -104)
+to = Vector3(30, 7, -100)
+look_from = Vector3(20, 2.6, -113)
+look_to = Vector3(20, 4, -113)
+duration = 6.0
+speaker = "Narrator"
+text = "Sita prayed to the god of fire, and the flames felt cool to Hanuman. He burst his ropes and sprang to the roofs."
+voice = "ch5_m06_film_5"
+sound = "explosion"
+cues = PackedStringArray("burst 20,3,-113", "move HanumanCourt 20,2,-113 24,12,-108")
+
+[sub_resource type="Resource" id="Resource_wy5hj"]
+script = ExtResource("1_nc65t")
+shots = Array[ExtResource("2_yqwg3")]([SubResource("Resource_mb4tr"), SubResource("Resource_ch7n0"), SubResource("Resource_lu8v0"), SubResource("Resource_h5jla"), SubResource("Resource_ig6hq")])
+
+[sub_resource type="Resource" id="Resource_2alnb"]
+script = ExtResource("3_xkq17")
+text = "Break the grove and beat Ravana's soldiers"
+kind = 1
+count = 8
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_rl8h4"]
+script = ExtResource("3_xkq17")
+text = "Defeat prince Aksha"
+kind = 1
+target_id = &"aksha"
+after = PackedStringArray("Narrator|Then Indrajit came, and loosed the weapon of Brahma. Out of respect for Brahma, Hanuman let it bind him.|ch5_m06_step2_1")
+
+[sub_resource type="Resource" id="Resource_4kndb"]
+script = ExtResource("3_xkq17")
+text = "Stand before Ravana"
+kind = 6
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_6e2fq"]
+script = ExtResource("3_xkq17")
+text = "Set the towers of Lanka alight"
+kind = 5
+target_id = &"roof"
+count = 6
+after = PackedStringArray("Hanuman|What have I done? If the fire has reached Sita, all is lost. I must see her.|ch5_m06_step4_1")
+
+[sub_resource type="Resource" id="Resource_d0lr8"]
+script = ExtResource("3_xkq17")
+text = "See that Sita is safe"
+target_id = &"ashoka_return"
+after = PackedStringArray("Sita|You are safe! Go now, and tell my lord to come soon.|ch5_m06_step5_1")
+
+[sub_resource type="Resource" id="Resource_p4r7h"]
+script = ExtResource("3_xkq17")
+text = "Leap home and bring Rama the news"
+kind = 3
+target_id = &"rama_waits"
+after = PackedStringArray()
 
 [resource]
-script = ExtResource("2_v51me")
+script = ExtResource("4_n43vw")
 id = "ch5_m06"
 title = "Lanka on fire"
 chapter = 5
-summary = "Escape from the burning city."
-outfit = "exile"
+summary = "Let Ravana learn who has come."
+outfit = "hanuman"
+objectives = Array[ExtResource("3_xkq17")]([SubResource("Resource_2alnb"), SubResource("Resource_rl8h4"), SubResource("Resource_4kndb"), SubResource("Resource_6e2fq"), SubResource("Resource_d0lr8"), SubResource("Resource_p4r7h")])
 intro = PackedStringArray()
+cinematic = SubResource("Resource_wy5hj")

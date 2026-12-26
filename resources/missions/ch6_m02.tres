@@ -1,13 +1,74 @@
 [gd_resource type="Resource" script_class="MissionData" format=3]
 
-[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_reva7"]
-[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_jgbsb"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_baj10"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_mw53l"]
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="3_4ed5p"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="4_a73yn"]
+
+[sub_resource type="Resource" id="Resource_el740"]
+script = ExtResource("2_mw53l")
+from = Vector3(14, 4, 62)
+to = Vector3(10, 3.4, 58)
+look_from = Vector3(4, 12, 30)
+look_to = Vector3(0, 3, 42)
+duration = 6.0
+speaker = "Narrator"
+text = "Across the water came a demon with four companions, and halted in the air above the shore."
+voice = "ch6_m02_film_1"
+sound = "wings"
+cues = PackedStringArray("move VibhishanaAir 4,14,20 0,2,42")
+
+[sub_resource type="Resource" id="Resource_fsrsp"]
+script = ExtResource("2_mw53l")
+from = Vector3(3, 3, 47)
+to = Vector3(2, 2.8, 46)
+look_from = Vector3(0, 2.6, 42)
+look_to = Vector3(0, 2.6, 42)
+fov = 40.0
+duration = 6.0
+speaker = "Vibhishana"
+text = "I am Vibhishana, Ravana's younger brother. I told him to return Sita. He insulted me. I come to Rama for shelter."
+voice = "ch6_m02_film_2"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_evk02"]
+script = ExtResource("1_baj10")
+shots = Array[ExtResource("2_mw53l")]([SubResource("Resource_el740"), SubResource("Resource_fsrsp")])
+
+[sub_resource type="Resource" id="Resource_yavxy"]
+script = ExtResource("3_4ed5p")
+text = "Someone is coming across the sky"
+kind = 6
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_rbion"]
+script = ExtResource("3_4ed5p")
+text = "Ask Sugriva what he fears"
+kind = 3
+target_id = &"sugriva"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_agvmc"]
+script = ExtResource("3_4ed5p")
+text = "Ask Hanuman for his counsel"
+kind = 3
+target_id = &"hanuman"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_7axve"]
+script = ExtResource("3_4ed5p")
+text = "Welcome Vibhishana"
+kind = 3
+target_id = &"vibhishana"
+after = PackedStringArray()
 
 [resource]
-script = ExtResource("2_jgbsb")
+script = ExtResource("4_a73yn")
 id = "ch6_m02"
 title = "Vibhishana comes"
 chapter = 6
-summary = "Story scene."
+summary = "Ravana's brother asks for shelter."
 outfit = "exile"
+objectives = Array[ExtResource("3_4ed5p")]([SubResource("Resource_yavxy"), SubResource("Resource_rbion"), SubResource("Resource_agvmc"), SubResource("Resource_7axve")])
 intro = PackedStringArray()
+cinematic = SubResource("Resource_evk02")

@@ -37,6 +37,10 @@ func _ready() -> void:
 		_bars.append(bar)
 	add_child(_subtitle)
 	move_child(next_hint, -1)
+	if GameManager.is_touch():
+		next_hint.add_theme_font_size_override("font_size", 32)
+		next_hint.offset_left = -240.0
+		next_hint.offset_top = -66.0
 	for label: Label in [speaker, text]:
 		label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	EventBus.dialogue_requested.connect(_on_requested)
@@ -107,6 +111,9 @@ func _process(delta: float) -> void:
 		text.visible_characters = int(_shown)
 		if _shown >= text.text.length():
 			text.visible_characters = -1
+
+func is_filming() -> bool:
+	return _stage.is_filming()
 
 ## The player pressed a button: finish this line, or go to the next one.
 func advance() -> void:

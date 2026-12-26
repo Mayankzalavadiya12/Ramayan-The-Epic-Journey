@@ -1,20 +1,18 @@
-[gd_resource type="Resource" script_class="MissionData" format=3]
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://b1f6qkidx3piw"]
 
-[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_qkyxq"]
-[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_shr3i"]
+[ext_resource type="Script" uid="uid://c852g1qj6bgcg" path="res://scripts/resources/objective_data.gd" id="1_qkyxq"]
+[ext_resource type="Script" uid="uid://bo046hoq41lyy" path="res://scripts/resources/mission_data.gd" id="2_shr3i"]
 
 [sub_resource type="Resource" id="Resource_2bqtd"]
 script = ExtResource("1_qkyxq")
 text = "Speak with Sita"
 kind = 3
 target_id = &"sita_farewell"
-after = PackedStringArray()
 
 [sub_resource type="Resource" id="Resource_4lacv"]
 script = ExtResource("1_qkyxq")
 text = "Leave through the city gate"
 target_id = &"city_gate"
-after = PackedStringArray("Narrator|The people of Ayodhya followed them, weeping, far beyond the gate.|ch1_m06_step2_1", "Narrator|Rama looked back once, joined his hands to his city, and turned towards the forest.|ch1_m06_step2_2")
 
 [resource]
 script = ExtResource("2_shr3i")
@@ -23,4 +21,3 @@ title = "Leaving Ayodhya"
 summary = "Walk out of the city with Sita and Lakshmana."
 outfit = "exile"
 objectives = Array[ExtResource("1_qkyxq")]([SubResource("Resource_2bqtd"), SubResource("Resource_4lacv")])
-intro = PackedStringArray()

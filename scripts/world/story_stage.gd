@@ -58,6 +58,10 @@ func hush() -> void:
 		_speaker.model.mouth = 0.0
 	_speaker = null
 
+## True while the film camera is on a speaker.
+func is_filming() -> bool:
+	return _filming
+
 ## Gives the view back to the player.
 func finish() -> void:
 	hush()

@@ -3,11 +3,31 @@
 [ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_vdycm"]
 [ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_xsm6r"]
 
+[sub_resource type="Resource" id="Resource_cjkre"]
+script = ExtResource("1_vdycm")
+text = "Go to the gate of Lanka"
+target_id = &"lanka_gate"
+after = PackedStringArray("Lankini|Stop, monkey! I am Lanka herself. No one enters while I guard this gate.|ch5_m03_step1_1")
+
+[sub_resource type="Resource" id="Resource_ibaaw"]
+script = ExtResource("1_vdycm")
+text = "Defeat Lankini, the guardian"
+kind = 1
+target_id = &"lankini"
+after = PackedStringArray("Lankini|Enough. Brahma told me: when a vanara overcomes you, the end of the demons is near. Enter.|ch5_m03_step2_1")
+
+[sub_resource type="Resource" id="Resource_3s0ep"]
+script = ExtResource("1_vdycm")
+text = "Enter the city"
+target_id = &"inside_lanka"
+after = PackedStringArray()
+
 [resource]
 script = ExtResource("2_xsm6r")
 id = "ch5_m03"
 title = "The gate of Lanka"
 chapter = 5
-summary = "Pass the guardian of the city."
-outfit = "exile"
-intro = PackedStringArray()
+summary = "The guardian of the city stands in the way."
+outfit = "hanuman"
+objectives = Array[ExtResource("1_vdycm")]([SubResource("Resource_cjkre"), SubResource("Resource_ibaaw"), SubResource("Resource_3s0ep")])
+intro = PackedStringArray("Narrator|By evening Hanuman stood before Lanka, the city of gold on the peak of Trikuta.|ch5_m03_intro_1")

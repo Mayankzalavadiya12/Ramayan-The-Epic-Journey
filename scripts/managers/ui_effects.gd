@@ -1,4 +1,5 @@
 extends Node
+const TOUCH_HEIGHT := 80.0
 ## Motion for the whole interface. Every button in the game gets the same
 ## feel by itself: it grows a little when chosen and sinks when pressed.
 ## Pages use open() and cascade() to appear.
@@ -13,6 +14,8 @@ func _dress(button: BaseButton) -> void:
 	if button.has_meta("dressed"):
 		return
 	button.set_meta("dressed", true)
+	if GameManager.is_touch(): # Tall enough for a thumb.
+		button.custom_minimum_size.y = maxf(button.custom_minimum_size.y, TOUCH_HEIGHT)
 	button.offset_transform_enabled = true
 	button.offset_transform_visual_only = true
 	button.offset_transform_pivot_ratio = Vector2(0.5, 0.5)

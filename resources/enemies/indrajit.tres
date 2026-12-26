@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/khara.glb" id="1_8ivia"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="2_lasv5"]
+[ext_resource type="PackedScene" path="res://assets/environments/mace.glb" id="3_8f73q"]
+
+[resource]
+script = ExtResource("2_lasv5")
+id = &"indrajit"
+display_name = "Indrajit"
+model = ExtResource("1_8ivia")
+weapon = ExtResource("3_8f73q")
+scale = 1.2
+health = 480.0
+damage = 15.0
+walk_speed = 1.8
+sight = 60.0
+attack_range = 2.3
+attack_cooldown = 2.0
+boss = true

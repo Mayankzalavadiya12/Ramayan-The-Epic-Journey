@@ -1,15 +1,15 @@
-[gd_resource type="Resource" script_class="ChapterData" format=3]
+[gd_resource type="Resource" script_class="ChapterData" format=3 uid="uid://7pt032efsg1g"]
 
-[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_rkkf8"]
-[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_0ngkh"]
-[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="3_wb5sk"]
-[ext_resource type="Resource" path="res://resources/missions/ch2_m01.tres" id="4_icq63"]
-[ext_resource type="Resource" path="res://resources/missions/ch2_m02.tres" id="5_fr5fp"]
-[ext_resource type="Resource" path="res://resources/missions/ch2_m03.tres" id="6_ho6xu"]
-[ext_resource type="Resource" path="res://resources/missions/ch2_m04.tres" id="7_58xg1"]
-[ext_resource type="Resource" path="res://resources/missions/ch2_m05.tres" id="8_w17lj"]
-[ext_resource type="Resource" path="res://resources/missions/ch2_m06.tres" id="9_5qxok"]
-[ext_resource type="Script" path="res://scripts/resources/chapter_data.gd" id="10_b6dtm"]
+[ext_resource type="Script" uid="uid://ct0j5sgwi1kpk" path="res://scripts/resources/cinematic_data.gd" id="1_rkkf8"]
+[ext_resource type="Script" uid="uid://b744ycrekfhb7" path="res://scripts/resources/cinematic_shot.gd" id="2_0ngkh"]
+[ext_resource type="Script" uid="uid://bo046hoq41lyy" path="res://scripts/resources/mission_data.gd" id="3_wb5sk"]
+[ext_resource type="Resource" uid="uid://c2am8028xmqga" path="res://resources/missions/ch2_m01.tres" id="4_icq63"]
+[ext_resource type="Resource" uid="uid://ck745k4xcu5d5" path="res://resources/missions/ch2_m02.tres" id="5_fr5fp"]
+[ext_resource type="Resource" uid="uid://bfiql1k01jb3n" path="res://resources/missions/ch2_m03.tres" id="6_ho6xu"]
+[ext_resource type="Resource" uid="uid://j5mqqkp7wu65" path="res://resources/missions/ch2_m04.tres" id="7_58xg1"]
+[ext_resource type="Resource" uid="uid://dk8ul4f2biyec" path="res://resources/missions/ch2_m05.tres" id="8_w17lj"]
+[ext_resource type="Resource" uid="uid://rw3wqudpl3s4" path="res://resources/missions/ch2_m06.tres" id="9_5qxok"]
+[ext_resource type="Script" uid="uid://bjoyskv0rmtts" path="res://scripts/resources/chapter_data.gd" id="10_b6dtm"]
 
 [sub_resource type="Resource" id="Resource_vapt2"]
 script = ExtResource("2_0ngkh")
@@ -22,7 +22,6 @@ speaker = "Narrator"
 text = "The road left the fields behind, and the great forest opened before them."
 voice = "ch2_film_1"
 sound = "conch"
-cues = PackedStringArray()
 
 [sub_resource type="Resource" id="Resource_iw466"]
 script = ExtResource("2_0ngkh")
@@ -36,7 +35,6 @@ text = "Here the sages lived in prayer. But when night came, demons walked among
 voice = "ch2_film_2"
 shade = Color(0.01, 0.03, 0.09, 0.55)
 sound = "growl"
-cues = PackedStringArray()
 
 [sub_resource type="Resource" id="Resource_pqvcd"]
 script = ExtResource("2_0ngkh")
@@ -49,7 +47,6 @@ duration = 7.5
 speaker = "Narrator"
 text = "A prince without a crown, a princess without a palace, and a brother who would not sleep. Fourteen years had begun."
 voice = "ch2_film_3"
-cues = PackedStringArray()
 
 [sub_resource type="Resource" id="Resource_u22kj"]
 script = ExtResource("1_rkkf8")

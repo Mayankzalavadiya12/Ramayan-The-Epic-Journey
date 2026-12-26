@@ -27,7 +27,7 @@ func _ready() -> void:
 	if not OS.has_feature("mobile"):
 		_switch("Full screen", "fullscreen", "screen")
 	if OS.is_debug_build():
-		_switch("Unlock all chapters (testing)", "unlock_all", "lock")
+		_switch("Unlock all chapters (testing)", "test_unlock_all", "lock")
 	$Center/Panel/Margin/Box/Back.pressed.connect(close)
 
 func open() -> void:
@@ -45,7 +45,7 @@ func close() -> void:
 
 func _row(title: String, icon: String, control: Control) -> void:
 	var row := HBoxContainer.new()
-	row.custom_minimum_size.y = 58
+	row.custom_minimum_size.y = 72 if GameManager.is_touch() else 58
 	row.add_theme_constant_override("separation", 16)
 	var picture := TextureRect.new()
 	picture.texture = load(FOLDER % ("icon_" + icon))
@@ -58,6 +58,8 @@ func _row(title: String, icon: String, control: Control) -> void:
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(label)
 	control.custom_minimum_size.x = 280
+	if GameManager.is_touch():
+		control.custom_minimum_size.y = 64 # A slider needs room for a thumb.
 	control.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(control)
 	# Keeps the controls clear of the scroll bar.

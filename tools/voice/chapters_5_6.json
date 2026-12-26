@@ -1,0 +1,2515 @@
+{
+ "5": {
+  "title": "Hanuman's Journey to Lanka",
+  "place": "The ocean and Lanka",
+  "summary": "Play as Hanuman and find Sita.",
+  "color": "d2691e",
+  "level": "res://scenes/levels/chapter_5_lanka.tscn",
+  "missions": [
+   {
+    "id": "ch5_m01",
+    "title": "Remember your strength",
+    "hi": "अपना बल याद करो",
+    "summary": "Jambavan reminds Hanuman who he is.",
+    "goals": [
+     {
+      "kind": "TALK",
+      "text": "Speak with Jambavan",
+      "hi": "जाम्बवान से बात करो",
+      "target": "jambavan",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "WATCH",
+      "text": "Listen to Jambavan",
+      "hi": "जाम्बवान की बात सुनो",
+      "target": "",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "REACH",
+      "text": "Climb Mount Mahendra for the leap",
+      "hi": "छलांग के लिए महेन्द्र पर्वत पर चढ़ो",
+      "target": "mahendra_peak",
+      "count": 1,
+      "after": [
+       "Hanuman|Like an arrow from the bow of Rama, I will fly to Lanka. If Sita is not there, I will search the heavens.|ch5_m01_step3_1"
+      ]
+     }
+    ],
+    "outfit": "hanuman",
+    "intro": [
+     "Hanuman|They all speak of the sea, and I sit silent. What can one vanara do against it?|ch5_m01_intro_1"
+    ],
+    "film": [
+     {
+      "f": [
+       4,
+       2.6,
+       122
+      ],
+      "t": [
+       3,
+       2.5,
+       121
+      ],
+      "lf": [
+       0,
+       2.2,
+       116
+      ],
+      "lt": [
+       0,
+       2.2,
+       116
+      ],
+      "line": [
+       "Jambavan",
+       "Hero, why are you silent? You are the son of the wind. No one in the three worlds is your equal in strength.",
+       "वीर, तुम चुप क्यों हो? तुम पवनपुत्र हो। बल में तीनों लोकों में तुम्हारे समान कोई नहीं।"
+      ],
+      "fov": 40,
+      "cues": [],
+      "sound": "",
+      "shade": null,
+      "voice": "ch5_m01_film_1"
+     },
+     {
+      "f": [
+       -3,
+       2.4,
+       122
+      ],
+      "t": [
+       -2.4,
+       2.3,
+       121
+      ],
+      "lf": [
+       3,
+       2.2,
+       117
+      ],
+      "lt": [
+       3,
+       2.2,
+       117
+      ],
+      "line": [
+       "Jambavan",
+       "As a child you leapt at the rising sun, taking it for a fruit. Arise, Hanuman! All of us look to you.",
+       "बचपन में तुमने उगते सूरज को फल समझकर छलांग लगाई थी। उठो हनुमान! हम सब तुम्हारी ओर देख रहे हैं।"
+      ],
+      "fov": 40,
+      "cues": [],
+      "sound": "",
+      "shade": null,
+      "voice": "ch5_m01_film_2"
+     },
+     {
+      "f": [
+       14,
+       4,
+       132
+      ],
+      "t": [
+       20,
+       7,
+       140
+      ],
+      "lf": [
+       3,
+       3,
+       117
+      ],
+      "lt": [
+       3,
+       8,
+       117
+      ],
+      "line": [
+       "Narrator",
+       "Hearing his own story, Hanuman grew, and grew, like the sea at the full moon.",
+       "अपनी ही गाथा सुनकर हनुमान बढ़ने लगे, जैसे पूर्णिमा को समुद्र उमड़ता है।"
+      ],
+      "fov": 50,
+      "cues": [
+       "grow hanuman_film 4.5"
+      ],
+      "sound": "roar",
+      "shade": null,
+      "voice": "ch5_m01_film_3"
+     }
+    ],
+    "quiet": false,
+    "level": ""
+   },
+   {
+    "id": "ch5_m02",
+    "title": "Across the ocean",
+    "hi": "सागर पार",
+    "summary": "Fly over the ocean to Lanka.",
+    "goals": [
+     {
+      "kind": "REACH",
+      "text": "Leap south over the ocean",
+      "hi": "समुद्र के ऊपर दक्षिण की ओर छलांग लगाओ",
+      "target": "mainaka",
+      "count": 1,
+      "after": [
+       "Mainaka|I am Mainaka, risen from the sea. Your father once saved me. Rest on my peak, son of the wind.|ch5_m02_step1_1",
+       "Hanuman|Your love has refreshed me already. But I promised not to stop until my master's work is done.|ch5_m02_step1_2"
+      ]
+     },
+     {
+      "kind": "TALK",
+      "text": "Face Surasa, the mother of serpents",
+      "hi": "नागमाता सुरसा का सामना करो",
+      "target": "surasa",
+      "count": 1,
+      "after": [
+       "Surasa|You entered my mouth, and came out again! The gods sent me to test you. Go, and bring Sita and Rama together.|ch5_m02_step2_1"
+      ]
+     },
+     {
+      "kind": "REACH",
+      "text": "Something is dragging your shadow. Go down to the rock",
+      "hi": "कोई तुम्हारी छाया खींच रहा है। चट्टान पर उतरो",
+      "target": "simhika_rock",
+      "count": 1,
+      "after": [
+       "Simhika|At last, a big meal! I catch the shadow, and the flier falls into my mouth.|ch5_m02_step3_1"
+      ]
+     },
+     {
+      "kind": "DEFEAT",
+      "text": "Defeat Simhika, who catches shadows",
+      "hi": "छाया पकड़ने वाली सिंहिका को हराओ",
+      "target": "simhika",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "REACH",
+      "text": "Fly on to the shore of Lanka",
+      "hi": "लंका के तट तक उड़ो",
+      "target": "lanka_shore",
+      "count": 1,
+      "after": []
+     }
+    ],
+    "outfit": "hanuman",
+    "intro": [
+     "Hanuman|Jai Shri Ram!|ch5_m02_intro_1"
+    ],
+    "film": null,
+    "quiet": false,
+    "level": ""
+   },
+   {
+    "id": "ch5_m03",
+    "title": "The gate of Lanka",
+    "hi": "लंका का द्वार",
+    "summary": "The guardian of the city stands in the way.",
+    "goals": [
+     {
+      "kind": "REACH",
+      "text": "Go to the gate of Lanka",
+      "hi": "लंका के द्वार तक जाओ",
+      "target": "lanka_gate",
+      "count": 1,
+      "after": [
+       "Lankini|Stop, monkey! I am Lanka herself. No one enters while I guard this gate.|ch5_m03_step1_1"
+      ]
+     },
+     {
+      "kind": "DEFEAT",
+      "text": "Defeat Lankini, the guardian",
+      "hi": "नगर की रक्षिका लंकिनी को हराओ",
+      "target": "lankini",
+      "count": 1,
+      "after": [
+       "Lankini|Enough. Brahma told me: when a vanara overcomes you, the end of the demons is near. Enter.|ch5_m03_step2_1"
+      ]
+     },
+     {
+      "kind": "REACH",
+      "text": "Enter the city",
+      "hi": "नगर में प्रवेश करो",
+      "target": "inside_lanka",
+      "count": 1,
+      "after": []
+     }
+    ],
+    "outfit": "hanuman",
+    "intro": [
+     "Narrator|By evening Hanuman stood before Lanka, the city of gold on the peak of Trikuta.|ch5_m03_intro_1"
+    ],
+    "film": null,
+    "quiet": false,
+    "level": ""
+   },
+   {
+    "id": "ch5_m04",
+    "title": "City of gold",
+    "hi": "सोने की लंका",
+    "summary": "Search Lanka without being seen.",
+    "goals": [
+     {
+      "kind": "REACH",
+      "text": "Search Ravana's palace. Do not let the guards see you",
+      "hi": "रावण का महल खोजो। पहरेदार तुम्हें देख न पाएँ",
+      "target": "ravana_palace",
+      "count": 1,
+      "after": [
+       "Hanuman|Gold, jewels, sleeping queens. But Sita would neither sleep nor feast without Rama. She is not here.|ch5_m04_step1_1"
+      ]
+     },
+     {
+      "kind": "REACH",
+      "text": "One garden is left: the Ashoka grove",
+      "hi": "एक उपवन बाकी है, अशोक वाटिका",
+      "target": "ashoka_grove",
+      "count": 1,
+      "after": [
+       "Hanuman|Under that tree, thin with sorrow, yet shining. It can only be Sita.|ch5_m04_step2_1"
+      ]
+     }
+    ],
+    "outfit": "hanuman_small",
+    "intro": [
+     "Hanuman|A great body will be seen. I will be small, and search every house while the city sleeps.|ch5_m04_intro_1"
+    ],
+    "film": null,
+    "quiet": false,
+    "level": ""
+   },
+   {
+    "id": "ch5_m05",
+    "title": "Rama's message",
+    "hi": "राम का संदेश",
+    "summary": "Give Sita the ring of Rama.",
+    "goals": [
+     {
+      "kind": "WATCH",
+      "text": "Hide in the tree",
+      "hi": "वृक्ष पर छिपे रहो",
+      "target": "",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "TALK",
+      "text": "Come down and speak with Sita",
+      "hi": "नीचे उतरकर सीता से बात करो",
+      "target": "sita",
+      "count": 1,
+      "after": [
+       "Hanuman|Sit on my back, mother. I will carry you to Rama this very day.|ch5_m05_step3_1",
+       "Sita|No, my son. Rama himself must come, defeat Ravana, and take me home with honour.|ch5_m05_step3_2",
+       "Sita|Take this jewel from my hair. Give it to him, and tell him I will live one month more.|ch5_m05_step3_3"
+      ]
+     }
+    ],
+    "outfit": "hanuman_small",
+    "intro": [],
+    "film": [
+     {
+      "f": [
+       -30,
+       4,
+       -92
+      ],
+      "t": [
+       -36,
+       3.4,
+       -98
+      ],
+      "lf": [
+       -48,
+       2.6,
+       -108
+      ],
+      "lt": [
+       -48,
+       2.6,
+       -108
+      ],
+      "line": [
+       "Narrator",
+       "Before dawn Ravana came to the grove, with his queens and their lamps.",
+       "भोर से पहले रावण दीप लिए रानियों के साथ वाटिका में आया।"
+      ],
+      "fov": 50,
+      "cues": [
+       "move ravana_grove -44,1.5,-100 -46.5,1.5,-106"
+      ],
+      "sound": "conch",
+      "shade": [
+       0.02,
+       0.04,
+       0.14,
+       0.45
+      ],
+      "voice": "ch5_m05_film_1"
+     },
+     {
+      "f": [
+       -43,
+       3.2,
+       -103
+      ],
+      "t": [
+       -44,
+       3.1,
+       -104
+      ],
+      "lf": [
+       -46.5,
+       3.2,
+       -106
+      ],
+      "lt": [
+       -46.5,
+       3.2,
+       -106
+      ],
+      "line": [
+       "Ravana",
+       "Sita, why do you weep for a man who wanders the forest? Be my queen. I give you two months to decide.",
+       "सीता, वन में भटकते एक मनुष्य के लिए क्यों रोती हो? मेरी रानी बनो। तुम्हें दो महीने का समय देता हूँ।"
+      ],
+      "fov": 40,
+      "cues": [],
+      "sound": "",
+      "shade": [
+       0.02,
+       0.04,
+       0.14,
+       0.45
+      ],
+      "voice": "ch5_m05_film_2"
+     },
+     {
+      "f": [
+       -46,
+       2.6,
+       -105
+      ],
+      "t": [
+       -46.6,
+       2.5,
+       -105.6
+      ],
+      "lf": [
+       -48,
+       2.3,
+       -108
+      ],
+      "lt": [
+       -48,
+       2.3,
+       -108
+      ],
+      "line": [
+       "Sita",
+       "Turn your heart away from me. Return me to Rama, and save your city. A blade of grass is worth more to me than you.",
+       "मुझसे अपना मन हटा लो। मुझे राम को लौटा दो, और अपनी नगरी बचा लो। तुम मेरे लिए तिनके के बराबर भी नहीं।"
+      ],
+      "fov": 36,
+      "cues": [],
+      "sound": "",
+      "shade": [
+       0.02,
+       0.04,
+       0.14,
+       0.45
+      ],
+      "voice": "ch5_m05_film_3"
+     },
+     {
+      "f": [
+       -40,
+       3,
+       -100
+      ],
+      "t": [
+       -38,
+       3.4,
+       -97
+      ],
+      "lf": [
+       -48,
+       2.4,
+       -108
+      ],
+      "lt": [
+       -48,
+       2.4,
+       -108
+      ],
+      "line": [
+       "Trijata",
+       "Sisters, do not trouble her. I dreamed that Rama came for her, and that Lanka burned.",
+       "बहनो, इन्हें मत सताओ। मैंने स्वप्न देखा है, राम इन्हें लेने आए हैं, और लंका जल रही है।"
+      ],
+      "fov": 50,
+      "cues": [
+       "hide ravana_grove",
+       "show trijata_film"
+      ],
+      "sound": "",
+      "shade": [
+       0.02,
+       0.04,
+       0.14,
+       0.45
+      ],
+      "voice": "ch5_m05_film_4"
+     },
+     {
+      "f": [
+       -45.5,
+       2.8,
+       -104
+      ],
+      "t": [
+       -46,
+       2.7,
+       -104.6
+      ],
+      "lf": [
+       -48,
+       2.8,
+       -108
+      ],
+      "lt": [
+       -48,
+       2.8,
+       -108
+      ],
+      "line": [
+       "Hanuman",
+       "If I appear at once, she may fear a trick of Ravana. I will first sing softly of Rama.",
+       "मैं अचानक सामने गया, तो वे इसे रावण की माया समझेंगी। पहले धीरे से राम की कथा गाऊँगा।"
+      ],
+      "fov": 40,
+      "cues": [],
+      "sound": "",
+      "shade": [
+       0.02,
+       0.04,
+       0.14,
+       0.45
+      ],
+      "voice": "ch5_m05_film_5"
+     }
+    ],
+    "quiet": false,
+    "level": ""
+   },
+   {
+    "id": "ch5_m06",
+    "title": "Lanka on fire",
+    "hi": "लंका दहन",
+    "summary": "Let Ravana learn who has come.",
+    "goals": [
+     {
+      "kind": "DEFEAT",
+      "text": "Break the grove and beat Ravana's soldiers",
+      "hi": "वाटिका उजाड़ो और रावण के सैनिकों को हराओ",
+      "target": "",
+      "count": 8,
+      "after": []
+     },
+     {
+      "kind": "DEFEAT",
+      "text": "Defeat prince Aksha",
+      "hi": "राजकुमार अक्ष को हराओ",
+      "target": "aksha",
+      "count": 1,
+      "after": [
+       "Narrator|Then Indrajit came, and loosed the weapon of Brahma. Out of respect for Brahma, Hanuman let it bind him.|ch5_m06_step2_1"
+      ]
+     },
+     {
+      "kind": "WATCH",
+      "text": "Stand before Ravana",
+      "hi": "रावण के सामने खड़े हो",
+      "target": "",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "LIGHT",
+      "text": "Set the towers of Lanka alight",
+      "hi": "लंका के महलों में आग लगाओ",
+      "target": "roof",
+      "count": 6,
+      "after": [
+       "Hanuman|What have I done? If the fire has reached Sita, all is lost. I must see her.|ch5_m06_step4_1"
+      ]
+     },
+     {
+      "kind": "REACH",
+      "text": "See that Sita is safe",
+      "hi": "देखो कि सीता सुरक्षित हैं",
+      "target": "ashoka_return",
+      "count": 1,
+      "after": [
+       "Sita|You are safe! Go now, and tell my lord to come soon.|ch5_m06_step5_1"
+      ]
+     },
+     {
+      "kind": "TALK",
+      "text": "Leap home and bring Rama the news",
+      "hi": "लौटकर श्रीराम को समाचार दो",
+      "target": "rama_waits",
+      "count": 1,
+      "after": []
+     }
+    ],
+    "outfit": "hanuman",
+    "intro": [],
+    "film": [
+     {
+      "f": [
+       10,
+       5,
+       -104
+      ],
+      "t": [
+       14,
+       4.2,
+       -107
+      ],
+      "lf": [
+       22,
+       3,
+       -116
+      ],
+      "lt": [
+       22,
+       3,
+       -116
+      ],
+      "line": [
+       "Ravana",
+       "Who are you, monkey, and who sent you to break my garden?",
+       "कौन है तू, वानर? और किसके भेजने पर तूने मेरा उपवन उजाड़ा?"
+      ],
+      "fov": 50,
+      "cues": [],
+      "sound": "war_drums",
+      "shade": null,
+      "voice": "ch5_m06_film_1"
+     },
+     {
+      "f": [
+       24,
+       3,
+       -108
+      ],
+      "t": [
+       23,
+       2.8,
+       -109
+      ],
+      "lf": [
+       20,
+       2.6,
+       -113
+      ],
+      "lt": [
+       20,
+       2.6,
+       -113
+      ],
+      "line": [
+       "Hanuman",
+       "I am the messenger of Rama. Return Sita with honour, or no one in the three worlds can save you.",
+       "मैं श्रीराम का दूत हूँ। सीता को आदर सहित लौटा दो, नहीं तो तीनों लोकों में तुम्हें कोई नहीं बचा सकता।"
+      ],
+      "fov": 40,
+      "cues": [],
+      "sound": "",
+      "shade": null,
+      "voice": "ch5_m06_film_2"
+     },
+     {
+      "f": [
+       14,
+       3,
+       -108
+      ],
+      "t": [
+       15,
+       2.8,
+       -109
+      ],
+      "lf": [
+       17,
+       2.6,
+       -115
+      ],
+      "lt": [
+       17,
+       2.6,
+       -115
+      ],
+      "line": [
+       "Vibhishana",
+       "Brother, a messenger must not be killed. Punish him if you will, but spare his life.",
+       "भैया, दूत का वध धर्म नहीं। दण्ड देना हो तो दें, पर उसके प्राण न लें।"
+      ],
+      "fov": 40,
+      "cues": [],
+      "sound": "",
+      "shade": null,
+      "voice": "ch5_m06_film_3"
+     },
+     {
+      "f": [
+       17,
+       5,
+       -106
+      ],
+      "t": [
+       20,
+       4,
+       -107
+      ],
+      "lf": [
+       21,
+       2.5,
+       -115
+      ],
+      "lt": [
+       21,
+       2.5,
+       -115
+      ],
+      "line": [
+       "Ravana",
+       "A monkey loves his tail. Wrap it in oiled cloth, set it on fire, and drive him through the streets!",
+       "वानर को अपनी पूँछ प्यारी होती है। इसकी पूँछ में तेल के कपड़े लपेटकर आग लगाओ, और नगर भर में घुमाओ!"
+      ],
+      "fov": 50,
+      "cues": [],
+      "sound": "roar",
+      "shade": null,
+      "voice": "ch5_m06_film_4"
+     },
+     {
+      "f": [
+       27,
+       4,
+       -104
+      ],
+      "t": [
+       30,
+       7,
+       -100
+      ],
+      "lf": [
+       20,
+       2.6,
+       -113
+      ],
+      "lt": [
+       20,
+       4,
+       -113
+      ],
+      "line": [
+       "Narrator",
+       "Sita prayed to the god of fire, and the flames felt cool to Hanuman. He burst his ropes and sprang to the roofs.",
+       "सीता ने अग्निदेव से प्रार्थना की, और आग हनुमान को शीतल लगने लगी। वे बंधन तोड़कर अटारियों पर जा चढ़े।"
+      ],
+      "fov": 50,
+      "cues": [
+       "burst 20,3,-113",
+       "move hanuman_court 20,2,-113 24,12,-108"
+      ],
+      "sound": "explosion",
+      "shade": null,
+      "voice": "ch5_m06_film_5"
+     }
+    ],
+    "quiet": false,
+    "level": ""
+   }
+  ],
+  "film": [
+   {
+    "f": [
+     60,
+     26,
+     150
+    ],
+    "t": [
+     30,
+     20,
+     140
+    ],
+    "lf": [
+     0,
+     4,
+     100
+    ],
+    "lt": [
+     0,
+     4,
+     40
+    ],
+    "line": [
+     "Narrator",
+     "The vanaras searched the south for Sita until their time was over. At the edge of the ocean, they could go no further.",
+     "वानर सीता को खोजते हुए दक्षिण तक आ पहुँचे। अवधि बीत चुकी थी, और सामने था अथाह समुद्र।"
+    ],
+    "fov": 50,
+    "cues": [],
+    "sound": "conch",
+    "shade": null,
+    "voice": "ch5_film_1"
+   },
+   {
+    "f": [
+     10,
+     3,
+     126
+    ],
+    "t": [
+     7,
+     2.8,
+     124
+    ],
+    "lf": [
+     0,
+     2.4,
+     116
+    ],
+    "lt": [
+     0,
+     2.4,
+     116
+    ],
+    "line": [
+     "Narrator",
+     "There the old eagle Sampati told them: Sita is in Lanka, a hundred yojanas across the sea.",
+     "वहाँ बूढ़े गिद्धराज सम्पाती ने बताया, सीता लंका में हैं, इस समुद्र के सौ योजन पार।"
+    ],
+    "fov": 44,
+    "cues": [],
+    "sound": "",
+    "shade": null,
+    "voice": "ch5_film_2"
+   },
+   {
+    "f": [
+     -6,
+     2.6,
+     124
+    ],
+    "t": [
+     -4,
+     2.5,
+     123
+    ],
+    "lf": [
+     0,
+     2.2,
+     116
+    ],
+    "lt": [
+     0,
+     2.2,
+     116
+    ],
+    "line": [
+     "Angada",
+     "Who among us can leap a hundred yojanas, and come back again? Speak, heroes.",
+     "हममें कौन है जो सौ योजन लाँघकर जाए, और लौट भी आए? बोलो, वीरो।"
+    ],
+    "fov": 40,
+    "cues": [],
+    "sound": "",
+    "shade": null,
+    "voice": "ch5_film_3"
+   }
+  ],
+  "talk": {
+   "jambavan": [
+    "Jambavan|Come near, son of the wind. There is something you have forgotten.|ch5_jambavan_1"
+   ],
+   "surasa": [
+    "Surasa|The gods have given you to me as food. None passes unless he enters my mouth!|ch5_surasa_1",
+    "Hanuman|Then open it wide, mother.|ch5_surasa_2"
+   ],
+   "sita": [
+    "Sita|Who are you? Is this a dream, or another of Ravana's shapes?|ch5_sita_1",
+    "Hanuman|Mother, I am Hanuman, servant of Rama. Here is his ring, with his name upon it.|ch5_sita_2",
+    "Sita|His ring... It is as if I see him again. Is he well? Does he think of me?|ch5_sita_3",
+    "Hanuman|He hardly sleeps, and he hardly eats. He wakes saying your name.|ch5_sita_4"
+   ],
+   "rama_waits": [
+    "Hanuman|Seen! I have seen Sita. She is alive, she is true to you, and she sends you this jewel.|ch5_rama_waits_1",
+    "Rama|Hanuman, you have done what no one else could. I have nothing to give you worthy of this, but my embrace.|ch5_rama_waits_2"
+   ]
+  }
+ },
+ "6": {
+  "title": "The Construction of Ram Setu",
+  "place": "The sea shore",
+  "summary": "Build the bridge together.",
+  "color": "3f86a0",
+  "level": "res://scenes/levels/chapter_6_setu.tscn",
+  "missions": [
+   {
+    "id": "ch6_m01",
+    "title": "March to the sea",
+    "hi": "सागर की ओर कूच",
+    "summary": "Lead the army to the shore.",
+    "goals": [
+     {
+      "kind": "REACH",
+      "text": "Lead the army through the pass",
+      "hi": "सेना को घाटी से आगे ले चलो",
+      "target": "pass",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "REACH",
+      "text": "Reach the shore of the ocean",
+      "hi": "समुद्र के तट पर पहुँचो",
+      "target": "sea_shore",
+      "count": 1,
+      "after": [
+       "Sugriva|Here is the ocean, Rama. How shall so many cross it?|ch6_m01_step2_1"
+      ]
+     }
+    ],
+    "outfit": "exile",
+    "intro": [
+     "Rama|Hanuman has brought us hope. Sugriva, let the army march today, while the stars are good.|ch6_m01_intro_1"
+    ],
+    "film": null,
+    "quiet": false,
+    "level": ""
+   },
+   {
+    "id": "ch6_m02",
+    "title": "Vibhishana comes",
+    "hi": "विभीषण का आगमन",
+    "summary": "Ravana's brother asks for shelter.",
+    "goals": [
+     {
+      "kind": "WATCH",
+      "text": "Someone is coming across the sky",
+      "hi": "आकाश से कोई आ रहा है",
+      "target": "",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "TALK",
+      "text": "Ask Sugriva what he fears",
+      "hi": "सुग्रीव से उनकी शंका पूछो",
+      "target": "sugriva",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "TALK",
+      "text": "Ask Hanuman for his counsel",
+      "hi": "हनुमान की सलाह लो",
+      "target": "hanuman",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "TALK",
+      "text": "Welcome Vibhishana",
+      "hi": "विभीषण का स्वागत करो",
+      "target": "vibhishana",
+      "count": 1,
+      "after": []
+     }
+    ],
+    "outfit": "exile",
+    "intro": [],
+    "film": [
+     {
+      "f": [
+       14,
+       4,
+       62
+      ],
+      "t": [
+       10,
+       3.4,
+       58
+      ],
+      "lf": [
+       4,
+       12,
+       30
+      ],
+      "lt": [
+       0,
+       3,
+       42
+      ],
+      "line": [
+       "Narrator",
+       "Across the water came a demon with four companions, and halted in the air above the shore.",
+       "समुद्र पार से चार साथियों के साथ एक राक्षस आया, और तट के ऊपर आकाश में ठहर गया।"
+      ],
+      "fov": 50,
+      "cues": [
+       "move vibhishana_air 4,14,20 0,2,42"
+      ],
+      "sound": "wings",
+      "shade": null,
+      "voice": "ch6_m02_film_1"
+     },
+     {
+      "f": [
+       3,
+       3,
+       47
+      ],
+      "t": [
+       2,
+       2.8,
+       46
+      ],
+      "lf": [
+       0,
+       2.6,
+       42
+      ],
+      "lt": [
+       0,
+       2.6,
+       42
+      ],
+      "line": [
+       "Vibhishana",
+       "I am Vibhishana, Ravana's younger brother. I told him to return Sita. He insulted me. I come to Rama for shelter.",
+       "मैं रावण का छोटा भाई विभीषण हूँ। मैंने उससे सीता को लौटाने को कहा, तो उसने मेरा अपमान किया। मैं श्रीराम की शरण में आया हूँ।"
+      ],
+      "fov": 40,
+      "cues": [],
+      "sound": "",
+      "shade": null,
+      "voice": "ch6_m02_film_2"
+     }
+    ],
+    "quiet": false,
+    "level": ""
+   },
+   {
+    "id": "ch6_m03",
+    "title": "The ocean answers",
+    "hi": "सागर का उत्तर",
+    "summary": "Rama asks the sea for a way.",
+    "goals": [
+     {
+      "kind": "REACH",
+      "text": "Go to the water's edge to pray",
+      "hi": "प्रार्थना के लिए जल के पास जाओ",
+      "target": "prayer",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "WATCH",
+      "text": "Wait for the ocean",
+      "hi": "समुद्र की प्रतीक्षा करो",
+      "target": "",
+      "count": 1,
+      "after": []
+     }
+    ],
+    "outfit": "exile",
+    "intro": [],
+    "film": [
+     {
+      "f": [
+       10,
+       3,
+       40
+      ],
+      "t": [
+       8,
+       2.8,
+       36
+      ],
+      "lf": [
+       0,
+       1.8,
+       27
+      ],
+      "lt": [
+       0,
+       1.8,
+       27
+      ],
+      "line": [
+       "Narrator",
+       "For three nights Rama lay on sacred grass beside the sea, and waited. The ocean gave no answer.",
+       "तीन रात तक श्रीराम तट पर कुश बिछाकर सागर से मार्ग माँगते रहे। सागर ने कोई उत्तर नहीं दिया।"
+      ],
+      "fov": 50,
+      "cues": [],
+      "sound": "",
+      "shade": [
+       0.02,
+       0.04,
+       0.14,
+       0.45
+      ],
+      "voice": "ch6_m03_film_1"
+     },
+     {
+      "f": [
+       4,
+       2.6,
+       31
+      ],
+      "t": [
+       2.6,
+       2.5,
+       30
+      ],
+      "lf": [
+       0,
+       2.2,
+       26
+      ],
+      "lt": [
+       0,
+       2.2,
+       26
+      ],
+      "line": [
+       "Rama",
+       "Gentleness is taken for weakness. Lakshmana, my bow! I will dry up the sea, and the army will walk across.",
+       "कोमलता को लोग दुर्बलता समझते हैं। लक्ष्मण, मेरा धनुष लाओ! मैं सागर को सुखा दूँगा, और सेना पैदल पार जाएगी।"
+      ],
+      "fov": 38,
+      "cues": [],
+      "sound": "thunder",
+      "shade": [
+       0.3,
+       0.05,
+       0.0,
+       0.25
+      ],
+      "voice": "ch6_m03_film_2"
+     },
+     {
+      "f": [
+       16,
+       6,
+       44
+      ],
+      "t": [
+       12,
+       5,
+       36
+      ],
+      "lf": [
+       0,
+       2,
+       0
+      ],
+      "lt": [
+       0,
+       5,
+       4
+      ],
+      "line": [
+       "Sagara",
+       "Stay your arrow, Rama. I cannot leave my nature. But Nala, son of Vishwakarma, can build a bridge, and I will bear it.",
+       "बाण रोक लीजिए, राम। मैं अपना स्वभाव नहीं छोड़ सकता। पर विश्वकर्मा के पुत्र नल सेतु बना सकते हैं, और मैं उसे धारण करूँगा।"
+      ],
+      "fov": 50,
+      "cues": [
+       "show sagara_film",
+       "move sagara_film 0,-6,6 0,0.5,8",
+       "burst 0,3,8"
+      ],
+      "sound": "thunder",
+      "shade": null,
+      "voice": "ch6_m03_film_3"
+     },
+     {
+      "f": [
+       -6,
+       3,
+       36
+      ],
+      "t": [
+       -5,
+       2.8,
+       35
+      ],
+      "lf": [
+       -3,
+       2.2,
+       30
+      ],
+      "lt": [
+       -3,
+       2.2,
+       30
+      ],
+      "line": [
+       "Nala",
+       "My father gave me this skill. Bring me trees and rocks, my lord, and we will begin today.",
+       "यह कला मुझे पिता से मिली है। प्रभु, वृक्ष और शिलाएँ मँगाइए, हम आज ही काम आरंभ करेंगे।"
+      ],
+      "fov": 40,
+      "cues": [
+       "hide sagara_film"
+      ],
+      "sound": "",
+      "shade": null,
+      "voice": "ch6_m03_film_4"
+     }
+    ],
+    "quiet": false,
+    "level": ""
+   },
+   {
+    "id": "ch6_m04",
+    "title": "Stones and trees",
+    "hi": "पत्थर और पेड़",
+    "summary": "Gather what Nala needs.",
+    "goals": [
+     {
+      "kind": "COLLECT",
+      "text": "Gather rocks for Nala",
+      "hi": "नल के लिए शिलाएँ इकट्ठी करो",
+      "target": "boulder",
+      "count": 6,
+      "after": []
+     },
+     {
+      "kind": "COLLECT",
+      "text": "Bring the trunks of fallen trees",
+      "hi": "गिरे पेड़ों के तने लाओ",
+      "target": "trunk",
+      "count": 4,
+      "after": [
+       "Nala|This is enough to begin. The whole army is carrying now.|ch6_m04_step2_1"
+      ]
+     }
+    ],
+    "outfit": "exile",
+    "intro": [
+     "Nala|Sal and ashwakarna trees, bamboo, and rocks as big as elephants. We need them all.|ch6_m04_intro_1"
+    ],
+    "film": null,
+    "quiet": false,
+    "level": ""
+   },
+   {
+    "id": "ch6_m05",
+    "title": "Building the bridge",
+    "hi": "सेतु निर्माण",
+    "summary": "Lay the bridge across the sea.",
+    "goals": [
+     {
+      "kind": "COLLECT",
+      "text": "Carry stones from the pile to the end of the bridge",
+      "hi": "ढेर से पत्थर उठाकर सेतु के सिरे तक पहुँचाओ",
+      "target": "bridge_part",
+      "count": 6,
+      "after": [
+       "Narrator|On the first day they laid fourteen yojanas. In five days, the bridge touched Lanka.|ch6_m05_step1_1",
+       "Nala|It is done, lord. A road across the ocean.|ch6_m05_step1_2"
+      ]
+     }
+    ],
+    "outfit": "exile",
+    "intro": [
+     "Nala|Measure with the cords! Keep the line straight!|ch6_m05_intro_1"
+    ],
+    "film": null,
+    "quiet": false,
+    "level": ""
+   },
+   {
+    "id": "ch6_m06",
+    "title": "Crossing to Lanka",
+    "hi": "लंका की ओर",
+    "summary": "Lead the army across.",
+    "goals": [
+     {
+      "kind": "REACH",
+      "text": "Walk the bridge to the middle of the sea",
+      "hi": "सेतु पर चलकर समुद्र के बीच पहुँचो",
+      "target": "mid_sea",
+      "count": 1,
+      "after": [
+       "Lakshmana|Look, brother. The army covers the bridge from shore to shore.|ch6_m06_step1_1"
+      ]
+     },
+     {
+      "kind": "REACH",
+      "text": "Step onto the shore of Lanka",
+      "hi": "लंका के तट पर कदम रखो",
+      "target": "lanka_beach",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "WATCH",
+      "text": "Look upon Lanka",
+      "hi": "लंका को देखो",
+      "target": "",
+      "count": 1,
+      "after": []
+     }
+    ],
+    "outfit": "exile",
+    "intro": [
+     "Sugriva|Ride on Hanuman, Rama, and let Lakshmana ride on Angada.|ch6_m06_intro_1",
+     "Rama|Not yet. Today I will walk on the bridge my friends have built.|ch6_m06_intro_2"
+    ],
+    "film": [
+     {
+      "f": [
+       20,
+       9,
+       -96
+      ],
+      "t": [
+       10,
+       7,
+       -104
+      ],
+      "lf": [
+       0,
+       3,
+       -110
+      ],
+      "lt": [
+       0,
+       4,
+       -136
+      ],
+      "line": [
+       "Narrator",
+       "So the army of the vanaras crossed the ocean, and its roar was louder than the waves.",
+       "इस प्रकार वानर सेना सागर पार कर गई, और उसका जयघोष लहरों से भी ऊँचा था।"
+      ],
+      "fov": 50,
+      "cues": [],
+      "sound": "war_cry",
+      "shade": null,
+      "voice": "ch6_m06_film_1"
+     },
+     {
+      "f": [
+       3,
+       2.8,
+       -100
+      ],
+      "t": [
+       2,
+       2.7,
+       -101
+      ],
+      "lf": [
+       0,
+       2.6,
+       -106
+      ],
+      "lt": [
+       0,
+       2.6,
+       -106
+      ],
+      "line": [
+       "Rama",
+       "There is Lanka, Lakshmana. Somewhere within it, Sita is waiting. The time has come.",
+       "वह रही लंका, लक्ष्मण। उसी में कहीं सीता राह देख रही हैं। अब समय आ गया है।"
+      ],
+      "fov": 40,
+      "cues": [],
+      "sound": "",
+      "shade": null,
+      "voice": "ch6_m06_film_2"
+     }
+    ],
+    "quiet": false,
+    "level": ""
+   }
+  ],
+  "film": [
+   {
+    "f": [
+     50,
+     24,
+     150
+    ],
+    "t": [
+     24,
+     16,
+     130
+    ],
+    "lf": [
+     0,
+     2,
+     90
+    ],
+    "lt": [
+     0,
+     2,
+     30
+    ],
+    "line": [
+     "Narrator",
+     "With Sugriva's army behind him, Rama marched south to the shore of the great ocean.",
+     "सुग्रीव की विशाल सेना के साथ श्रीराम दक्षिण में महासागर के तट की ओर चले।"
+    ],
+    "fov": 50,
+    "cues": [],
+    "sound": "war_drums",
+    "shade": null,
+    "voice": "ch6_film_1"
+   },
+   {
+    "f": [
+     8,
+     4,
+     70
+    ],
+    "t": [
+     5,
+     3,
+     62
+    ],
+    "lf": [
+     0,
+     2,
+     40
+    ],
+    "lt": [
+     0,
+     2,
+     -60
+    ],
+    "line": [
+     "Narrator",
+     "Before them lay a hundred yojanas of water. Beyond it stood Lanka.",
+     "सामने सौ योजन तक फैला जल था, और उसके पार लंका।"
+    ],
+    "fov": 50,
+    "cues": [],
+    "sound": "",
+    "shade": null,
+    "voice": "ch6_film_2"
+   }
+  ],
+  "talk": {
+   "sugriva": [
+    "Sugriva|He is a demon, and Ravana's own brother. He may be a spy. Do not trust him, Rama.|ch6_sugriva_1"
+   ],
+   "hanuman": [
+    "Hanuman|I saw him in Lanka, lord. He spoke for a messenger's life. His face is open. I say, accept him.|ch6_hanuman_1"
+   ],
+   "vibhishana": [
+    "Rama|Whoever comes to me once and says, I am yours, I give him safety. That is my vow. Come, Vibhishana.|ch6_vibhishana_1",
+    "Vibhishana|I have left my home and my wealth. My life is in your hands now.|ch6_vibhishana_2"
+   ]
+  }
+ },
+ "7": {
+  "title": "The Great War of Lanka",
+  "place": "Lanka",
+  "summary": "The greatest battles, and the victory of dharma.",
+  "color": "a3231c",
+  "level": "res://scenes/levels/chapter_7_war.tscn",
+  "missions": [
+   {
+    "id": "ch7_m01",
+    "title": "Angada's message",
+    "hi": "अंगद का संदेश",
+    "summary": "A last offer of peace.",
+    "goals": [
+     {
+      "kind": "REACH",
+      "text": "Walk into Lanka as Rama's envoy",
+      "hi": "श्रीराम के दूत बनकर लंका में जाओ",
+      "target": "ravana_hall",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "TALK",
+      "text": "Give Ravana the message",
+      "hi": "रावण को संदेश सुनाओ",
+      "target": "ravana_throne",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "DEFEAT",
+      "text": "Throw off Ravana's guards",
+      "hi": "रावण के सैनिकों को झटक दो",
+      "target": "",
+      "count": 4,
+      "after": []
+     },
+     {
+      "kind": "REACH",
+      "text": "Return to Rama",
+      "hi": "श्रीराम के पास लौटो",
+      "target": "camp",
+      "count": 1,
+      "after": [
+       "Angada|He will not return her, my lord. He chooses war.|ch7_m01_step4_1",
+       "Rama|Then let it begin. Spare those who lay down their weapons.|ch7_m01_step4_2"
+      ]
+     }
+    ],
+    "outfit": "angada",
+    "intro": [
+     "Angada|I am Angada, son of Vali. Ravana will remember my father, and he will hear me.|ch7_m01_intro_1"
+    ],
+    "film": null,
+    "quiet": false,
+    "level": ""
+   },
+   {
+    "id": "ch7_m02",
+    "title": "The gates of Lanka",
+    "hi": "लंका के द्वार",
+    "summary": "Lead the army to the city gate.",
+    "goals": [
+     {
+      "kind": "DEFEAT",
+      "text": "Break the first ranks of Lanka",
+      "hi": "लंका की पहली पंक्ति को तोड़ो",
+      "target": "",
+      "count": 10,
+      "after": []
+     },
+     {
+      "kind": "DEFEAT",
+      "text": "Defeat Dhumraksha at the gate",
+      "hi": "द्वार पर धूम्राक्ष को हराओ",
+      "target": "dhumraksha",
+      "count": 1,
+      "after": [
+       "Sugriva|The gate is ours! Forward, vanaras!|ch7_m02_step2_1"
+      ]
+     }
+    ],
+    "outfit": "hanuman",
+    "intro": [
+     "Sugriva|Trees and rocks in every hand! Today Lanka will hear us.|ch7_m02_intro_1"
+    ],
+    "film": null,
+    "quiet": false,
+    "level": ""
+   },
+   {
+    "id": "ch7_m03",
+    "title": "Kumbhakarna",
+    "hi": "कुम्भकर्ण",
+    "summary": "Face the giant.",
+    "goals": [
+     {
+      "kind": "WATCH",
+      "text": "The ground shakes",
+      "hi": "धरती काँप रही है",
+      "target": "",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "DEFEAT",
+      "text": "Stop Kumbhakarna",
+      "hi": "कुम्भकर्ण को रोको",
+      "target": "kumbhakarna",
+      "count": 1,
+      "after": [
+       "Rama|He stood by his brother, though he knew his brother was wrong. Honour him.|ch7_m03_step2_1"
+      ]
+     }
+    ],
+    "outfit": "exile",
+    "intro": [],
+    "film": [
+     {
+      "f": [
+       14,
+       5,
+       6
+      ],
+      "t": [
+       10,
+       4,
+       10
+      ],
+      "lf": [
+       0,
+       5,
+       -22
+      ],
+      "lt": [
+       0,
+       6,
+       -18
+      ],
+      "line": [
+       "Narrator",
+       "Ravana woke his brother Kumbhakarna, the giant who sleeps for months together.",
+       "रावण ने अपने भाई कुम्भकर्ण को जगाया, वह महाकाय जो महीनों सोता रहता है।"
+      ],
+      "fov": 50,
+      "cues": [
+       "move kumbhakarna_film 0,1,-44 0,1,-18"
+      ],
+      "sound": "roar",
+      "shade": null,
+      "voice": "ch7_m03_film_1"
+     },
+     {
+      "f": [
+       5,
+       4,
+       -8
+      ],
+      "t": [
+       4,
+       4.5,
+       -9
+      ],
+      "lf": [
+       0,
+       5.5,
+       -18
+      ],
+      "lt": [
+       0,
+       5.5,
+       -18
+      ],
+      "line": [
+       "Kumbhakarna",
+       "Brother, you did a wrong thing, and I told you so. But I will not leave you. I go to fight.",
+       "भैया, आपने अधर्म किया है, और मैंने आपसे यही कहा था। पर मैं आपको छोड़ूँगा नहीं। मैं युद्ध में जाता हूँ।"
+      ],
+      "fov": 45,
+      "cues": [],
+      "sound": "",
+      "shade": null,
+      "voice": "ch7_m03_film_2"
+     }
+    ],
+    "quiet": false,
+    "level": ""
+   },
+   {
+    "id": "ch7_m04",
+    "title": "The mountain of herbs",
+    "hi": "संजीवनी पर्वत",
+    "summary": "Bring the healing herbs in time.",
+    "goals": [
+     {
+      "kind": "WATCH",
+      "text": "Night on the battlefield",
+      "hi": "रणभूमि में रात",
+      "target": "",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "REACH",
+      "text": "Fly to the mountain of herbs",
+      "hi": "उड़कर औषधि पर्वत पर पहुँचो",
+      "target": "herb_peak",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "COLLECT",
+      "text": "Find the four healing herbs",
+      "hi": "चारों औषधियाँ खोजो",
+      "target": "herb",
+      "count": 4,
+      "after": [
+       "Hanuman|They hide their light, and there is no time. I will carry the whole peak!|ch7_m04_step3_1"
+      ]
+     },
+     {
+      "kind": "REACH",
+      "text": "Carry the peak back to the camp",
+      "hi": "पर्वत को शिविर तक ले चलो",
+      "target": "camp",
+      "count": 1,
+      "after": [
+       "Narrator|At the scent of the herbs, Lakshmana and the fallen vanaras rose as if from sleep.|ch7_m04_step4_1"
+      ]
+     }
+    ],
+    "outfit": "hanuman",
+    "intro": [],
+    "film": [
+     {
+      "f": [
+       14,
+       7,
+       104
+      ],
+      "t": [
+       10,
+       5,
+       100
+      ],
+      "lf": [
+       0,
+       1,
+       88
+      ],
+      "lt": [
+       0,
+       1,
+       88
+      ],
+      "line": [
+       "Narrator",
+       "From behind the clouds Indrajit loosed the weapon of Brahma, and the field fell silent.",
+       "बादलों में छिपकर इन्द्रजीत ने ब्रह्मास्त्र चलाया, और रणभूमि शांत हो गई।"
+      ],
+      "fov": 50,
+      "cues": [],
+      "sound": "thunder",
+      "shade": [
+       0.02,
+       0.04,
+       0.14,
+       0.45
+      ],
+      "voice": "ch7_m04_film_1"
+     },
+     {
+      "f": [
+       3,
+       2.6,
+       92
+      ],
+      "t": [
+       2.4,
+       2.5,
+       91
+      ],
+      "lf": [
+       0,
+       2,
+       86
+      ],
+      "lt": [
+       0,
+       2,
+       86
+      ],
+      "line": [
+       "Jambavan",
+       "Hanuman, fly to the Himalaya. Between Rishabha and Kailasa stands a peak of healing herbs. Go!",
+       "हनुमान, हिमालय जाओ। ऋषभ और कैलास के बीच औषधियों का पर्वत है। शीघ्र जाओ!"
+      ],
+      "fov": 40,
+      "cues": [],
+      "sound": "",
+      "shade": [
+       0.02,
+       0.04,
+       0.14,
+       0.45
+      ],
+      "voice": "ch7_m04_film_2"
+     }
+    ],
+    "quiet": false,
+    "level": ""
+   },
+   {
+    "id": "ch7_m05",
+    "title": "Lakshmana and Indrajit",
+    "hi": "लक्ष्मण और इन्द्रजीत",
+    "summary": "Stop the sacrifice at Nikumbhila.",
+    "goals": [
+     {
+      "kind": "REACH",
+      "text": "Go to the grove of Nikumbhila",
+      "hi": "निकुम्भिला के उपवन में जाओ",
+      "target": "nikumbhila",
+      "count": 1,
+      "after": [
+       "Vibhishana|If he finishes this sacrifice, no one can defeat him. Stop it now.|ch7_m05_step1_1"
+      ]
+     },
+     {
+      "kind": "DEFEAT",
+      "text": "Break the guard around the sacrifice",
+      "hi": "यज्ञ के पहरेदारों को हराओ",
+      "target": "",
+      "count": 6,
+      "after": []
+     },
+     {
+      "kind": "DEFEAT",
+      "text": "Defeat Indrajit",
+      "hi": "इन्द्रजीत को हराओ",
+      "target": "indrajit",
+      "count": 1,
+      "after": [
+       "Lakshmana|If Rama is true to dharma, let this arrow not fail.|ch7_m05_step3_1",
+       "Narrator|So fell Indrajit, the greatest warrior of Lanka.|ch7_m05_step3_2"
+      ]
+     }
+    ],
+    "outfit": "lakshmana",
+    "intro": [
+     "Lakshmana|Brother, give me leave. I will not return while Indrajit fights.|ch7_m05_intro_1"
+    ],
+    "film": null,
+    "quiet": false,
+    "level": ""
+   },
+   {
+    "id": "ch7_m06",
+    "title": "Rama and Ravana",
+    "hi": "राम-रावण युद्ध",
+    "summary": "The final battle.",
+    "goals": [
+     {
+      "kind": "WATCH",
+      "text": "Ravana comes to the field",
+      "hi": "रावण रणभूमि में आता है",
+      "target": "",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "DEFEAT",
+      "text": "Fight Ravana",
+      "hi": "रावण से युद्ध करो",
+      "target": "ravana",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "WATCH",
+      "text": "The arrow of Brahma",
+      "hi": "ब्रह्मास्त्र",
+      "target": "",
+      "count": 1,
+      "after": []
+     }
+    ],
+    "outfit": "exile",
+    "intro": [],
+    "film": [
+     {
+      "f": [
+       12,
+       5,
+       14
+      ],
+      "t": [
+       9,
+       4,
+       16
+      ],
+      "lf": [
+       0,
+       3,
+       -8
+      ],
+      "lt": [
+       0,
+       3,
+       -8
+      ],
+      "line": [
+       "Narrator",
+       "At last Ravana himself drove out. From heaven Indra sent Rama his chariot, with Matali to drive it.",
+       "अंत में रावण स्वयं रण में उतरा। स्वर्ग से इन्द्र ने अपना रथ भेजा, जिसके सारथी मातलि थे।"
+      ],
+      "fov": 50,
+      "cues": [],
+      "sound": "war_cry",
+      "shade": null,
+      "voice": "ch7_m06_film_1"
+     },
+     {
+      "f": [
+       4,
+       3,
+       36
+      ],
+      "t": [
+       3,
+       2.8,
+       35
+      ],
+      "lf": [
+       0,
+       2.2,
+       30
+      ],
+      "lt": [
+       0,
+       2.2,
+       30
+      ],
+      "line": [
+       "Agastya",
+       "Rama, praise the Sun, who gives life to all. With the Aditya Hridayam in your heart, you will win.",
+       "राम, सबके प्राणदाता सूर्यदेव की स्तुति करो। आदित्य हृदय स्तोत्र मन में रखो, विजय तुम्हारी होगी।"
+      ],
+      "fov": 40,
+      "cues": [],
+      "sound": "",
+      "shade": null,
+      "voice": "ch7_m06_film_2"
+     },
+     {
+      "f": [
+       4,
+       3.4,
+       0
+      ],
+      "t": [
+       3,
+       3.2,
+       -2
+      ],
+      "lf": [
+       0,
+       3,
+       -8
+      ],
+      "lt": [
+       0,
+       3,
+       -8
+      ],
+      "line": [
+       "Ravana",
+       "So the hermit comes to die. Today I will pay you for all my fallen.",
+       "तो वनवासी मरने आया है। आज अपने हर वीर का बदला लूँगा।"
+      ],
+      "fov": 44,
+      "cues": [],
+      "sound": "roar",
+      "shade": null,
+      "voice": "ch7_m06_film_3"
+     }
+    ],
+    "quiet": false,
+    "level": "",
+    "finale": [
+     {
+      "f": [
+       6,
+       3,
+       4
+      ],
+      "t": [
+       4,
+       2.8,
+       2
+      ],
+      "lf": [
+       0,
+       2.6,
+       -8
+      ],
+      "lt": [
+       0,
+       2.6,
+       -8
+      ],
+      "line": [
+       "Matali",
+       "Cut off his heads, and they grow again. Use the weapon of Brahma, lord. His hour has come.",
+       "उसके सिर काटो, तो वे फिर उग आते हैं। प्रभु, ब्रह्मास्त्र चलाइए। उसका काल आ गया है।"
+      ],
+      "fov": 44,
+      "cues": [],
+      "sound": "",
+      "shade": null,
+      "voice": "ch7_m06_final_1"
+     },
+     {
+      "f": [
+       8,
+       4,
+       16
+      ],
+      "t": [
+       6,
+       3.4,
+       12
+      ],
+      "lf": [
+       0,
+       2.5,
+       -8
+      ],
+      "lt": [
+       0,
+       2,
+       -8
+      ],
+      "line": [
+       "Narrator",
+       "Rama set the blazing arrow to his bow. It flew like thunder, and pierced the heart of Ravana.",
+       "राम ने दहकता बाण धनुष पर चढ़ाया। वह वज्र की तरह छूटा, और रावण का हृदय भेद गया।"
+      ],
+      "fov": 50,
+      "cues": [
+       "burst 0,3,-8",
+       "clip ravana_end Death01 0.6"
+      ],
+      "sound": "astra",
+      "shade": null,
+      "voice": "ch7_m06_final_2"
+     },
+     {
+      "f": [
+       -5,
+       3,
+       2
+      ],
+      "t": [
+       -6,
+       4,
+       6
+      ],
+      "lf": [
+       0,
+       1.4,
+       -8
+      ],
+      "lt": [
+       0,
+       1.4,
+       -8
+      ],
+      "line": [
+       "Rama",
+       "Vibhishana, enmity ends with death. Give your brother the rites a king deserves.",
+       "विभीषण, वैर मृत्यु के साथ समाप्त हो जाता है। अपने भाई का राजोचित अंतिम संस्कार करो।"
+      ],
+      "fov": 44,
+      "cues": [],
+      "sound": "",
+      "shade": null,
+      "voice": "ch7_m06_final_3"
+     }
+    ]
+   }
+  ],
+  "film": [
+   {
+    "f": [
+     40,
+     22,
+     130
+    ],
+    "t": [
+     20,
+     14,
+     110
+    ],
+    "lf": [
+     0,
+     3,
+     40
+    ],
+    "lt": [
+     0,
+     5,
+     -40
+    ],
+    "line": [
+     "Narrator",
+     "The army of the vanaras closed around Lanka on every side. Inside, Ravana made ready for war.",
+     "वानर सेना ने लंका को चारों ओर से घेर लिया। भीतर रावण युद्ध की तैयारी करने लगा।"
+    ],
+    "fov": 50,
+    "cues": [],
+    "sound": "war_drums",
+    "shade": null,
+    "voice": "ch7_film_1"
+   },
+   {
+    "f": [
+     5,
+     3,
+     96
+    ],
+    "t": [
+     3,
+     2.8,
+     93
+    ],
+    "lf": [
+     0,
+     2.2,
+     86
+    ],
+    "lt": [
+     0,
+     2.2,
+     86
+    ],
+    "line": [
+     "Rama",
+     "Before the first arrow flies, let one more chance for peace be given. Angada, go to Ravana.",
+     "पहला बाण चलने से पहले शांति का एक अवसर और दिया जाए। अंगद, तुम रावण के पास जाओ।"
+    ],
+    "fov": 40,
+    "cues": [],
+    "sound": "",
+    "shade": null,
+    "voice": "ch7_film_2"
+   }
+  ],
+  "talk": {
+   "ravana_throne": [
+    "Angada|Rama says: return Sita with honour, and you may yet live. Refuse, and Vibhishana will rule Lanka.|ch7_ravana_throne_1",
+    "Ravana|A monkey gives me orders? Seize him!|ch7_ravana_throne_2"
+   ]
+  }
+ },
+ "8": {
+  "title": "Return to Ayodhya",
+  "place": "Ayodhya",
+  "summary": "Lamps, joy and the coronation.",
+  "color": "e0a526",
+  "level": "res://scenes/levels/chapter_8_shore.tscn",
+  "missions": [
+   {
+    "id": "ch8_m01",
+    "title": "Meeting Sita again",
+    "hi": "सीता से पुनर्मिलन",
+    "summary": "The long separation ends.",
+    "goals": [
+     {
+      "kind": "TALK",
+      "text": "Speak with King Vibhishana",
+      "hi": "राजा विभीषण से बात करो",
+      "target": "vibhishana",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "WATCH",
+      "text": "Sita is brought to Rama",
+      "hi": "सीता को राम के पास लाया जाता है",
+      "target": "",
+      "count": 1,
+      "after": []
+     }
+    ],
+    "outfit": "exile",
+    "intro": [],
+    "film": [
+     {
+      "f": [
+       8,
+       4,
+       94
+      ],
+      "t": [
+       6,
+       3.4,
+       92
+      ],
+      "lf": [
+       0,
+       2,
+       82
+      ],
+      "lt": [
+       0,
+       2,
+       82
+      ],
+      "line": [
+       "Narrator",
+       "Sita came before Rama. Because the world might doubt her, she entered the fire with a fearless heart.",
+       "सीता राम के सामने आईं। संसार कोई संदेह न करे, इसलिए उन्होंने निर्भय होकर अग्नि में प्रवेश किया।"
+      ],
+      "fov": 50,
+      "cues": [
+       "move sita_film 0,1,70 0,1,80"
+      ],
+      "sound": "",
+      "shade": null,
+      "voice": "ch8_m01_film_1"
+     },
+     {
+      "f": [
+       4,
+       3,
+       88
+      ],
+      "t": [
+       3,
+       2.8,
+       86
+      ],
+      "lf": [
+       0,
+       2.4,
+       80
+      ],
+      "lt": [
+       0,
+       2.6,
+       80
+      ],
+      "line": [
+       "Agni",
+       "Here is your Sita, Rama, pure in thought, word and deed. No fire can touch her.",
+       "राम, यह रही तुम्हारी सीता, मन, वचन और कर्म से पवित्र। अग्नि इन्हें छू भी नहीं सकती।"
+      ],
+      "fov": 42,
+      "cues": [
+       "show agni_film",
+       "burst 0,2,80"
+      ],
+      "sound": "bell",
+      "shade": null,
+      "voice": "ch8_m01_film_2"
+     },
+     {
+      "f": [
+       3,
+       2.6,
+       86
+      ],
+      "t": [
+       2.4,
+       2.5,
+       85
+      ],
+      "lf": [
+       0,
+       2.2,
+       80
+      ],
+      "lt": [
+       0,
+       2.2,
+       80
+      ],
+      "line": [
+       "Rama",
+       "I never doubted her. Now the whole world knows what I knew.",
+       "मुझे इन पर कभी संदेह नहीं था। अब सारा संसार भी वही जानता है, जो मैं जानता था।"
+      ],
+      "fov": 36,
+      "cues": [
+       "hide agni_film"
+      ],
+      "sound": "",
+      "shade": null,
+      "voice": "ch8_m01_film_3"
+     }
+    ],
+    "quiet": false,
+    "level": ""
+   },
+   {
+    "id": "ch8_m02",
+    "title": "The Pushpaka Vimana",
+    "hi": "पुष्पक विमान",
+    "summary": "See the whole journey from above.",
+    "goals": [
+     {
+      "kind": "REACH",
+      "text": "Fly over the bridge to the sea",
+      "hi": "विमान से सेतु के ऊपर उड़ो",
+      "target": "view_setu",
+      "count": 1,
+      "after": [
+       "Rama|Look, Sita. There is the bridge Nala built for your sake.|ch8_m02_step1_1"
+      ]
+     },
+     {
+      "kind": "REACH",
+      "text": "Fly over Kishkindha",
+      "hi": "किष्किन्धा के ऊपर से गुज़रो",
+      "target": "view_hills",
+      "count": 1,
+      "after": [
+       "Rama|That is Kishkindha, where I found Sugriva, and the truest of friends.|ch8_m02_step2_1"
+      ]
+     },
+     {
+      "kind": "REACH",
+      "text": "Fly over Panchavati",
+      "hi": "पंचवटी के ऊपर से गुज़रो",
+      "target": "view_hut",
+      "count": 1,
+      "after": [
+       "Sita|Our little hut by the Godavari. How far we have come.|ch8_m02_step3_1"
+      ]
+     }
+    ],
+    "outfit": "exile",
+    "intro": [
+     "Vibhishana|The Pushpaka flies wherever you wish, lord. It will carry you home today.|ch8_m02_intro_1"
+    ],
+    "film": null,
+    "quiet": false,
+    "level": ""
+   },
+   {
+    "id": "ch8_m03",
+    "title": "Bharata's wait",
+    "hi": "भरत की प्रतीक्षा",
+    "summary": "The brothers meet again.",
+    "goals": [
+     {
+      "kind": "TALK",
+      "text": "Send Hanuman's news to Bharata: go to Nandigrama",
+      "hi": "नन्दिग्राम जाकर भरत से मिलो",
+      "target": "bharata",
+      "count": 1,
+      "after": [
+       "Narrator|Bharata placed the sandals before his brother's feet, and gave back the kingdom he had only guarded.|ch8_m03_step1_1"
+      ]
+     }
+    ],
+    "outfit": "exile",
+    "intro": [
+     "Hanuman|Lord, I flew ahead. Bharata has counted every day of fourteen years.|ch8_m03_intro_1"
+    ],
+    "film": null,
+    "quiet": false,
+    "level": "res://scenes/levels/chapter_8_ayodhya.tscn"
+   },
+   {
+    "id": "ch8_m04",
+    "title": "City of lamps",
+    "hi": "दीपों की नगरी",
+    "summary": "Light the lamps of Ayodhya.",
+    "goals": [
+     {
+      "kind": "LIGHT",
+      "text": "Light the lamps along the royal road",
+      "hi": "राजमार्ग के दीप जलाओ",
+      "target": "diya",
+      "count": 10,
+      "after": [
+       "Sumantra|Every house has answered. Ayodhya shines brighter than the stars.|ch8_m04_step1_1"
+      ]
+     }
+    ],
+    "outfit": "royal",
+    "intro": [
+     "Sumantra|For fourteen years these lamps were dark. Will you light the first of them, prince?|ch8_m04_intro_1"
+    ],
+    "film": null,
+    "quiet": false,
+    "level": "res://scenes/levels/chapter_8_ayodhya.tscn"
+   },
+   {
+    "id": "ch8_m05",
+    "title": "The coronation",
+    "hi": "राज्याभिषेक",
+    "summary": "Rama is crowned king of Ayodhya.",
+    "goals": [
+     {
+      "kind": "WATCH",
+      "text": "The coronation",
+      "hi": "राज्याभिषेक",
+      "target": "",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "TALK",
+      "text": "Speak with Hanuman",
+      "hi": "हनुमान से बात करो",
+      "target": "hanuman",
+      "count": 1,
+      "after": [
+       "Narrator|Rama ruled long and justly, and no one in his kingdom knew want or fear. Jai Shri Ram.|ch8_m05_step2_1"
+      ]
+     }
+    ],
+    "outfit": "royal",
+    "intro": [],
+    "film": [
+     {
+      "f": [
+       10,
+       8,
+       -20
+      ],
+      "t": [
+       6,
+       5,
+       -28
+      ],
+      "lf": [
+       0,
+       3,
+       -40
+      ],
+      "lt": [
+       0,
+       2.5,
+       -40
+      ],
+      "line": [
+       "Narrator",
+       "On an auspicious day, the sage Vasishtha placed the crown of Ikshvaku on Rama's head.",
+       "शुभ दिन पर महर्षि वसिष्ठ ने श्रीराम के मस्तक पर इक्ष्वाकु वंश का मुकुट रखा।"
+      ],
+      "fov": 50,
+      "cues": [
+       "burst 0,4,-40"
+      ],
+      "sound": "conch",
+      "shade": null,
+      "voice": "ch8_m05_film_1"
+     },
+     {
+      "f": [
+       0.5,
+       3,
+       -34.6
+      ],
+      "t": [
+       0.3,
+       2.9,
+       -35.4
+      ],
+      "lf": [
+       0,
+       2.5,
+       -40
+      ],
+      "lt": [
+       0,
+       2.5,
+       -40
+      ],
+      "line": [
+       "Vasishtha",
+       "Rule in dharma, king of Ayodhya, and may your name live as long as the mountains.",
+       "धर्म से राज करो, अयोध्यापति। जब तक पर्वत रहें, तुम्हारा नाम अमर रहे।"
+      ],
+      "fov": 40,
+      "cues": [],
+      "sound": "bell",
+      "shade": null,
+      "voice": "ch8_m05_film_2"
+     },
+     {
+      "f": [
+       -6,
+       3.6,
+       -25
+      ],
+      "t": [
+       -8,
+       5,
+       -19
+      ],
+      "lf": [
+       0,
+       2,
+       -38
+      ],
+      "lt": [
+       0,
+       3,
+       -42
+      ],
+      "line": [
+       "Narrator",
+       "Sita gave her necklace of pearls to Hanuman, who had brought her hope in her darkest hour.",
+       "सीता ने अपना मोतियों का हार हनुमान को दिया, जिन्होंने सबसे अँधेरी घड़ी में उन्हें आशा दी थी।"
+      ],
+      "fov": 50,
+      "cues": [],
+      "sound": "",
+      "shade": null,
+      "voice": "ch8_m05_film_3"
+     }
+    ],
+    "quiet": false,
+    "level": "res://scenes/levels/chapter_8_ayodhya.tscn"
+   }
+  ],
+  "film": [
+   {
+    "f": [
+     24,
+     10,
+     116
+    ],
+    "t": [
+     14,
+     7,
+     106
+    ],
+    "lf": [
+     0,
+     3,
+     86
+    ],
+    "lt": [
+     0,
+     3,
+     70
+    ],
+    "line": [
+     "Narrator",
+     "The war was over. Vibhishana was crowned king of Lanka, and Hanuman ran to give Sita the news.",
+     "युद्ध समाप्त हुआ। विभीषण लंका के राजा बने, और हनुमान सीता को समाचार देने दौड़े।"
+    ],
+    "fov": 50,
+    "cues": [],
+    "sound": "conch",
+    "shade": null,
+    "voice": "ch8_film_1"
+   }
+  ],
+  "talk": {
+   "vibhishana": [
+    "Vibhishana|All Lanka is at your feet, lord. Rest here, and let me serve you.|ch8_vibhishana_1",
+    "Rama|Rule it with justice, my friend. Fourteen years end soon, and Bharata is waiting.|ch8_vibhishana_2"
+   ],
+   "bharata": [
+    "Bharata|Brother! If you had not come today, I would have walked into the fire.|ch8_bharata_1",
+    "Rama|You ruled as a hermit, Bharata. No brother was ever greater.|ch8_bharata_2"
+   ],
+   "hanuman": [
+    "Hanuman|Lord, I ask only this: let me live as long as your story is told.|ch8_hanuman_1",
+    "Rama|So be it. Where my story is told, you will be there.|ch8_hanuman_2"
+   ]
+  }
+ }
+}

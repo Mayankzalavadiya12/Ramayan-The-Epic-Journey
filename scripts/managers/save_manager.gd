@@ -49,6 +49,10 @@ func unlock_chapter(number: int) -> void:
 		list.append(number)
 		data["unlocked_chapters"] = list
 
+func is_chapter_complete(chapter: ChapterData) -> bool:
+	var done: Array = data.get("completed_missions", [])
+	return not chapter.missions.is_empty() and chapter.missions.all(func(mission: MissionData) -> bool: return done.has(mission.id))
+
 ## Chapter films are shown once, and again when the player starts the chapter again.
 func has_seen_film(chapter: int) -> bool:
 	return data.get("seen_films", []).any(func(number: Variant) -> bool: return int(number) == chapter)

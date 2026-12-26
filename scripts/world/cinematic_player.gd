@@ -56,8 +56,8 @@ func play(data: CinematicData, cut := false) -> void:
 	_skip = false
 	GameManager.state = GameManager.State.CINEMATIC
 	EventBus.cinematic_started.emit()
-	AudioManager.music(data.music)
 	if not cut:
+		await SceneLoader.until_revealed()
 		await SceneLoader.fade_out(0.4)
 	visible = true
 	for bar in _bars:
@@ -69,8 +69,12 @@ func play(data: CinematicData, cut := false) -> void:
 	_show_party(data.show_party)
 	_cues = FilmCues.new(get_parent())
 	_show(data.shots[0], 0.0)
-	if not cut:
+	if cut: # The first picture is ready; wait for the loading screen to go.
+		_subtitle.visible = false
+		await SceneLoader.until_revealed()
+	else:
 		SceneLoader.fade_in(0.8)
+	AudioManager.music(data.music)
 	for shot in data.shots:
 		await _play_shot(shot)
 		if _skip:

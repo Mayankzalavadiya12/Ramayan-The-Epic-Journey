@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="MissionData" format=3]
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://rw3wqudpl3s4"]
 
-[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_st5m4"]
-[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_gsprn"]
+[ext_resource type="Script" uid="uid://c852g1qj6bgcg" path="res://scripts/resources/objective_data.gd" id="1_st5m4"]
+[ext_resource type="Script" uid="uid://bo046hoq41lyy" path="res://scripts/resources/mission_data.gd" id="2_gsprn"]
 
 [sub_resource type="Resource" id="Resource_g00b2"]
 script = ExtResource("1_st5m4")
@@ -9,7 +9,6 @@ text = "Meet the sage Agastya"
 kind = 3
 target_id = &"agastya"
 unlock_ability = &"agni_arrow"
-after = PackedStringArray()
 
 [sub_resource type="Resource" id="Resource_x02sb"]
 script = ExtResource("1_st5m4")
@@ -17,7 +16,6 @@ text = "Light the four lamps with the Agni arrow"
 kind = 5
 target_id = &"sacred_lamp"
 count = 4
-after = PackedStringArray("Agastya|The fire obeys you, because you do not desire it for yourself.|ch2_m06_step2_1", "Agastya|Go south, to Panchavati by the Godavari. It is a beautiful place. But stay watchful, Rama. The demons will not forget you.|ch2_m06_step2_2")
 
 [resource]
 script = ExtResource("2_gsprn")
@@ -27,4 +25,3 @@ chapter = 2
 summary = "Receive the Agni arrow and light the lamps."
 outfit = "exile"
 objectives = Array[ExtResource("1_st5m4")]([SubResource("Resource_g00b2"), SubResource("Resource_x02sb")])
-intro = PackedStringArray()

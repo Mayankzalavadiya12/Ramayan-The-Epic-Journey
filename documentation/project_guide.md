@@ -163,3 +163,55 @@ Seven missions at Rishyamukha and Kishkindha, after the Kishkindha Kanda of the 
 - **App icon:** `icon.png` and the files in `assets/app_icon/`. For Android they are set in **Project > Export > Android > Launcher Icons** and **Splash Screen**.
 - **Logo for posters or a store page:** `documentation/logo/`, in Hindi and English, with a transparent background.
 - All of them are drawn by `tools/art_source/menu/logo_emblem.py`.
+
+## New: War section and chapter lock
+
+- **Heroes and enemies** (health, damage, size): `scripts/war/war_catalog.gd`. A new entry there appears on the War page by itself.
+- **Battle code:** `scripts/war/`, level `scenes/war/war_lanka.tscn`. Victories are kept in `user://war.cfg`; battles never change the story save.
+- **Meghnad and Kumbhakarna** have no model of their own yet. They use the Khara and Viradha bodies, recoloured or enlarged.
+- **Chapters:** a chapter opens only when every chapter before it is complete. **Settings > Unlock all chapters (testing)** is off until you turn it on, and exists only in debug builds.
+- To test: `godot --headless res://tests/war_test.tscn`
+
+- **War** (main menu): six missions that open one after another, each with 1 to 3 stars, and nine free battles (Rama, Lakshmana or Hanuman against Ravana, Meghnad or Kumbhakarna). Missions, waves, heroes and enemies are all listed in `scripts/war/war_catalog.gd`.
+- **War page:** Ram Sena on the left, Ravan Sena on the right, the missions or free battles in the middle (`scripts/war/war_page.gd`). Character pictures are in `assets/textures/war/`.
+- **Fighting:** bow or gada, dodge, shield (V), sword or gada blow (R), Divya Astra when its bar is full (F). On a phone each has a round button (`war_combat.gd`). In the last mission only the Brahmastra can finish Ravana.
+- **Battlefield:** `war_field.gd` (sky, fortress, fires, mountains, forests), `war_crowd.gd` (background armies, fewer on Low quality), `war_volleys.gd`, `war_fx.gd`. Camera scenes are in `war_cinema.gd`.
+- **War voices and sounds:** lines start with `war` in `tools/voice/story.py`; sounds are made by `tools/art_source/audio_war.py`.
+
+## Chapters 5 and 6
+
+Chapter 5 (Hanuman in Lanka) follows the Sundara Kanda, and Chapter 6 (the Ram
+Setu) follows the Yuddha Kanda of Valmiki.
+
+To change their words, goals or films, edit `tools/voice/story_5_6.py`, then:
+
+1. `python3 tools/voice/make_text.py`
+2. `godot --headless -s tools/build_chapters_5_6.gd`
+3. `python3 tools/voice/make_voices.py <model folder> <line ids>`
+
+To change the two worlds, edit `_build_chapter_5` and `_build_chapter_6` in
+`tools/build_levels.gd` and build them with a display (not `--headless`, which
+loses the trees and grass):
+`godot res://tools/build_levels.tscn -- chapter_5 chapter_6`
+
+## Chapters 7 and 8 (the war and the return)
+
+* Script (English and Hindi), goals and films: `tools/voice/story_7_8.py`.
+  Missions, chapters and enemies are built by `tools/build_chapters_5_6.gd`,
+  the three levels by `tools/build_levels.gd` (`chapter_7`, `chapter_8_shore`,
+  `chapter_8_ayodhya`; run it with a display, or the trees are lost).
+* A mission can be played in another level than its chapter's (`MissionData.level`).
+* `Sena` (allied warriors), `MissionFlight` (Hanuman's flight and the Pushpaka
+  Vimana) and gentle `BurnSpot` lamps are in `scripts/world/`.
+* The lamp festival is later tradition; it is not told in Valmiki's Ramayana.
+
+## Android and touch
+
+* `GameManager.is_touch()` turns on the touch controls (`scripts/ui/touch_controls.gd`).
+  On a touch screen the mouse button is removed from `shoot` and `aim`, because
+  Android also reports each finger as a mouse click.
+* The wide action button calls `Interactor.interact()`, the same as E.
+* Films and voices wait for `SceneLoader.until_revealed()`.
+* Test with simulated fingers: `godot --headless res://tests/touch_test.tscn -- --touch`,
+  and without `--touch` for the keyboard. Try the controls on a PC with `-- --touch`
+  and "Emulate Touch From Mouse" turned on in Project Settings.

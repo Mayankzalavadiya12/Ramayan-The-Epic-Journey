@@ -64,11 +64,12 @@ func _physics_process(delta: float) -> void:
 	_update_burn(delta)
 	var player := GameManager.player
 	var ready := is_instance_valid(player) and GameManager.state == GameManager.State.PLAYING
+	var foe: CharacterBody3D = _pick_target(player) if is_instance_valid(player) else null
 	match state:
-		State.PATROL: _patrol(delta, player if ready else null)
-		State.CHASE: _chase(delta, player if ready else null)
-		State.ATTACK: _attack(delta, player)
-		State.CHARGE: _charge(delta, player)
+		State.PATROL: _patrol(delta, foe if ready else null)
+		State.CHASE: _chase(delta, foe if ready else null)
+		State.ATTACK: _attack(delta, foe)
+		State.CHARGE: _charge(delta, foe)
 		State.HURT, State.FALLEN:
 			_slow(delta)
 			if state == State.HURT and _timer <= 0.0:
@@ -77,6 +78,17 @@ func _physics_process(delta: float) -> void:
 	model.set_move(Vector2(velocity.x, velocity.z).length() / data.scale)
 	if global_position.y < -20.0:
 		health.take(9999.0)
+
+## The player, or in a battle whoever is nearest: the player or a soldier.
+func _pick_target(player: Player) -> CharacterBody3D:
+	var best: CharacterBody3D = player
+	var score := global_position.distance_to(player.global_position) * (0.45 if data.boss else 0.8)
+	for ally: CharacterBody3D in get_tree().get_nodes_in_group("ally"):
+		var distance := global_position.distance_to(ally.global_position)
+		if distance < score:
+			score = distance
+			best = ally
+	return best
 
 func _slow(delta: float) -> void:
 	velocity.x = lerpf(velocity.x, 0.0, 1.0 - exp(-9.0 * delta))
@@ -95,7 +107,7 @@ func _move(goal: Vector3, speed: float, delta: float) -> void:
 	velocity.z = lerpf(velocity.z, direction.z * speed, 1.0 - exp(-8.0 * delta))
 	model.turn_to(direction, 7.0 * delta)
 
-func _patrol(delta: float, player: Player) -> void:
+func _patrol(delta: float, player: CharacterBody3D) -> void:
 	if player and _sees(player):
 		_notice()
 		return
@@ -107,7 +119,7 @@ func _patrol(delta: float, player: Player) -> void:
 	elif _timer <= 0.0:
 		_move(_patrol_goal, data.walk_speed, delta)
 
-func _sees(player: Player) -> bool:
+func _sees(player: CharacterBody3D) -> bool:
 	var to := player.global_position - global_position
 	return to.length() < data.sight * 0.4 or (to.length() < data.sight and to.normalized().dot(model.global_basis.z.normalized()) > 0.3)
 
@@ -118,13 +130,13 @@ func _notice() -> void:
 		if other is Enemy and other.state == State.PATROL and other.global_position.distance_to(global_position) < 12.0:
 			other.state = State.CHASE
 
-func _chase(delta: float, player: Player) -> void:
+func _chase(delta: float, player: CharacterBody3D) -> void:
 	if player == null:
 		_slow(delta)
 		return
 	var to := player.global_position - global_position
 	var distance := to.length()
-	if data.boss:
+	if data.boss and data.charges:
 		_charge_wait -= delta
 		if _charge_wait <= 0.0 and distance > 5.0 and distance < 20.0:
 			_start_charge(to)
@@ -167,7 +179,7 @@ func _try_attack() -> void:
 		_timer = 1.05
 		model.action(&"Sword_Attack", 1.35)
 
-func _attack(delta: float, player: Player) -> void:
+func _attack(delta: float, player: CharacterBody3D) -> void:
 	_slow(delta)
 	if not is_instance_valid(player):
 		return
@@ -192,7 +204,7 @@ func _attack(delta: float, player: Player) -> void:
 			model.bow.pull = 0.0
 		state = State.CHASE
 
-func _shoot(player: Player) -> void:
+func _shoot(player: CharacterBody3D) -> void:
 	model.release_bow()
 	model.bow.pull = 0.0
 	AudioManager.play_at("bow_release", global_position, -2.0, 0.85)
@@ -215,7 +227,7 @@ func _start_charge(to: Vector3) -> void:
 	AudioManager.play_at("growl", global_position, 5.0, 0.6)
 	EventBus.hint.emit("He is charging. Dodge!")
 
-func _charge(delta: float, player: Player) -> void:
+func _charge(delta: float, player: CharacterBody3D) -> void:
 	if _timer > 1.5:
 		_slow(delta)
 		return
@@ -224,7 +236,8 @@ func _charge(delta: float, player: Player) -> void:
 	if not _struck and is_instance_valid(player) and global_position.distance_to(player.global_position) < 2.4:
 		_struck = true
 		player.take_hit(data.damage * 1.5, global_position, self)
-		player.camera_rig.shake(1.0)
+		if player is Player:
+			player.camera_rig.shake(1.0)
 	if _timer <= 0.0 or is_on_wall():
 		_cooldown = 1.2
 		state = State.CHASE

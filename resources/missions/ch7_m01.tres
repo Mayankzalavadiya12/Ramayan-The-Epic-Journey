@@ -3,11 +3,38 @@
 [ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_2us6p"]
 [ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_2wwe4"]
 
+[sub_resource type="Resource" id="Resource_45t81"]
+script = ExtResource("1_2us6p")
+text = "Walk into Lanka as Rama's envoy"
+target_id = &"ravana_hall"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_s0hig"]
+script = ExtResource("1_2us6p")
+text = "Give Ravana the message"
+kind = 3
+target_id = &"ravana_throne"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_gpckg"]
+script = ExtResource("1_2us6p")
+text = "Throw off Ravana's guards"
+kind = 1
+count = 4
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_883nm"]
+script = ExtResource("1_2us6p")
+text = "Return to Rama"
+target_id = &"camp"
+after = PackedStringArray("Angada|He will not return her, my lord. He chooses war.|ch7_m01_step4_1", "Rama|Then let it begin. Spare those who lay down their weapons.|ch7_m01_step4_2")
+
 [resource]
 script = ExtResource("2_2wwe4")
 id = "ch7_m01"
 title = "Angada's message"
 chapter = 7
 summary = "A last offer of peace."
-outfit = "exile"
-intro = PackedStringArray()
+outfit = "angada"
+objectives = Array[ExtResource("1_2us6p")]([SubResource("Resource_45t81"), SubResource("Resource_s0hig"), SubResource("Resource_gpckg"), SubResource("Resource_883nm")])
+intro = PackedStringArray("Angada|I am Angada, son of Vali. Ravana will remember my father, and he will hear me.|ch7_m01_intro_1")

@@ -1,13 +1,12 @@
-[gd_resource type="Resource" script_class="MissionData" format=3]
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://cje4rp145aeqt"]
 
-[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_kieqv"]
-[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_i5vsp"]
+[ext_resource type="Script" uid="uid://c852g1qj6bgcg" path="res://scripts/resources/objective_data.gd" id="1_kieqv"]
+[ext_resource type="Script" uid="uid://bo046hoq41lyy" path="res://scripts/resources/mission_data.gd" id="2_i5vsp"]
 
 [sub_resource type="Resource" id="Resource_qm7sw"]
 script = ExtResource("1_kieqv")
 text = "Walk up the main road to the palace"
 target_id = &"palace_court"
-after = PackedStringArray()
 
 [resource]
 script = ExtResource("2_i5vsp")
@@ -15,4 +14,3 @@ id = "ch1_m01"
 title = "Morning in Ayodhya"
 summary = "Walk through the city to the palace."
 objectives = Array[ExtResource("1_kieqv")]([SubResource("Resource_qm7sw")])
-intro = PackedStringArray("Narrator|Ayodhya, on the bank of the Sarayu. The people of Kosala live without fear, and they love their eldest prince.|ch1_m01_intro_1", "Sumantra|Prince Rama, the king has sent for you. He is waiting at the palace.|ch1_m01_intro_2")
