@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_52q23"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_j68s1"]
+
+[sub_resource type="Resource" id="Resource_mkubh"]
+script = ExtResource("1_52q23")
+text = "Speak with Sage Vishwamitra"
+kind = 3
+target_id = &"vishwamitra_road"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_hi7tg"]
+script = ExtResource("1_52q23")
+text = "Walk to the bank of the Ganga"
+target_id = &"ganga_bank"
+after = PackedStringArray("Lakshmana|Look, brother, how wide this river is. Gurudev, where does it come from?|ch11_m01_step2_1")
+
+[resource]
+script = ExtResource("2_j68s1")
+id = "ch11_m01"
+title = "The road to Mithila"
+chapter = 11
+summary = "Walk with Sage Vishwamitra to the Ganga."
+objectives = Array[ExtResource("1_52q23")]([SubResource("Resource_mkubh"), SubResource("Resource_hi7tg")])
+intro = PackedStringArray()

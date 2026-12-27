@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_cgcyh"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_ki6to"]
+
+[sub_resource type="Resource" id="Resource_an8fs"]
+script = ExtResource("1_cgcyh")
+text = "Walk to the gates of Mithila"
+target_id = &"mithila_gate"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_f6fhl"]
+script = ExtResource("1_cgcyh")
+text = "Speak with King Janaka"
+kind = 3
+target_id = &"janaka_gate"
+after = PackedStringArray()
+
+[resource]
+script = ExtResource("2_ki6to")
+id = "ch11_m05"
+title = "The gates of Mithila"
+chapter = 11
+summary = "King Janaka comes to welcome the sage."
+objectives = Array[ExtResource("1_cgcyh")]([SubResource("Resource_an8fs"), SubResource("Resource_f6fhl")])
+intro = PackedStringArray("Lakshmana|I can see banners, brother. That must be Mithila.|ch11_m05_intro_1")

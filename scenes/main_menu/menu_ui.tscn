@@ -7,7 +7,6 @@
 [ext_resource type="Texture2D" path="res://assets/textures/ui/icon_scroll.png" id="i_scroll"]
 [ext_resource type="Texture2D" path="res://assets/textures/ui/icon_book.png" id="i_book"]
 [ext_resource type="Texture2D" path="res://assets/textures/ui/icon_gear.png" id="i_gear"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/icon_star.png" id="i_star"]
 [ext_resource type="Texture2D" path="res://assets/textures/ui/icon_exit.png" id="i_exit"]
 [ext_resource type="Texture2D" path="res://assets/textures/ui/icon_music.png" id="i_music"]
 [ext_resource type="Texture2D" path="res://assets/textures/ui/icon_back.png" id="i_back"]
@@ -148,13 +147,6 @@ theme_type_variation = &"NavButton"
 icon = ExtResource("i_gear")
 alignment = 0
 
-[node name="Credits" type="Button" parent="Title/Buttons"]
-custom_minimum_size = Vector2(350, 62)
-text = "Credits"
-theme_type_variation = &"NavButton"
-icon = ExtResource("i_star")
-alignment = 0
-
 [node name="Quit" type="Button" parent="Title/Buttons"]
 custom_minimum_size = Vector2(350, 62)
 text = "Quit"
@@ -234,56 +226,6 @@ theme_override_constants/h_separation = 20
 theme_override_constants/v_separation = 20
 
 [node name="Back" type="Button" parent="Chapters/Center/Box"]
-custom_minimum_size = Vector2(260, 60)
-text = "Back"
-theme_type_variation = &"NavButton"
-icon = ExtResource("i_back")
-alignment = 0
-size_flags_horizontal = 4
-
-[node name="Credits" type="Control" parent="."]
-visible = false
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-
-[node name="Center" type="CenterContainer" parent="Credits"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-
-[node name="Panel" type="PanelContainer" parent="Credits/Center"]
-custom_minimum_size = Vector2(960, 0)
-
-[node name="Margin" type="MarginContainer" parent="Credits/Center/Panel"]
-theme_override_constants/margin_left = 54
-theme_override_constants/margin_right = 54
-theme_override_constants/margin_top = 30
-theme_override_constants/margin_bottom = 36
-
-[node name="Box" type="VBoxContainer" parent="Credits/Center/Panel/Margin"]
-theme_override_constants/separation = 12
-
-[node name="Title" type="Label" parent="Credits/Center/Panel/Margin/Box"]
-text = "Credits"
-theme_type_variation = &"Title"
-horizontal_alignment = 1
-
-[node name="Divider" type="TextureRect" parent="Credits/Center/Panel/Margin/Box"]
-custom_minimum_size = Vector2(0, 24)
-mouse_filter = 2
-texture = ExtResource("divider")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Text" type="Label" parent="Credits/Center/Panel/Margin/Box"]
-horizontal_alignment = 1
-autowrap_mode = 3
-theme_override_font_sizes/font_size = 20
-theme_override_constants/line_spacing = -3
-text = "Story: based on the Valmiki Ramayana\n\nTitle picture: supplied by the project owner\nGame, costumes, buildings, music and sounds: made for this project\n\nVoices: made with Kokoro (Apache License 2.0)\n\nBodies, faces, skin and hair: MakeHuman / MPFB community (CC0)\nPlants, rocks, bark, ground and stone scans: Poly Haven (CC0)\n\nMovement animations: Universal Animation Library by Quaternius (CC0)\nBow and namaste animations: made for this project\n\nFonts: Yatra One and Mukta (SIL Open Font License)\nEngine: Godot Engine (MIT License)"
-
-[node name="Back" type="Button" parent="Credits/Center/Panel/Margin/Box"]
 custom_minimum_size = Vector2(260, 60)
 text = "Back"
 theme_type_variation = &"NavButton"

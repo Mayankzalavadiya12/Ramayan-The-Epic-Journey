@@ -248,5 +248,7 @@ DATA = build(CHAPTERS)
 
 def write_json():
     import story_7_8  # adds Chapters 7 and 8 to DATA
+    import story_bal  # and Chapters 9 and 10
+    import story_bal2  # and 11 and 12
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "chapters_5_6.json"), "w", encoding="utf-8") as f:
         json.dump(DATA, f, ensure_ascii=False, indent=1)

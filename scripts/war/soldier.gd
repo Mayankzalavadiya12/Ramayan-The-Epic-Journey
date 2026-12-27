@@ -116,7 +116,7 @@ func _strike(extra_reach: float) -> void:
 		return
 	AudioManager.play_at("swing", global_position, -8.0)
 	# The hero must do most of the work against the great enemies.
-	var damage := 14.0 if captain else 9.0
+	var damage := 6.0 if captain else 4.0
 	_victim.take_hit(damage * (0.35 if _victim.data.boss else 1.0), _victim.global_position + Vector3.UP, self)
 
 func _nearest_enemy() -> Enemy:

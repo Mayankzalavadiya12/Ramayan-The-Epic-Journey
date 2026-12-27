@@ -2,8 +2,13 @@ class_name LocalSaveBackend
 extends SaveBackend
 ## Saves to JSON files in the game's private folder on this device.
 
+## Empty for a guest. A signed-in user has files of their own.
+var account := ""
+
 func _path(slot: int) -> String:
-	return "user://save_%d.json" % slot
+	if account.is_empty():
+		return "user://save_%d.json" % slot
+	return "user://save_%s_%d.json" % [account.validate_filename(), slot]
 
 func exists(slot: int) -> bool:
 	return FileAccess.file_exists(_path(slot))

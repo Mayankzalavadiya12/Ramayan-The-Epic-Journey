@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_a188p"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_v7cyn"]
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="3_lcft7"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="4_evj2y"]
+
+[sub_resource type="Resource" id="Resource_abfcm"]
+script = ExtResource("2_v7cyn")
+from = Vector3(0.5, 3.1, -36)
+to = Vector3(0.7, 3.05, -36.6)
+look_from = Vector3(1.4, 2.75, -40)
+look_to = Vector3(1.4, 2.75, -40)
+fov = 36.0
+duration = 6.0
+speaker = "King Janaka"
+text = "While I was ploughing the sacred ground, a baby girl rose from the furrow. I named her Sita, and raised her as my daughter."
+voice = "ch12_m02_film_1"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_nush5"]
+script = ExtResource("2_v7cyn")
+from = Vector3(0.5, 3.1, -36)
+to = Vector3(0.7, 3.05, -36.6)
+look_from = Vector3(1.4, 2.75, -40)
+look_to = Vector3(1.4, 2.75, -40)
+fov = 36.0
+duration = 6.0
+speaker = "King Janaka"
+text = "The bow of Lord Shiva has been kept in my family. I vowed that only the one who can string it shall marry her."
+voice = "ch12_m02_film_2"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_nksla"]
+script = ExtResource("2_v7cyn")
+from = Vector3(-0.5, 3.1, -36)
+to = Vector3(-0.7, 3.05, -36.6)
+look_from = Vector3(-1.4, 2.75, -40)
+look_to = Vector3(-1.4, 2.75, -40)
+fov = 36.0
+duration = 6.0
+speaker = "Vishwamitra"
+text = "Many kings have tried, and could not even lift it. Let Rama see the bow, O king."
+voice = "ch12_m02_film_3"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_i20vn"]
+script = ExtResource("1_a188p")
+shots = Array[ExtResource("2_v7cyn")]([SubResource("Resource_abfcm"), SubResource("Resource_nush5"), SubResource("Resource_nksla")])
+
+[sub_resource type="Resource" id="Resource_0pd2l"]
+script = ExtResource("3_lcft7")
+text = "Speak with King Janaka"
+kind = 3
+target_id = &"janaka_court_talk"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_rtdrh"]
+script = ExtResource("3_lcft7")
+text = "Hear the king's vow"
+kind = 6
+after = PackedStringArray()
+
+[resource]
+script = ExtResource("4_evj2y")
+id = "ch12_m02"
+title = "Janaka's vow"
+chapter = 12
+summary = "Hear about Sita and the bow of Shiva."
+objectives = Array[ExtResource("3_lcft7")]([SubResource("Resource_0pd2l"), SubResource("Resource_rtdrh")])
+intro = PackedStringArray()
+cinematic = SubResource("Resource_i20vn")

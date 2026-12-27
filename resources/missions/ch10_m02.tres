@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_ivdx6"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_buq5w"]
+
+[sub_resource type="Resource" id="Resource_ib4uv"]
+script = ExtResource("1_ivdx6")
+text = "Go deeper into the dark forest"
+target_id = &"tataka_woods"
+after = PackedStringArray("Vishwamitra|This was once a happy land, until Tataka laid it waste. Do not hesitate, Rama. A prince must protect his people.|ch10_m02_step1_1", "Rama|My father told me to obey you, Gurudev. For the good of all, I will do it.|ch10_m02_step1_2")
+
+[sub_resource type="Resource" id="Resource_ps457"]
+script = ExtResource("1_ivdx6")
+text = "Defeat Tataka"
+kind = 1
+target_id = &"tataka"
+after = PackedStringArray("Vishwamitra|The forest breathes again. You have done well, Rama.|ch10_m02_step2_1")
+
+[resource]
+script = ExtResource("2_buq5w")
+id = "ch10_m02"
+title = "Tataka's forest"
+chapter = 10
+summary = "Free the forest from Tataka."
+objectives = Array[ExtResource("1_ivdx6")]([SubResource("Resource_ib4uv"), SubResource("Resource_ps457")])
+intro = PackedStringArray("Vishwamitra|Twang your bowstring, Rama. Let her know that someone has come who is not afraid.|ch10_m02_intro_1")

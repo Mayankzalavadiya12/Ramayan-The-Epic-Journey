@@ -36,7 +36,7 @@ func _ready() -> void:
 	DirAccess.make_dir_recursive_absolute(MESHES)
 	# To build only one level: godot res://tools/build_levels.tscn -- chapter_3
 	var wanted := OS.get_cmdline_user_args()
-	for item: String in ["chapter_1", "chapter_2", "chapter_3", "chapter_4", "chapter_5", "chapter_6", "chapter_7", "chapter_8_shore", "chapter_8_ayodhya"]:
+	for item: String in ["chapter_1", "chapter_2", "chapter_3", "chapter_4", "chapter_5", "chapter_6", "chapter_7", "chapter_8_shore", "chapter_8_ayodhya", "chapter_9", "chapter_10", "chapter_11", "chapter_12"]:
 		if not SKIP.has(item) and (wanted.is_empty() or wanted.has(item)):
 			call("_build_" + item)
 	get_tree().quit()
@@ -2250,3 +2250,486 @@ func _build_chapter_8_ayodhya() -> void:
 	_marker("Spawn_ch8_m04", 0, 74, 0.0, true)
 	_marker("Spawn_ch8_m05", 0, -22, 0.0, true)
 	_finish_level(8, "ambience_city", sun, "res://scenes/levels/chapter_8_ayodhya.tscn")
+
+# ------------------------------------------------------------------ Bal Kand (chapters 9 and 10)
+
+func _build_chapter_9() -> void:
+	chapter_number = 9
+	var sun := _ayodhya()
+	var people := root.get_node("People")
+	for item: Array in [[80, 10, 0.0], [82, 15, 0.0], [83, 20, 0.0], [82, 25, 0.0], [80, 30, 0.0], [74, 8, 0.0], [74, 32, 0.0], [78, 20, 2.0]]:
+		var target: ArcheryTarget = load("res://scenes/world/archery_target.tscn").instantiate()
+		target.position = _ground(item[0], item[1])
+		target.rotation.y = -PI / 2
+		target.slide = item[2]
+		var holder := root.get_node_or_null("Training") as MissionContent
+		if holder == null:
+			holder = _content("Training", "ch9_m03", "", 2)
+		_add(holder, target)
+	_place("palace_court", 0, -31, 5.0)
+	_place("training_ground", 58, 20, 7.0)
+	for item: Array in [["citizen_man", -11.5, 57, 0.4], ["citizen_woman", -10.6, 58.4, 3.4], ["citizen_man", 11, 44, 2.6], ["citizen_woman", 10, 45.6, -0.4], ["citizen_woman", -8.5, 12, 1.2], ["citizen_man", 9, 5, -1.2]]:
+		_person(people, "citizen", "Citizen", item[0], Vector3(item[1], 0, item[2]), item[3], [], {"clip": "Idle_Talking"})
+	_person(people, "court_guard_1", "Palace guard", "guard", Vector3(-6.4, 0, -33), 0, [], {"hand": "spear"})
+	_person(people, "court_guard_2", "Palace guard", "guard", Vector3(6.4, 0, -33), 0, [], {"hand": "spear"})
+	var yagna := _content("Yagna", "ch9_m01", "")
+	var altar: Node3D = load(PROP % "fire_altar").instantiate()
+	altar.name = "Altar"
+	altar.position = Vector3(0, 1.34, -37)
+	_add(yagna, altar)
+	_person(yagna, "king_yagna", "King Dasharatha", "dasharatha", Vector3(1.4, 1.34, -40), -0.35, [], {"clip": "Namaste"})
+	_person(yagna, "vasishtha_yagna", "Vasishtha", "sage", Vector3(-1.4, 1.34, -40), 0.3)
+	_person(yagna, "rishyashringa", "Temple sage", "sage", Vector3(-3.4, 1.34, -37), 1.4, [], {"clip": "Namaste"})
+	# The three queens stand by the sacred fire.
+	_person(yagna, "kausalya", "Kausalya", "citizen_woman", Vector3(0.0, 1.34, -39.6), 0.0, [], {"clip": "Namaste"})
+	_person(yagna, "kaikeyi_yagna", "Kaikeyi", "kaikeyi", Vector3(-2.7, 1.34, -38.4), 0.4)
+	_person(yagna, "sumitra", "Sumitra", "citizen_woman", Vector3(2.7, 1.34, -38.4), -0.4, [], {"clip": "Namaste"})
+	_nursery(_content("Birth", "ch9_m01", ""))
+	var brothers := _content("Brothers", "ch9_m02", "")
+	_teller(brothers, "lakshmana_young", "Lakshmana", "lakshmana", Vector2(3.5, 50), -1.4, {"bow": true})
+	_teller(brothers, "bharata_young", "Bharata", "bharata", Vector2(-6, 30), 1.4)
+	_teller(brothers, "shatrughna_young", "Shatrughna", "lakshmana", Vector2(6, 14), -1.4)
+	var guru := _content("Guru", "ch9_m03", "")
+	_teller(guru, "vasishtha_guru", "Vasishtha", "sage", Vector2(60, 27), 3.0)
+	_lesson("AgniLesson", "ch9_m06", "agni", ["normal", "agni"], "vasishtha_agni", "Vasishtha", Color(0.55, 0.3, 0.1))
+	_lesson("VarunaLesson", "ch9_m07", "varuna", ["normal", "agni", "varuna"], "vamadeva", "Vamadeva", Color(0.1, 0.3, 0.55))
+	_lesson("VayuLesson", "ch9_m08", "vayu", ["normal", "agni", "varuna", "vayu"], "jabali", "Jabali", Color(0.15, 0.45, 0.35))
+	var items := _content("Offerings", "ch9_m04", "")
+	for at: Vector2 in [Vector2(-8.4, 53.5), Vector2(-43, 0), Vector2(47, 14)]:
+		_scene(items, "res://scenes/world/flower_basket.tscn", Vector3(at.x, 0, at.y))
+	for at: Vector2 in [Vector2(-71.5, 14), Vector2(-71.5, 27)]:
+		_scene(items, "res://scenes/world/sarayu_pot.tscn", Vector3(at.x, 0, at.y))
+	_person(_content("MinisterEvening", "ch9_m04", ""), "sumantra", "Sumantra", "sumantra", Vector3(-1.9, 0, 58.4), 0.45)
+	var court := _content("Arrival", "ch9_m05", "")
+	_person(court, "vishwamitra_court", "Vishwamitra", "sage", Vector3(0, 1.34, -37), PI)
+	_person(court, "king_court", "King Dasharatha", "dasharatha", Vector3(1.4, 1.34, -40), -0.35)
+	_person(court, "vasishtha_court", "Vasishtha", "sage", Vector3(-1.4, 1.34, -40), 0.3)
+	_marker("Spawn", 0, 62)
+	_marker("Spawn_ch9_m01", 0, -28, PI)
+	_marker("Spawn_ch9_m02", 0, 64, 0.0, true)
+	_marker("Spawn_ch9_m05", 0, -28, PI, true)
+	_finish_level(9, "ambience_city", sun, "res://scenes/levels/chapter_9_ayodhya.tscn")
+
+func _build_chapter_10() -> void:
+	chapter_number = 10
+	rng.seed = 47
+	noise.seed = 33
+	hills = 3.0
+	edge_start = 118.0
+	_reset("Siddhashrama", 280.0)
+	flats.append([0.0, 96.0, 16.0, 0.4])      # the river bank
+	flats.append([0.0, 46.0, 12.0, 0.2])
+	flats.append([0.0, 6.0, 26.0, 0.2])       # the woods of Tataka
+	flats.append([0.0, -58.0, 30.0, 0.6])     # Siddhashrama
+	paths.append([PackedVector2Array([Vector2(0, 108), Vector2(2, 78)]), 4.0])
+	paths.append([PackedVector2Array([Vector2(0, 52), Vector2(-4, 30), Vector2(0, 6)]), 4.0])
+	paths.append([PackedVector2Array([Vector2(0, 0), Vector2(6, -22), Vector2(0, -44)]), 4.0])
+	rivers.append([PackedVector2Array([Vector2(-150, 72), Vector2(-60, 62), Vector2(0, 65), Vector2(60, 60), Vector2(150, 70)]), 17.0, 1.0])
+	sands.append([0.0, 6.0, 16.0])
+	sands.append([0.0, -58.0, 14.0])
+	_group("Places")
+	_group("People")
+	for item: Array in [[-17, -58, 1.4], [17, -62, -1.4], [-10, -78, 0.4], [11, -80, -0.4]]:
+		_prop("hut", _ground(item[0], item[1]), item[2], 1.0, true)
+	_prop("fire_altar", _ground(0, -62), 0.0, 1.3, true)
+	_fire(_ground(0, -62) + Vector3.UP * 0.9, 0.9)
+	for at: Vector3 in [Vector3(0, 96, 16), Vector3(0, 46, 12), Vector3(0, 6, 24), Vector3(0, -58, 28)]:
+		blocked.append([at.x, at.y, at.z])
+	_terrain("siddhashrama")
+	_water(-0.55, Rect2(-150, 40, 300, 50))
+	_mountains(64.0, Color(0.14, 0.22, 0.12), 57)
+	var everywhere := Rect2(-132, -132, 264, 264)
+	_trees({"tree_tall": 160, "tree_broad": 170, "tree_wide": 50, "tree_flower": 20}, everywhere, 6.0, 2.6)
+	_rocks({"rock_a": 50, "rock_b": 30}, everywhere)
+	_jungle(everywhere, 0.6)
+	_grass(9000, Rect2(-60, -90, 120, 200))
+	_motes(Vector3(0, 3, 6), Vector3(24, 3, 24), 90, Color(0.75, 0.85, 0.5, 0.6))
+	var sun := _light(Vector3(-28, -60, 0), Color(1.0, 0.80, 0.58), 1.6, {"top": Color(0.16, 0.28, 0.48), "horizon": Color(0.82, 0.66, 0.48), "clouds": 0.55}, Color(0.55, 0.58, 0.45), 0.0052)
+	_place("river_far", 0, 46, 6.0)
+	_place("tataka_woods", 0, 18, 7.0)
+	_place("siddhashrama", 0, -48, 8.0)
+	var start := _content("RiverBank", "ch10_m01", "")
+	_teller(start, "vishwamitra_start", "Vishwamitra", "sage", Vector2(0, 94), 0.0)
+	_actor(start, "lakshmana_road", "Lakshmana", "lakshmana", Vector2(2.6, 97), -0.4, 1.0, {"bow": true})
+	var woods := _content("Woods", "ch10_m02", "")
+	_actor(woods, "vishwamitra_woods", "Vishwamitra", "sage", Vector2(-4, 24), 3.0)
+	_actor(woods, "lakshmana_woods", "Lakshmana", "lakshmana", Vector2(4, 24), 3.0, 1.0, {"bow": true})
+	var hunt := _content("Hunt", "ch10_m02", "", 1, 1)
+	_spawner(hunt, _ground(0, -2), 0.5, [[_enemy("tataka")]])
+	var gift := _content("Weapons", "ch10_m03", "")
+	_teller(gift, "vishwamitra_weapons", "Vishwamitra", "sage", Vector2(0, 14), 0.0)
+	_actor(gift, "lakshmana_weapons", "Lakshmana", "lakshmana", Vector2(3, 15), -0.5, 1.0, {"bow": true})
+	var vigil := _content("Vigil", "ch10_m04", "end")
+	_actor(vigil, "vishwamitra_vigil", "Vishwamitra", "sage", Vector2(0, -65), 0.0, 1.0, {"clip": "Sitting_Idle"})
+	_actor(vigil, "lakshmana_vigil", "Lakshmana", "lakshmana", Vector2(5, -57), 0.0, 1.0, {"bow": true})
+	var lamps := _content("Lamps", "ch10_m04", "end")
+	for i in 6:
+		var angle := TAU * i / 6.0 + 0.5
+		var at := Vector2(cos(angle) * 10.0, -60.0 + sin(angle) * 10.0)
+		var stone: Node3D = load(PROP % "lamp_stone").instantiate()
+		stone.name = "LampStone"
+		stone.position = _ground(at.x, at.y)
+		_add(lamps, stone)
+		var spot := BurnSpot.new()
+		spot.name = "LampSpot"
+		spot.target_id = &"diya"
+		spot.gentle = true
+		spot.radius = 2.4
+		spot.position = _ground(at.x, at.y)
+		_add(lamps, spot)
+	var raid := _content("Raid", "ch10_m04", "", 1, 1)
+	var demon := _enemy("khara_demon")
+	_spawner(raid, _ground(0, -36), 9.0, [[demon, demon, demon, demon], [demon, demon, demon, demon]])
+	var sky := _content("Sky", "ch10_m05", "", 0, 0)
+	_actor(sky, "maricha_film", "Maricha", "demon", Vector2(0, -90), 0.0, 2.0)
+	var last := _content("Subahu", "ch10_m05", "", 1, 1)
+	_spawner(last, _ground(0, -40), 0.5, [[_enemy("subahu")]])
+	_marker("Spawn", 0, 102)
+	_marker("Spawn_ch10_m02", 0, 42)
+	_marker("Spawn_ch10_m03", 0, 22)
+	_marker("Spawn_ch10_m04", 0, -46, 0.0, true)
+	_marker("Spawn_ch10_m05", 0, -50, 0.0, true)
+	_finish_level(10, "ambience_forest", sun, "res://scenes/levels/chapter_10_forest.tscn")
+
+# ------------------------------------------------------------------ Bal Kand (chapters 11 and 12)
+
+func _lamp_ring(parent: Node, centre: Vector2, radius: float, count: int) -> void:
+	for i in count:
+		var angle := TAU * i / count + 0.5
+		var at := centre + Vector2(cos(angle), sin(angle)) * radius
+		var stone: Node3D = load(PROP % "lamp_stone").instantiate()
+		stone.name = "LampStone"
+		stone.position = _ground(at.x, at.y)
+		_add(parent, stone)
+		var spot := BurnSpot.new()
+		spot.name = "LampSpot"
+		spot.target_id = &"diya"
+		spot.gentle = true
+		spot.radius = 2.4
+		spot.position = _ground(at.x, at.y)
+		_add(parent, spot)
+
+func _baskets(parent: Node, places: Array) -> void:
+	for at: Vector2 in places:
+		_scene(parent, "res://scenes/world/flower_basket.tscn", _ground(at.x, at.y))
+
+func _build_chapter_11() -> void:
+	chapter_number = 11
+	rng.seed = 61
+	noise.seed = 19
+	hills = 2.4
+	edge_start = 118.0
+	_reset("MithilaRoad", 280.0)
+	flats.append([0.0, 92.0, 16.0, 0.3])      # where the journey starts
+	flats.append([0.0, 66.0, 16.0, 0.2])      # the bank of the Ganga
+	flats.append([0.0, 0.0, 26.0, 0.3])       # the ashram of Gautama
+	flats.append([0.0, -74.0, 28.0, 0.2])     # before Mithila
+	paths.append([PackedVector2Array([Vector2(0, 108), Vector2(1, 68)]), 4.0])
+	paths.append([PackedVector2Array([Vector2(0, 36), Vector2(4, 18), Vector2(0, 2)]), 4.0])
+	paths.append([PackedVector2Array([Vector2(0, -8), Vector2(-5, -36), Vector2(0, -74), Vector2(0, -100)]), 5.0])
+	rivers.append([PackedVector2Array([Vector2(-150, 46), Vector2(-60, 56), Vector2(0, 50), Vector2(60, 55), Vector2(150, 44)]), 20.0, 1.0])
+	sands.append([0.0, 2.0, 15.0])
+	sands.append([0.0, -74.0, 12.0])
+	_group("Places")
+	_group("People")
+	for item: Array in [[-13, -4, 1.3], [13, -6, -1.3], [-9, -16, 0.4]]:
+		_prop("hut", _ground(item[0], item[1]), item[2], 1.0, true)
+	_prop("fire_altar", _ground(0, -9), 0.0, 1.0, true)
+	_prop("gate", _ground(0, -86), 0.0, 1.0, true)
+	for i in 8:
+		for side: float in [-1.0, 1.0]:
+			_prop("wall", _ground(side * (10.4 + i * 8.0), -86))
+	for side: float in [-1.0, 1.0]:
+		_prop("banner", _ground(side * 8.0, -78), 0.0)
+		_prop("lamp_post", _ground(side * 6.0, -68))
+	_prop("temple", _ground(-28, -112), 0.0, 1.0, true)
+	for at: Vector3 in [Vector3(0, 92, 14), Vector3(0, 66, 14), Vector3(0, 0, 24), Vector3(0, -76, 26)]:
+		blocked.append([at.x, at.y, at.z])
+	_terrain("mithila_road")
+	_water(-0.55, Rect2(-150, 24, 300, 54))
+	_mountains(64.0, Color(0.18, 0.27, 0.15), 71)
+	var everywhere := Rect2(-132, -132, 264, 264)
+	_trees({"tree_tall": 90, "tree_broad": 150, "tree_wide": 60, "tree_flower": 60}, everywhere, 6.0, 2.6)
+	_rocks({"rock_a": 40, "rock_b": 30}, everywhere)
+	_many("bush_flower", _scatter(80, Rect2(-50, -60, 100, 160), 1.2, 2.0, 0.6, 1.1), 40.0, "", 90.0)
+	_grass(9000, Rect2(-60, -80, 120, 185))
+	_motes(Vector3(0, 3, 0), Vector3(22, 3, 22), 80, Color(1.0, 0.85, 0.45, 0.6))
+	var sun := _light(Vector3(-36, -110, 0), Color(1.0, 0.87, 0.68), 1.6, {"top": Color(0.20, 0.40, 0.66), "horizon": Color(0.92, 0.80, 0.62), "clouds": 0.45}, Color(0.74, 0.76, 0.62), 0.0028)
+	_place("ganga_bank", 0, 70, 7.0)
+	_place("gautama_ashram", 0, 9, 7.0)
+	_place("mithila_gate", 0, -68, 8.0)
+	var road := _content("Road", "ch11_m01", "")
+	_teller(road, "vishwamitra_road", "Vishwamitra", "sage", Vector2(0, 92), 0.0)
+	_actor(road, "lakshmana_road", "Lakshmana", "lakshmana", Vector2(2.6, 95), -0.4, 1.0, {"bow": true})
+	var bank := _content("Bank", "ch11_m02", "")
+	_teller(bank, "vishwamitra_ganga", "Vishwamitra", "sage", Vector2(-3, 69), 0.3)
+	_actor(bank, "lakshmana_bank", "Lakshmana", "lakshmana", Vector2(3, 71), -0.5, 1.0, {"bow": true})
+	var flowers := _content("GangaFlowers", "ch11_m02", "", 2)
+	_baskets(flowers, [Vector2(-16, 70), Vector2(14, 73), Vector2(-9, 80), Vector2(22, 68)])
+	var ashram := _content("AshramParty", "ch11_m03", "")
+	_actor(ashram, "vishwamitra_ashram", "Vishwamitra", "sage", Vector2(-3.5, 11), 0.3)
+	_actor(ashram, "lakshmana_ashram", "Lakshmana", "lakshmana", Vector2(3.5, 12), -0.4, 1.0, {"bow": true})
+	var lamps := _content("AshramLamps", "ch11_m03", "ch11_m04")
+	_lamp_ring(lamps, Vector2(0, 1), 8.0, 5)
+	var freeing := _content("Freeing", "ch11_m04", "", 0, 0)
+	_actor(freeing, "ahalya_film", "Ahalya", "citizen_woman", Vector2(0, 0), 0.0).visible = false
+	_actor(freeing, "rama_ashram", "Rama", "rama_royal", Vector2(-0.7, 2.6), PI, 1.0, {"bow": true})
+	_actor(freeing, "lakshmana_film", "Lakshmana", "lakshmana", Vector2(0.8, 2.7), PI, 1.0, {"bow": true})
+	var freed := _content("Freed", "ch11_m04", "", 1)
+	_teller(freed, "ahalya", "Ahalya", "citizen_woman", Vector2(0, 0), 0.0, {"clip": "Namaste"})
+	_teller(freed, "gautama", "Gautama", "sage", Vector2(3.4, -1.5), -0.6)
+	var gate := _content("Welcome", "ch11_m05", "")
+	_teller(gate, "janaka_gate", "King Janaka", "sumantra", Vector2(0, -74), 0.0, {"clip": "Namaste"})
+	_actor(gate, "vishwamitra_gate", "Vishwamitra", "sage", Vector2(-3, -70), PI)
+	_actor(gate, "lakshmana_gate", "Lakshmana", "lakshmana", Vector2(3, -69), PI, 1.0, {"bow": true})
+	_person(gate, "mithila_guard_1", "Palace guard", "guard", _ground(-6, -82), 0, [], {"hand": "spear"})
+	_person(gate, "mithila_guard_2", "Palace guard", "guard", _ground(6, -82), 0, [], {"hand": "spear"})
+	_marker("Spawn", 0, 101)
+	_marker("Spawn_ch11_m02", 0, 74)
+	_marker("Spawn_ch11_m03", 0, 33)
+	_marker("Spawn_ch11_m04", 0, 14, 0.0, true)
+	_marker("Spawn_ch11_m05", 0, -40)
+	_finish_level(11, "ambience_forest", sun, "res://scenes/levels/chapter_11_road.tscn")
+
+## A curve of gold: one piece of the great bow, from one end of it to another.
+func _bow_part(parent: Node3D, name: String, from: float, to: float) -> Node3D:
+	var gold := StandardMaterial3D.new()
+	gold.albedo_color = Color(0.86, 0.62, 0.2)
+	gold.metallic = 0.85
+	gold.roughness = 0.3
+	var part := Node3D.new()
+	part.name = name
+	_add(parent, part)
+	var steps := 14
+	for i in steps:
+		var a := lerpf(from, to, float(i) / steps)
+		var b := lerpf(from, to, float(i + 1) / steps)
+		var p := Vector3(a * 2.8, 0.75 * (1.0 - a * a), 0)
+		var q := Vector3(b * 2.8, 0.75 * (1.0 - b * b), 0)
+		var mesh := CylinderMesh.new()
+		mesh.top_radius = 0.13 - absf(b) * 0.07
+		mesh.bottom_radius = 0.13 - absf(a) * 0.07
+		mesh.height = p.distance_to(q) * 1.08
+		mesh.radial_segments = 8
+		mesh.material = gold
+		var piece := MeshInstance3D.new()
+		piece.name = "Piece"
+		piece.mesh = mesh
+		piece.transform = Transform3D(Basis(Quaternion(Vector3.UP, (q - p).normalized())), (p + q) * 0.5)
+		_add(part, piece)
+	return part
+
+func _bow_chest(parent: Node) -> void:
+	var iron := StandardMaterial3D.new()
+	iron.albedo_color = Color(0.2, 0.17, 0.16)
+	iron.metallic = 0.6
+	iron.roughness = 0.55
+	var mesh := BoxMesh.new()
+	mesh.size = Vector3(6.4, 0.9, 1.4)
+	mesh.material = iron
+	var chest := MeshInstance3D.new()
+	chest.name = "Chest"
+	chest.mesh = mesh
+	chest.position = _ground(0, -26) + Vector3.UP * 0.55
+	_add(parent, chest)
+	var body := StaticBody3D.new()
+	body.name = "ChestBody"
+	var shape := CollisionShape3D.new()
+	shape.name = "Shape"
+	var box := BoxShape3D.new()
+	box.size = mesh.size
+	shape.shape = box
+	body.position = chest.position
+	_add(parent, body)
+	_add(body, shape)
+
+func _build_chapter_12() -> void:
+	chapter_number = 12
+	var sun := _ayodhya()
+	var people := root.get_node("People")
+	for z: float in [62, 38, 14, -12, -30]:
+		for side: float in [-1.0, 1.0]:
+			_prop("banner", Vector3(side * 8.6, 0, z), side * 0.3)
+	for item: Array in [["citizen_man", -11.5, 57, 0.4], ["citizen_woman", -10.6, 58.4, 3.4], ["citizen_man", 11, 44, 2.6], ["citizen_woman", 10, 45.6, -0.4], ["citizen_woman", -8.5, 12, 1.2], ["citizen_man", 9, 5, -1.2], ["bharata", -13, -25, 1.2], ["citizen_man", 13, -22, -1.4]]:
+		_person(people, "citizen", "Citizen", item[0], Vector3(item[1], 0, item[2]), item[3], [], {"clip": "Idle_Talking"})
+	_person(people, "court_guard_1", "Palace guard", "guard", Vector3(-6.4, 0, -33), 0, [], {"hand": "spear"})
+	_person(people, "court_guard_2", "Palace guard", "guard", Vector3(6.4, 0, -33), 0, [], {"hand": "spear"})
+	_place("janaka_court", 0, -30, 5.0)
+	_place("bow_place", 0, -22.5, 3.0)
+	var street := _content("Street", "ch12_m01", "")
+	_teller(street, "mithila_flowers", "Flower seller", "citizen_woman", Vector2(-6.7, 50), PI / 2)
+	_teller(street, "mithila_elder", "Old man", "citizen_man", Vector2(6.5, 24), -PI / 2)
+	var court := _content("Court", "ch12_m02", "")
+	_teller(court, "janaka_court_talk", "King Janaka", "sumantra", Vector2(0, -28), 0.0)
+	# The same three on the pavilion, for the king's story.
+	var vow := _content("Vow", "ch12_m02", "", 1)
+	_person(vow, "janaka_vow", "King Janaka", "sumantra", Vector3(1.4, 1.34, -40), -0.35)
+	_person(vow, "vishwamitra_vow", "Vishwamitra", "sage", Vector3(-1.4, 1.34, -40), 0.3)
+	var flowers := _content("BowFlowers", "ch12_m03", "")
+	_baskets(flowers, [Vector2(-8.4, 2), Vector2(9, 14), Vector2(30, 20)])
+	var lamps := _content("BowLamps", "ch12_m03", "ch12_m04")
+	_lamp_ring(lamps, Vector2(0, -26), 6.5, 6)
+	var bow := _content("GreatBow", "ch12_m03", "ch12_m04")
+	_bow_chest(bow)
+	var whole := _bow_part(bow, "BowWhole", -1.0, 1.0)
+	whole.position = _ground(0, -26) + Vector3.UP * 1.1
+	var cord := CylinderMesh.new()
+	cord.top_radius = 0.02
+	cord.bottom_radius = 0.02
+	cord.height = 5.6
+	var string := MeshInstance3D.new()
+	string.name = "String"
+	string.mesh = cord
+	string.rotation.z = PI / 2
+	_add(whole, string)
+	var broken := Node3D.new()
+	broken.name = "BowBroken"
+	broken.position = whole.position
+	broken.visible = false
+	_add(bow, broken)
+	var left := _bow_part(broken, "Left", -1.0, -0.08)
+	left.position = Vector3(-0.5, -0.1, 0.25)
+	left.rotation.z = 0.5
+	var right := _bow_part(broken, "Right", 0.08, 1.0)
+	right.position = Vector3(0.5, -0.1, -0.25)
+	right.rotation.z = -0.5
+	var watch := _content("BowWatch", "ch12_m04", "")
+	_actor(watch, "janaka_bow", "King Janaka", "sumantra", Vector2(3.0, -25), -0.9)
+	_actor(watch, "vishwamitra_bow", "Vishwamitra", "sage", Vector2(-3.4, -25), 0.9)
+	_actor(watch, "lakshmana_bow", "Lakshmana", "lakshmana", Vector2(-4.4, -23), 1.2, 1.0, {"bow": true})
+	var lifting := _content("Lifting", "ch12_m04", "", 1)
+	_actor(lifting, "rama_bow", "Rama", "rama_royal", Vector2(0, -24.6), PI)
+	var guests := _content("Guests", "ch12_m05", "")
+	_teller(guests, "dasharatha_mithila", "King Dasharatha", "dasharatha", Vector2(-4, -18), 0.5)
+	_actor(guests, "bharata_guest", "Bharata", "bharata", Vector2(-6.2, -19), 0.7)
+	_actor(guests, "shatrughna_guest", "Shatrughna", "lakshmana", Vector2(-7.8, -17.5), 0.9)
+	_teller(guests, "sita_mithila", "Sita", "sita", Vector2(5, -28), -0.6, {"clip": "Namaste"})
+	var garlands := _content("Garlands", "ch12_m05", "")
+	_baskets(garlands, [Vector2(-9, 40), Vector2(8.5, 30), Vector2(-20, 20), Vector2(24, -8)])
+	var wedding := _content("Wedding", "ch12_m05", "", 3)
+	_person(wedding, "janaka_wed", "King Janaka", "sumantra", Vector3(1.4, 1.34, -40), -0.35)
+	_person(wedding, "vasishtha_wed", "Vasishtha", "sage", Vector3(-1.4, 1.34, -40), 0.3)
+	_person(wedding, "rama_wed", "Rama", "rama_royal", Vector3(-0.55, 1.34, -37.4), 0.15, [], {"clip": "Namaste"})
+	_person(wedding, "sita_wed", "Sita", "sita", Vector3(0.55, 1.34, -37.4), -0.15, [], {"clip": "Namaste"})
+	var x := 2.1
+	for pair: Array in [["lakshmana", "Urmila"], ["bharata", "Mandavi"], ["lakshmana", "Shrutakirti"]]:
+		var side := -1.0 if pair[1] == "Mandavi" else 1.0
+		var at := side * (x if pair[1] != "Shrutakirti" else 3.9)
+		_person(wedding, "groom", pair[0].capitalize(), pair[0], Vector3(at, 1.34, -37.8), 0.0)
+		_person(wedding, "bride", pair[1], "citizen_woman", Vector3(at + 0.8 * side, 1.34, -37.8), 0.0, [], {"clip": "Namaste"})
+	_marker("Spawn", 0, 62)
+	_marker("Spawn_ch12_m02", 0, -16, 0.0)
+	_marker("Spawn_ch12_m03", 0, -8, 0.0, true)
+	_marker("Spawn_ch12_m04", 0, -14, 0.0, true)
+	_marker("Spawn_ch12_m05", 0, -12, 0.0, true)
+	_finish_level(12, "ambience_city", sun, "res://scenes/levels/chapter_12_mithila.tscn")
+
+## Four cradles, shown by the birth film. Rama's is in the middle.
+func _nursery(parent: Node) -> void:
+	var nursery := Node3D.new()
+	nursery.name = "Nursery"
+	nursery.visible = false
+	_add(parent, nursery)
+	var fair := Color(0.78, 0.52, 0.36)
+	_cradle(nursery, Vector3(0.0, 1.34, -37.3), Color(0.46, 0.45, 0.60), Color(0.96, 0.74, 0.12))
+	_cradle(nursery, Vector3(-1.7, 1.34, -37.6), fair, Color(0.80, 0.16, 0.12))
+	_cradle(nursery, Vector3(1.7, 1.34, -37.6), fair, Color(0.14, 0.50, 0.24))
+	_cradle(nursery, Vector3(3.0, 1.34, -37.2), fair, Color(0.62, 0.20, 0.50))
+
+func _shape(parent: Node3D, mesh: Mesh, color: Color, at: Vector3, turn := Vector3.ZERO, shine := 0.0) -> void:
+	var paint := StandardMaterial3D.new()
+	paint.albedo_color = color
+	paint.metallic = shine
+	paint.roughness = 0.75 - shine * 0.5
+	var piece := MeshInstance3D.new()
+	piece.name = "Piece"
+	piece.mesh = mesh
+	piece.material_override = paint
+	piece.position = at
+	piece.rotation = turn
+	_add(parent, piece)
+
+func _ball(radius: float, height := 0.0) -> SphereMesh:
+	var mesh := SphereMesh.new()
+	mesh.radius = radius
+	mesh.height = height if height > 0.0 else radius * 2.0
+	return mesh
+
+func _cradle(parent: Node3D, at: Vector3, skin: Color, cloth: Color) -> void:
+	var cradle := Node3D.new()
+	cradle.name = "Cradle"
+	cradle.position = at
+	cradle.rotation.y = PI / 2 # Head to the west, so the film sees his face.
+	_add(parent, cradle)
+	var wood := Color(0.36, 0.20, 0.10)
+	var gold := Color(0.90, 0.68, 0.22)
+	for side: float in [-1.0, 1.0]:
+		var post := CylinderMesh.new()
+		post.top_radius = 0.035
+		post.bottom_radius = 0.05
+		post.height = 0.62
+		_shape(cradle, post, gold, Vector3(0, 0.31, side * 0.52), Vector3.ZERO, 0.8)
+		var rail := BoxMesh.new()
+		rail.size = Vector3(0.05, 0.16, 0.96)
+		_shape(cradle, rail, wood, Vector3(side * 0.27, 0.52, 0))
+		var end := BoxMesh.new()
+		end.size = Vector3(0.59, 0.2, 0.05)
+		_shape(cradle, end, wood, Vector3(0, 0.54, side * 0.49))
+		_shape(cradle, _ball(0.05), gold, Vector3(0, 0.66, side * 0.52), Vector3.ZERO, 0.8)
+	var bed := BoxMesh.new()
+	bed.size = Vector3(0.52, 0.08, 0.94)
+	_shape(cradle, bed, Color(0.93, 0.89, 0.80), Vector3(0, 0.47, 0))
+	# The child lies on his back, head to the north, wrapped to the chest.
+	var wrap := CapsuleMesh.new()
+	wrap.radius = 0.14
+	wrap.height = 0.56
+	_shape(cradle, wrap, cloth, Vector3(0, 0.60, 0.11), Vector3(PI / 2, 0, 0))
+	_shape(cradle, _ball(0.17, 0.10), Color(0.95, 0.92, 0.86), Vector3(0, 0.53, -0.28)) # pillow
+	_shape(cradle, _ball(0.12), skin, Vector3(0, 0.64, -0.24))
+	_shape(cradle, _ball(0.123, 0.14), Color(0.07, 0.05, 0.04), Vector3(0, 0.650, -0.30))
+	var lid := BoxMesh.new() # closed eyes: the child sleeps
+	lid.size = Vector3(0.030, 0.005, 0.007)
+	for side: float in [-1.0, 1.0]:
+		_shape(cradle, lid, Color(0.10, 0.06, 0.05), Vector3(side * 0.040, 0.756, -0.232))
+		_shape(cradle, _ball(0.032), skin, Vector3(side * 0.075, 0.73, -0.04)) # hands
+	_shape(cradle, _ball(0.016, 0.012), skin.darkened(0.12), Vector3(0, 0.762, -0.205))
+	_shape(cradle, _ball(0.018, 0.008), skin.lerp(Color(0.75, 0.20, 0.18), 0.6), Vector3(0, 0.750, -0.170))
+	var mark := BoxMesh.new()
+	mark.size = Vector3(0.010, 0.006, 0.040)
+	_shape(cradle, mark, Color(0.85, 0.12, 0.08), Vector3(0, 0.752, -0.275))
+
+## A rishi, three targets to the east, and the rope to shoot from behind.
+func _lesson(name: String, mission: String, kind: String, choice: Array, who: String, shown: String, mark: Color) -> void:
+	var content := _content(name, mission, "")
+	_person(content, who, shown, "sage", _ground(60, 25.5), -PI / 2, [], {"bow": true})
+	var lesson := AstraChallenge.new()
+	lesson.name = "Challenge"
+	lesson.mission_id = mission
+	lesson.arrow_id = StringName(kind)
+	lesson.choice = PackedStringArray(choice)
+	_add(content, lesson)
+	var number := 0
+	for at: Vector2 in [Vector2(74, 13), Vector2(77, 20), Vector2(74, 27)]:
+		var target := AstraTarget.new()
+		number += 1
+		target.name = "Target%d" % number
+		target.kind = kind
+		target.target_id = StringName("astra_" + kind)
+		target.position = _ground(at.x, at.y) + Vector3(0, 1.9, 0)
+		_add(lesson, target)
+	var rope := BoxMesh.new()
+	rope.size = Vector3(0.12, 0.08, 20.0)
+	var paint := StandardMaterial3D.new()
+	paint.albedo_color = mark
+	var line := MeshInstance3D.new()
+	line.name = "Rope"
+	line.mesh = rope
+	line.material_override = paint
+	line.position = _ground(64.2, 20) + Vector3(0, 0.06, 0)
+	_add(content, line)
+	var spot := Marker3D.new()
+	spot.name = "Spawn_" + mission
+	spot.position = _ground(58, 20)
+	spot.rotation.y = -PI / 2
+	spot.add_to_group("teleport", true)
+	_add(root, spot)

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_5p83u"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_vplw7"]
+
+[sub_resource type="Resource" id="Resource_ll85w"]
+script = ExtResource("1_5p83u")
+text = "Speak with Lakshmana"
+kind = 3
+target_id = &"lakshmana_young"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_70tcy"]
+script = ExtResource("1_5p83u")
+text = "Speak with Bharata"
+kind = 3
+target_id = &"bharata_young"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_rj31s"]
+script = ExtResource("1_5p83u")
+text = "Speak with Shatrughna"
+kind = 3
+target_id = &"shatrughna_young"
+after = PackedStringArray()
+
+[resource]
+script = ExtResource("2_vplw7")
+id = "ch9_m02"
+title = "Four brothers"
+chapter = 9
+summary = "Years have passed. Meet your brothers."
+objectives = Array[ExtResource("1_5p83u")]([SubResource("Resource_ll85w"), SubResource("Resource_70tcy"), SubResource("Resource_rj31s")])
+intro = PackedStringArray("Narrator|The four princes grew up together. They learned the Vedas and the bow, and loved one another dearly.|ch9_m02_intro_1")

@@ -19,3 +19,6 @@ sight = 60.0
 attack_range = 4.2
 attack_cooldown = 2.8
 boss = true
+finisher = &"aindra"
+finisher_below = 0.3
+finisher_line = "Vibhishana|Lord, common arrows cannot fell him. Use the arrow of Indra!|finish_kumbhakarna"

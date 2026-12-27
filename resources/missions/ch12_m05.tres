@@ -1,0 +1,101 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_w0tcb"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_cmtc1"]
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="3_mooes"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="4_ah26a"]
+
+[sub_resource type="Resource" id="Resource_2jdf4"]
+script = ExtResource("2_cmtc1")
+from = Vector3(5.5, 4.8, -25)
+to = Vector3(3.5, 4, -29)
+look_from = Vector3(0, 2.4, -39)
+look_to = Vector3(0, 2.4, -39)
+duration = 6.0
+speaker = "Narrator"
+text = "King Dasharatha came from Ayodhya with his sons and his people. In one holy hour, four weddings were made."
+voice = "ch12_m05_film_1"
+sound = "conch"
+cues = PackedStringArray("burst 0,6,-39")
+
+[sub_resource type="Resource" id="Resource_2hav6"]
+script = ExtResource("2_cmtc1")
+from = Vector3(0, 4, -34.2)
+to = Vector3(0.3, 3.7, -34.8)
+look_from = Vector3(0.6, 2.4, -39)
+look_to = Vector3(0.8, 2.5, -39)
+fov = 42.0
+duration = 6.0
+speaker = "King Janaka"
+text = "Rama, this is my daughter Sita. She will walk beside you in every duty. Take her hand."
+voice = "ch12_m05_film_2"
+cues = PackedStringArray("burst 0,5,-37")
+
+[sub_resource type="Resource" id="Resource_crwkd"]
+script = ExtResource("2_cmtc1")
+from = Vector3(0, 3.4, -31)
+to = Vector3(0, 3, -32.5)
+look_from = Vector3(0, 2.6, -37.6)
+look_to = Vector3(0, 2.6, -37.6)
+fov = 44.0
+duration = 6.0
+speaker = "Narrator"
+text = "Rama married Sita, Lakshmana married Urmila, Bharata married Mandavi, and Shatrughna married Shrutakirti. Flowers fell from the sky."
+voice = "ch12_m05_film_3"
+sound = "bell"
+cues = PackedStringArray("burst -3,5,-37", "burst 3,5,-37", "burst 0,6,-37")
+
+[sub_resource type="Resource" id="Resource_b1un7"]
+script = ExtResource("2_cmtc1")
+from = Vector3(14, 12, 4)
+to = Vector3(8, 9, -6)
+look_from = Vector3(0, 3, -38)
+look_to = Vector3(0, 4, -50)
+duration = 6.0
+speaker = "Narrator"
+text = "On the way home, the warrior sage Parashurama stopped them. When Rama strung the bow of Vishnu too, he bowed and went away. And Ayodhya welcomed its princes home."
+voice = "ch12_m05_film_4"
+sound = "conch"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_2j3mf"]
+script = ExtResource("1_w0tcb")
+shots = Array[ExtResource("2_cmtc1")]([SubResource("Resource_2jdf4"), SubResource("Resource_2hav6"), SubResource("Resource_crwkd"), SubResource("Resource_b1un7")])
+
+[sub_resource type="Resource" id="Resource_c782t"]
+script = ExtResource("3_mooes")
+text = "Speak with King Dasharatha"
+kind = 3
+target_id = &"dasharatha_mithila"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_bviip"]
+script = ExtResource("3_mooes")
+text = "Gather flowers for the garlands"
+kind = 2
+target_id = &"flowers"
+count = 4
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_ywqlp"]
+script = ExtResource("3_mooes")
+text = "Speak with Sita"
+kind = 3
+target_id = &"sita_mithila"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_nmqj5"]
+script = ExtResource("3_mooes")
+text = "The wedding"
+kind = 6
+after = PackedStringArray()
+
+[resource]
+script = ExtResource("4_ah26a")
+id = "ch12_m05"
+title = "The four weddings"
+chapter = 12
+summary = "Ayodhya comes to Mithila."
+objectives = Array[ExtResource("3_mooes")]([SubResource("Resource_c782t"), SubResource("Resource_bviip"), SubResource("Resource_ywqlp"), SubResource("Resource_nmqj5")])
+intro = PackedStringArray("King Janaka|Messengers have flown to Ayodhya. King Dasharatha has arrived!|ch12_m05_intro_1")
+cinematic = SubResource("Resource_2j3mf")

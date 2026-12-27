@@ -34,6 +34,8 @@ SceneLoader="*res://scripts/managers/scene_loader.gd"
 MissionManager="*res://scripts/managers/mission_manager.gd"
 GameManager="*res://scripts/managers/game_manager.gd"
 UiEffects="*res://scripts/managers/ui_effects.gd"
+Account="*res://scripts/online/account_manager.gd"
+Wallet="*res://scripts/online/wallet_manager.gd"
 
 [display]
 
@@ -564,3 +566,7 @@ renderer/rendering_method="mobile"
 textures/vram_compression/import_etc2_astc=true
 lights_and_shadows/directional_shadow/size=2048
 anti_aliasing/quality/msaa_3d=1
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/GodotGoogleSignIn/plugin.cfg")

@@ -1,0 +1,82 @@
+rules_version = '2';
+// Diamonds can change only together with a new ledger entry that names why.
+// Entries can never be edited or removed, so each reward is paid once.
+// Publish this in Firebase console > Firestore Database > Rules.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function mine(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function missions() {
+      return ['ch1_m01', 'ch1_m02', 'ch1_m03', 'ch1_m04', 'ch1_m05', 'ch1_m06', 'ch2_m01', 'ch2_m02', 'ch2_m03', 'ch2_m04', 'ch2_m05', 'ch2_m06', 'ch3_m01', 'ch3_m02', 'ch3_m03', 'ch3_m04', 'ch3_m05', 'ch3_m06', 'ch3_m07', 'ch4_m01', 'ch4_m02', 'ch4_m03', 'ch4_m04', 'ch4_m05', 'ch4_m06', 'ch4_m07', 'ch5_m01', 'ch5_m02', 'ch5_m03', 'ch5_m04', 'ch5_m05', 'ch5_m06', 'ch6_m01', 'ch6_m02', 'ch6_m03', 'ch6_m04', 'ch6_m05', 'ch6_m06', 'ch7_m01', 'ch7_m02', 'ch7_m03', 'ch7_m04', 'ch7_m05', 'ch7_m06', 'ch8_m01', 'ch8_m02', 'ch8_m03', 'ch8_m04', 'ch8_m05', 'ch9_m01', 'ch9_m02', 'ch9_m03', 'ch9_m04', 'ch9_m05', 'ch9_m06', 'ch9_m07', 'ch9_m08', 'ch10_m01', 'ch10_m02', 'ch10_m03', 'ch10_m04', 'ch10_m05', 'ch11_m01', 'ch11_m02', 'ch11_m03', 'ch11_m04', 'ch11_m05', 'ch12_m01', 'ch12_m02', 'ch12_m03', 'ch12_m04', 'ch12_m05'];
+    }
+
+    // The battles of the War section.
+    function battles() {
+      return ['war_m1', 'war_m2', 'war_m3', 'war_m4', 'war_m5', 'war_m6', 'war_rama_ravana', 'war_rama_meghnad', 'war_rama_kumbhakarna', 'war_lakshmana_ravana', 'war_lakshmana_meghnad', 'war_lakshmana_kumbhakarna', 'war_hanuman_ravana', 'war_hanuman_meghnad', 'war_hanuman_kumbhakarna'];
+    }
+
+    function chapters() {
+      return ['chapter_1', 'chapter_2', 'chapter_3', 'chapter_4', 'chapter_5', 'chapter_6', 'chapter_7', 'chapter_8', 'chapter_9', 'chapter_10', 'chapter_11', 'chapter_12'];
+    }
+
+    function dayId(t) {
+      return 'daily_' + string(t.year()) + '_' + string(t.month()) + '_' + string(t.day());
+    }
+
+    function dailyOk(uid, tx, data) {
+      let yesterday = /databases/$(database)/documents/users/$(uid)/ledger/$(dayId(request.time - duration.value(1, 'd')));
+      let day = exists(yesterday) ? get(yesterday).data.day % 7 + 1 : 1;
+      return tx == dayId(request.time) && data.day == day
+        && data.amount == [5, 5, 10, 10, 15, 15, 30][day - 1];
+    }
+
+    // The only reasons and prices that exist.
+    function priceOk(uid, tx, data) {
+      return (tx in missions() && data.amount == 10)
+        || (tx in battles() && data.amount == 10)
+        || (tx in chapters() && data.amount == 25)
+        || (tx == 'all_chapters' && data.amount == 100)
+        || (tx.matches('revive_[0-9a-f]{16}') && data.amount == -20)
+        || (tx.matches('daily_.*') && dailyOk(uid, tx, data));
+    }
+
+    match /users/{uid} {
+      allow get: if mine(uid);
+
+      allow create: if mine(uid)
+        && request.resource.data.keys().hasOnly(['name', 'email', 'diamonds', 'lastTx'])
+        && request.resource.data.diamonds == 0
+        && request.resource.data.lastTx == '';
+
+      // A new balance needs a ledger entry written in the same commit.
+      allow update: if mine(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['diamonds', 'lastTx'])
+        && request.resource.data.diamonds is int
+        && request.resource.data.diamonds >= 0
+        && !exists(/databases/$(database)/documents/users/$(uid)/ledger/$(request.resource.data.lastTx))
+        && getAfter(/databases/$(database)/documents/users/$(uid)/ledger/$(request.resource.data.lastTx)).data.amount
+             == request.resource.data.diamonds - resource.data.diamonds;
+
+      match /ledger/{tx} {
+        allow read: if mine(uid);
+        allow create: if mine(uid)
+          && request.resource.data.keys().hasOnly(['amount', 'at', 'day'])
+          && request.resource.data.amount is int
+          && request.resource.data.at == request.time
+          && getAfter(/databases/$(database)/documents/users/$(uid)).data.lastTx == tx
+          && priceOk(uid, tx, request.resource.data);
+      }
+
+      match /saves/{slot} {
+        allow read: if mine(uid);
+        allow create, update: if mine(uid)
+          && request.resource.data.keys().hasOnly(['json', 'updatedAt'])
+          && request.resource.data.json is string
+          && request.resource.data.json.size() < 100000;
+      }
+    }
+  }
+}

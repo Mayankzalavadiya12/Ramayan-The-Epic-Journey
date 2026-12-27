@@ -14,20 +14,29 @@ extends Node3D
 @onready var cinematics: CinematicPlayer = $CinematicPlayer
 
 var _started := false
+var weather: Weather
+## The battle of the mission in hand, and the one still waiting for its film to end.
+var battle: BattleSwarm
+var _battle_due := ""
 
 func _ready() -> void:
 	EventBus.mission_started.connect(_on_mission_started)
 	EventBus.objective_changed.connect(_on_objective_changed)
+	EventBus.mission_completed.connect(_on_mission_completed)
 	EventBus.player_defeated.connect(_on_player_defeated)
 	EventBus.chapter_completed.connect(_on_chapter_completed)
 	SettingsManager.changed.connect(_apply_quality)
 	_apply_quality()
+	weather = Weather.new()
+	add_child(weather)
+	weather.setup(get_node_or_null("WorldEnvironment"), sun)
 	AudioManager.ambience(ambience)
 	AudioManager.music("music_calm")
 	GameManager.state = GameManager.State.PLAYING
 	if SaveManager.data.is_empty(): # The scene was started directly from the editor.
 		SaveManager.new_game()
 		SaveManager.data["mission"] = GameManager.chapter(chapter).missions[0].id
+	MissionManager.briefing = _brief
 	var mission := GameManager.find_mission(SaveManager.data["mission"])
 	if mission == null or mission.chapter != chapter:
 		mission = GameManager.chapter(chapter).missions[0]
@@ -52,13 +61,76 @@ func _on_mission_started(mission: MissionData) -> void:
 	_dress_hud(mission.outfit.get_slice("_", 0))
 	player.health.heal(999.0)
 	player.energy.value = player.energy.maximum
+	weather.begin(mission.id, not _started)
+	if battle:
+		battle.queue_free()
+		battle = null
+	_battle_due = mission.id if Battles.LIST.has(mission.id) else ""
 	var marker := _spawn(mission.id)
 	if _started and marker.is_in_group("teleport"):
 		SceneLoader.blink(func() -> void: player.place(marker.global_transform))
+	# A film that opens the level starts behind the loading screen, so that
+	# nothing of the game is seen before it.
+	var opening := not _started
 	_started = true
 	if mission.cinematic and mission.objectives[0].kind == ObjectiveData.Kind.WATCH:
-		await get_tree().create_timer(0.7).timeout
-		await _play_film(mission)
+		if not opening:
+			await get_tree().create_timer(0.7).timeout
+		await _play_film(mission, opening)
+
+## The armies take the field when play begins.
+func _process(_delta: float) -> void:
+	if _battle_due.is_empty() or GameManager.state != GameManager.State.PLAYING or MissionManager.is_switching():
+		return
+	battle = Battles.make(_battle_due)
+	_battle_due = ""
+	add_child(battle)
+	AudioManager.music("music_war")
+	AudioManager.play("war_cry", -6.0, 0.0)
+
+## The battle is won: the rakshasas run, and soon the field is empty.
+func _on_mission_completed(_mission: MissionData) -> void:
+	_battle_due = ""
+	if not battle:
+		return
+	var won := battle
+	battle = null
+	won.rout()
+	AudioManager.play("war_cry", -4.0, 0.0)
+	AudioManager.music("music_calm")
+	get_tree().create_timer(9.0, false).timeout.connect(func() -> void:
+		if is_instance_valid(won):
+			won.queue_free())
+
+## The card that says what to do, for the missions that have one.
+func _brief(mission: MissionData) -> void:
+	var lesson: AstraChallenge
+	for node: AstraChallenge in get_tree().get_nodes_in_group("astra_challenge"):
+		if node.mission_id == mission.id:
+			lesson = node
+	if lesson:
+		if SaveManager.data.get("failed", {}).get("mission", "") == mission.id:
+			# Failed and not yet paid for or restarted. This never returns:
+			# both choices load the level again.
+			lesson.show_failure()
+			await lesson.tree_exited
+			return
+		# The rishi shows the arrow once; a retry goes straight to the targets.
+		var seen: Array = SaveManager.data.get("seen_lessons", [])
+		if mission.cinematic and not seen.has(mission.id):
+			await cinematics.play(mission.cinematic)
+			seen.append(mission.id)
+			SaveManager.data["seen_lessons"] = seen
+			SaveManager.save_game()
+	if not MissionGuide.has_card(mission.id):
+		return
+	var guide := MissionGuide.new()
+	guide.name = "MissionGuide"
+	add_child(guide)
+	guide.open(mission)
+	await guide.closed
+	if lesson:
+		lesson.begin()
 
 var _keys := ""
 
@@ -85,13 +157,29 @@ func _on_objective_changed(goal: ObjectiveData, _count: int) -> void:
 	if goal.kind == ObjectiveData.Kind.WATCH and MissionManager.objective_index > 0:
 		await _play_film(MissionManager.mission)
 
-func _play_film(mission: MissionData) -> void:
+func _play_film(mission: MissionData, cut := false) -> void:
 	var later := MissionManager.objective_index > 0 and mission.finale != null
-	await cinematics.play(mission.finale if later else mission.cinematic)
+	await cinematics.play(mission.finale if later else mission.cinematic, cut)
 	EventBus.progress.emit(&"watch", StringName(mission.id))
 
 func _on_player_defeated() -> void:
+	# A guest must take the chapter from its beginning.
+	var guest := not Account.is_signed_in()
+	if guest:
+		GameManager.lose_chapter()
 	await get_tree().create_timer(2.4).timeout
+	if guest:
+		add_child(GuestNotice.new())
+		return
+	# A signed-in player with enough diamonds may get up instead. Everyone
+	# else starts the mission again, free, as before.
+	if Wallet.can_revive():
+		var offer := ReviveOffer.new()
+		add_child(offer)
+		if await offer.answered:
+			($Hud as Hud).defeat.visible = false
+			player.revive()
+			return
 	GameManager.restart_checkpoint()
 
 func _on_chapter_completed(_data: ChapterData) -> void:

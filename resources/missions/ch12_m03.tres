@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_ichil"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_p1qrx"]
+
+[sub_resource type="Resource" id="Resource_ssbc2"]
+script = ExtResource("1_ichil")
+text = "Gather flowers for the bow"
+kind = 2
+target_id = &"flowers"
+count = 3
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_2ybll"]
+script = ExtResource("1_ichil")
+text = "Light the lamps around the bow"
+kind = 5
+target_id = &"diya"
+count = 6
+after = PackedStringArray("King Janaka|All is ready. Bring forward the bow of Shiva!|ch12_m03_step2_1")
+
+[resource]
+script = ExtResource("2_p1qrx")
+id = "ch12_m03"
+title = "The sacrifice ground"
+chapter = 12
+summary = "Make the ground ready for the bow."
+objectives = Array[ExtResource("1_ichil")]([SubResource("Resource_ssbc2"), SubResource("Resource_2ybll")])
+intro = PackedStringArray()

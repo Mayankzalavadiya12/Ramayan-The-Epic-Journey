@@ -38,7 +38,7 @@ func _film(shots: Array) -> CinematicData:
 			shot.shade = Color(c[0], c[1], c[2], c[3])
 		for cue: String in item["cues"]:
 			var words := cue.split(" ")
-			if words[0] != "burst": # Nodes are named in PascalCase.
+			if words[0] != "burst" and words[0] != "astra": # Nodes are named in PascalCase.
 				words[1] = words[1].to_pascal_case()
 			shot.cues.append(" ".join(words))
 		film.shots.append(shot)
@@ -52,7 +52,7 @@ func _chapter(number: int, data: Dictionary) -> void:
 	chapter.summary = data["summary"]
 	chapter.accent = Color(data["color"])
 	chapter.level_scene = data["level"]
-	chapter.film = _film(data["film"])
+	chapter.film = _film(data["film"]) if not data["film"].is_empty() else null
 	for item: Dictionary in data["missions"]:
 		var mission := MissionData.new()
 		mission.id = item["id"]
@@ -78,6 +78,15 @@ func _chapter(number: int, data: Dictionary) -> void:
 		chapter.missions.append(_save(mission, "res://resources/missions/%s.tres" % mission.id))
 	_save(chapter, "res://resources/chapters/chapter_%d.tres" % number)
 
+## The astra that ends a foe is written by hand in its file; keep it.
+func _keep_finisher(data: EnemyData) -> void:
+	var path := "res://resources/enemies/%s.tres" % data.id
+	if ResourceLoader.exists(path):
+		var old: EnemyData = load(path)
+		data.finisher = old.finisher
+		data.finisher_below = old.finisher_below
+		data.finisher_line = old.finisher_line
+
 func _enemies() -> void:
 	var mace: PackedScene = load("res://assets/environments/mace.glb")
 	# id, name, model, weapon, scale, health, damage, walk, run, range, cooldown, boss
@@ -87,7 +96,9 @@ func _enemies() -> void:
 			["ravana", "Ravana", "ravana", mace, 1.55, 800, 17, 1.5, 3.4, 3.0, 2.2, true],
 			["simhika", "Simhika", "shurpanakha", null, 2.4, 240, 12, 0.8, 1.8, 3.0, 2.6, true],
 			["lankini", "Lankini", "shurpanakha", mace, 1.55, 300, 13, 1.2, 3.0, 2.4, 2.3, true],
-			["aksha", "Prince Aksha", "khara", mace, 1.0, 360, 14, 1.6, 4.2, 2.1, 2.0, true]]:
+			["aksha", "Prince Aksha", "khara", mace, 1.0, 360, 14, 1.6, 4.2, 2.1, 2.0, true],
+			["tataka", "Tataka", "shurpanakha", null, 1.9, 260, 10, 1.2, 3.2, 2.8, 2.5, true],
+			["subahu", "Subahu", "khara", mace, 1.35, 300, 11, 1.4, 3.4, 2.5, 2.4, true]]:
 		var data := EnemyData.new()
 		data.id = StringName(row[0])
 		data.display_name = row[1]
@@ -102,4 +113,5 @@ func _enemies() -> void:
 		data.attack_range = row[9]
 		data.attack_cooldown = row[10]
 		data.boss = row[11]
+		_keep_finisher(data)
 		_save(data, "res://resources/enemies/%s.tres" % row[0])

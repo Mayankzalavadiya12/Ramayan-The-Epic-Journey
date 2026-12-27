@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_jlwyn"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_jxud6"]
+
+[sub_resource type="Resource" id="Resource_54uif"]
+script = ExtResource("1_jlwyn")
+text = "Speak with the flower seller"
+kind = 3
+target_id = &"mithila_flowers"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_ql37f"]
+script = ExtResource("1_jlwyn")
+text = "Speak with the old man"
+kind = 3
+target_id = &"mithila_elder"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_q14dj"]
+script = ExtResource("1_jlwyn")
+text = "Go to the royal court"
+target_id = &"janaka_court"
+after = PackedStringArray()
+
+[resource]
+script = ExtResource("2_jxud6")
+id = "ch12_m01"
+title = "The city of Mithila"
+chapter = 12
+summary = "Meet the people of Mithila."
+objectives = Array[ExtResource("1_jlwyn")]([SubResource("Resource_54uif"), SubResource("Resource_ql37f"), SubResource("Resource_q14dj")])
+intro = PackedStringArray()

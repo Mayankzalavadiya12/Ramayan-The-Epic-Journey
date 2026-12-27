@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_s3hfo"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_ipp1n"]
+
+[sub_resource type="Resource" id="Resource_2sxu1"]
+script = ExtResource("1_s3hfo")
+text = "Light the lamps around the sacred fire"
+kind = 5
+target_id = &"diya"
+count = 6
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_xqyvy"]
+script = ExtResource("1_s3hfo")
+text = "Drive away the demons"
+kind = 1
+count = 8
+after = PackedStringArray("Lakshmana|They ran like leaves before the wind. But their leaders are still to come.|ch10_m04_step2_1")
+
+[resource]
+script = ExtResource("2_ipp1n")
+id = "ch10_m04"
+title = "Guarding the yagna"
+chapter = 10
+summary = "Keep the ashram safe."
+objectives = Array[ExtResource("1_s3hfo")]([SubResource("Resource_2sxu1"), SubResource("Resource_xqyvy")])
+intro = PackedStringArray("Lakshmana|Night is falling. Let us light the lamps, so that no shadow can creep close.|ch10_m04_intro_1")

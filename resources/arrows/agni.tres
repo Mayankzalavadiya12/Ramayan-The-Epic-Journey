@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="ArrowData" format=3]
+[gd_resource type="Resource" script_class="ArrowData" format=3 uid="uid://ca0y17gh8f01o"]
 
-[ext_resource type="Script" path="res://scripts/resources/arrow_data.gd" id="1_d6tc8"]
+[ext_resource type="Script" uid="uid://bu8h3iyvnkhi4" path="res://scripts/resources/arrow_data.gd" id="1_d6tc8"]
 
 [resource]
 script = ExtResource("1_d6tc8")
@@ -13,3 +13,5 @@ energy = 20.0
 burn_damage = 9.0
 color = Color(1, 0.55, 0.2, 1)
 fire = true
+cooldown = 4.0
+unlock_after = "ch10_m03"

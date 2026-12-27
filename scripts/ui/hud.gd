@@ -10,6 +10,7 @@ var _bars := {}
 var _hint_tween: Tween
 var _banner_tween: Tween
 var _boss_health: HealthComponent
+var astra_bar := AstraBar.new()
 
 @onready var play_ui: Control = $Play
 @onready var mission_title: Label = $Play/Mission/Title
@@ -52,6 +53,7 @@ func _ready() -> void:
 	EventBus.mission_completed.connect(_on_mission_completed)
 	EventBus.hint.connect(show_hint)
 	EventBus.ability_unlocked.connect(_on_ability)
+	EventBus.mission_completed.connect(_on_astra_gift)
 	EventBus.boss_engaged.connect(_on_boss)
 	EventBus.boss_defeated.connect(func() -> void: boss_box.visible = false)
 	EventBus.damage_dealt.connect(_on_damage)
@@ -89,6 +91,9 @@ func _connect_player(player: Player) -> void:
 	player.interactor.focus_changed.connect(_on_focus)
 	_on_arrow(player.bow.arrow())
 	touch.setup(player)
+	astra_bar.setup(player)
+	touch.astra_bar = astra_bar
+	play_ui.add_child(astra_bar)
 	minimap.setup(player, _level)
 
 func _set_bar(value: float, maximum: float, key: String) -> void:
@@ -103,6 +108,47 @@ func _notification(what: int) -> void:
 func _on_state(state: GameManager.State) -> void:
 	play_ui.visible = state == GameManager.State.PLAYING
 	touch.visible = play_ui.visible and GameManager.is_touch()
+
+## The strength of both armies, at the top of the screen.
+func watch(swarm: BattleSwarm) -> void:
+	var tally := Label.new()
+	tally.name = "Tally"
+	tally.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	tally.offset_left = -360
+	tally.offset_right = 360
+	tally.offset_top = 92
+	tally.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	tally.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	tally.add_theme_font_size_override("font_size", 24 if GameManager.is_touch() else 20)
+	tally.add_theme_constant_override("outline_size", 8)
+	tally.add_theme_color_override("font_outline_color", Color.BLACK)
+	tally.add_theme_color_override("font_color", Color(1.0, 0.88, 0.6))
+	play_ui.add_child(tally)
+	var write := func() -> void:
+		var parts := PackedStringArray()
+		if swarm.strength[0] > 0:
+			parts.append("%s %d" % [tr("Vanar Sena"), swarm.alive(0)])
+		parts.append("%s %d" % [tr("Rakshasa Sena"), swarm.alive(1)])
+		parts.append("%s %d" % [tr("Struck by you"), swarm.struck_by_player])
+		if GameManager.in_war() and Account.is_signed_in():
+			parts.append(" %d" % Wallet.balance)
+		tally.text = "   |   ".join(parts)
+	swarm.tally_changed.connect(write)
+	Wallet.changed.connect(write)
+	swarm.tree_exiting.connect(func() -> void: Wallet.changed.disconnect(write))
+	swarm.tree_exiting.connect(tally.queue_free)
+	write.call()
+
+## Missions after which the story gives Rama new astras.
+func _on_astra_gift(mission: MissionData) -> void:
+	if _player == null or _player.melee:
+		return
+	var given := PackedStringArray()
+	for arrow: ArrowData in _player.bow.arrows:
+		if arrow.unlock_after == mission.id:
+			given.append(tr(arrow.display_name).trim_suffix(" arrow"))
+	if not given.is_empty():
+		_show_banner("New astra", ", ".join(given))
 
 func _on_arrow(arrow: ArrowData) -> void:
 	arrow_name.text = arrow.display_name

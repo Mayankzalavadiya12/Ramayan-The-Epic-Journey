@@ -244,5 +244,7 @@ PREVIEW = [
 
 # Chapters 5 and 6 are written in story_5_6.py.
 import story_7_8  # Chapters 7 and 8 add their lines to the same list.
+import story_bal  # Chapters 9 and 10, the Bal Kand.
+import story_bal2  # Chapters 11 and 12.
 from story_5_6 import LINES as _LATER
 LINES += _LATER

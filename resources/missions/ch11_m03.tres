@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_255pd"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_8x657"]
+
+[sub_resource type="Resource" id="Resource_w3j33"]
+script = ExtResource("1_255pd")
+text = "Go to the empty ashram"
+target_id = &"gautama_ashram"
+after = PackedStringArray("Rama|Gurudev, this ashram is beautiful. Why does no one live here?|ch11_m03_step1_1", "Vishwamitra|It was the home of the sage Gautama. A wrong was done here by deceit, and in anger he cursed his wife Ahalya to live unseen, until you came.|ch11_m03_step1_2")
+
+[sub_resource type="Resource" id="Resource_wxh10"]
+script = ExtResource("1_255pd")
+text = "Light the lamps of the ashram"
+kind = 5
+target_id = &"diya"
+count = 5
+after = PackedStringArray()
+
+[resource]
+script = ExtResource("2_8x657")
+id = "ch11_m03"
+title = "The silent ashram"
+chapter = 11
+summary = "An old hermitage stands empty."
+objectives = Array[ExtResource("1_255pd")]([SubResource("Resource_w3j33"), SubResource("Resource_wxh10")])
+intro = PackedStringArray()

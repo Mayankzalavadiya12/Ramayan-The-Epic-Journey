@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_iqw8d"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_6qqep"]
+
+[sub_resource type="Resource" id="Resource_wbn44"]
+script = ExtResource("1_iqw8d")
+text = "Go to the training ground in the east"
+target_id = &"training_ground"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_62cux"]
+script = ExtResource("1_iqw8d")
+text = "Speak with Guru Vasishtha"
+kind = 3
+target_id = &"vasishtha_guru"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_y06r3"]
+script = ExtResource("1_iqw8d")
+text = "Hit the targets"
+kind = 4
+target_id = &"practice_target"
+count = 8
+after = PackedStringArray("Vasishtha|Well done, Rama. A bow is strong, but the mind that holds it must be calm.|ch9_m03_step3_1")
+
+[resource]
+script = ExtResource("2_6qqep")
+id = "ch9_m03"
+title = "Lessons of the guru"
+chapter = 9
+summary = "Train with Guru Vasishtha."
+objectives = Array[ExtResource("1_iqw8d")]([SubResource("Resource_wbn44"), SubResource("Resource_62cux"), SubResource("Resource_y06r3")])
+intro = PackedStringArray()

@@ -13,7 +13,20 @@ const ARENA := 34.0
 const CAPTAINS := [["sugriva", "Sugriva", Color(0, 0, 0, 0)], ["angada", "Angada", Color(0, 0, 0, 0)],
 	["sumantra", "Vibhishana", Color(0, 0, 0, 0)], ["jambavan", "Jambavan", Color(0, 0, 0, 0)]]
 ## Seconds within which a mission earns its third star.
-const PAR := [200.0, 220.0, 230.0, 230.0, 250.0, 290.0]
+const PAR := [420.0, 480.0, 480.0, 480.0, 540.0, 660.0]
+## The war is lost when fewer than this part of the Vanar Sena still stand.
+const BROKEN := 0.15
+## Each kind of rakshasa: the enemy it is made from, and what is changed.
+const KINDS := {
+	"d": ["forest_demon", {"health": 90.0, "damage": 11.0, "attack_cooldown": 1.5, "dodge": 0.2}],
+	"f": ["forest_demon", {"health": 70.0, "damage": 9.0, "attack_cooldown": 1.3, "run_speed": 5.6, "scale": 0.94, "dodge": 0.45, "flank": true}],
+	"a": ["demon_archer", {"health": 70.0, "attack_cooldown": 2.3, "attack_range": 18.0, "dodge": 0.35}],
+	"s": ["forest_demon", {"health": 130.0, "damage": 13.0, "attack_cooldown": 1.7, "run_speed": 3.5, "scale": 1.1, "guard": 0.7}],
+	"h": ["heavy_demon", {"health": 260.0, "damage": 26.0, "attack_cooldown": 2.1, "run_speed": 3.3, "guard": 0.25}],
+	"c": ["heavy_demon", {"health": 430.0, "damage": 24.0, "attack_cooldown": 1.7, "run_speed": 4.2, "scale": 1.32, "guard": 0.45, "dodge": 0.35, "flank": true}],
+}
+## Where the waves come from: ahead, from a flank, and from behind the lines.
+const SIDES: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO, Vector3(-17, 0, 6), Vector3(17, 0, 6), Vector3.ZERO, Vector3(-14, 0, 24), Vector3.ZERO]
 
 var hero_id := "rama"
 var foe_id := "ravana"
@@ -24,6 +37,7 @@ var over := false
 var kills := 0
 var seconds := 0.0
 var combat := WarCombat.new()
+var army: BattleSwarm
 var cinema := WarCinema.new()
 var dialogue: DialogueBox
 var _spawner: EnemySpawner
@@ -31,10 +45,18 @@ var _sena_size := 8
 var _reserve := 8
 var _reinforce := 12.0
 var _power_wait := 9.0
-var _raged := false
 var _held := false
 var _fighting := false
 var _announced := false
+var _wave := 0
+## Where the hero fell, for taking the war up again.
+var fallen_wave := 0
+## Seconds since the hero was last struck.
+var _calm := 0.0
+var _waves := 1
+var _phase := 0
+var _sena_at_first := 0
+var _sena_warned := false
 
 @onready var war_end: WarEnd = $WarEnd
 @onready var hud: Hud = $Hud
@@ -51,6 +73,12 @@ func _ready() -> void:
 	_started = true
 	MissionManager.stop()
 	WarField.build(self, ARENA)
+	weather = Weather.new()
+	add_child(weather)
+	weather.setup(get_node_or_null("WorldEnvironment"), sun)
+	# The great duels are fought under an angry sky.
+	weather.change("storm" if foe_id in ["ravana", "indrajit"] else ["clear", "cloudy", "windy", "rain"].pick_random(), true)
+	weather._story = weather.kind
 	_apply_quality()
 	SettingsManager.changed.connect(_apply_quality)
 	EventBus.player_defeated.connect(_on_hero_fallen)
@@ -64,10 +92,12 @@ func _ready() -> void:
 	cinema.dialogue = dialogue
 	add_child(cinema)
 	_setup_hero()
+	player.health.damaged.connect(func(_amount: float) -> void: _calm = 0.0)
 	add_child(combat)
 	combat.setup(self, WarCatalog.HEROES[hero_id])
 	_deploy_sena()
 	_setup_enemies()
+	_array_armies()
 	_open()
 
 ## The flight over the two armies, the words before battle, and the conch.
@@ -129,6 +159,22 @@ func _setup_hero() -> void:
 		hud.arrow_name.text = "Gada"
 		hud.arrow_name.modulate = Color(1.0, 0.86, 0.5)
 
+## The two great armies, locked together across the arena.
+func _array_armies() -> void:
+	army = BattleSwarm.new()
+	army.name = "Battle"
+	army.centre = Vector2(0, -5)
+	army.field = Vector2(ARENA * 1.7, 36.0)
+	army.strength = [90, 110]
+	army.reserve = [240, 280]
+	# The hosts wear each other down slowly: a long war, but not an endless one.
+	army.blows = [0.11, 0.125]
+	army.attackers = 4
+	# A great enemy needs room in the middle.
+	army.lane = 0.0 if foe_id.is_empty() else 8.0
+	army.harm = 2.5 + (float(mission["difficulty"]) * 0.7 if not mission.is_empty() else 2.0)
+	add_child(army)
+
 func _deploy_sena() -> void:
 	_sena_size = mission.get("sena", 9)
 	if SettingsManager.quality == 0:
@@ -153,30 +199,96 @@ func _add_soldier(who: Array, slot: Vector3, at: Vector3) -> void:
 
 func _setup_enemies() -> void:
 	# Free battles keep the plain strength.
-	var harm: float = [0.8, 1.0, 1.2, 1.35, 1.5][int(mission["difficulty"]) - 1] if not mission.is_empty() else 1.0
+	var harm: float = [0.65, 0.8, 0.95, 1.1, 1.25][int(mission["difficulty"]) - 1] if not mission.is_empty() else 0.95
 	var kinds := {}
-	for pair: Array in [["d", "forest_demon"], ["a", "demon_archer"], ["h", "heavy_demon"]]:
-		var data: EnemyData = load("res://resources/enemies/%s.tres" % pair[1]).duplicate()
+	for letter: String in KINDS:
+		var data: EnemyData = load("res://resources/enemies/%s.tres" % KINDS[letter][0]).duplicate()
+		for property: String in KINDS[letter][1]:
+			data.set(property, KINDS[letter][1][property])
 		data.damage *= harm
-		kinds[pair[0]] = data
+		# A gada strikes all around at once, so its foes are sturdier.
+		if WarCatalog.HEROES[hero_id]["mace"]:
+			data.health *= 1.6
+		data.pack = 4
+		kinds[letter] = data
 	if not foe_id.is_empty():
 		kinds["B"] = WarCatalog.foe_data(foe_id)
 		kinds["B"].damage *= harm
+		if WarCatalog.HEROES[hero_id]["mace"]:
+			kinds["B"].health *= 1.6
 	_spawner = EnemySpawner.new()
 	_spawner.position = Vector3(0, 0, -14)
 	_spawner.radius = 7.0
 	_spawner.arrow = ARROW
 	var waves: Array[EnemyWave] = []
-	for letters: String in mission.get("waves", ["dddda", "dddha", "Bdd"]):
+	var plan: Array = mission.get("waves", WarCatalog.DUEL_WAVES)
+	for i in plan.size():
 		var list: Array = []
-		for letter in letters:
-			list.append(kinds[letter])
+		for letter: String in plan[i]:
+			var data: EnemyData = kinds[letter]
+			if not data.boss:
+				# Every wave is tougher, hits harder and strikes sooner.
+				data = data.duplicate()
+				data.health *= 1.0 + 0.09 * i
+				data.damage *= 1.0 + 0.05 * i
+				data.attack_cooldown *= 1.0 - 0.03 * i
+				data.dodge = minf(data.dodge + 0.03 * i, 0.6) if data.dodge > 0.0 else 0.0
+			list.append(data)
 		var wave := EnemyWave.new()
 		wave.enemies.assign(list)
 		waves.append(wave)
 	_spawner.waves = waves
+	_waves = waves.size()
+	_spawner.sides = SIDES
+	_spawner.pause = 7.0
+	_spawner.first = clampi(GameManager.battle.get("from_wave", 0), 0, _waves - 1)
+	_wave = _spawner.first
+	# The time already fought still counts for the stars.
+	seconds = GameManager.battle.get("seconds", 0.0) if _spawner.first > 0 else 0.0
+	_spawner.wave_started.connect(_on_wave_started)
+	_spawner.wave_cleared.connect(_on_wave_cleared)
 	_spawner.finished.connect(_on_waves_finished)
 	add_child(_spawner)
+
+func _on_wave_started(index: int) -> void:
+	_wave = index
+	# Lanka sends fresh rakshasas into the ranks with every wave.
+	army.reinforce(BattleSwarm.RAKSHASA, 30 + 4 * index)
+	if not is_instance_valid(boss):
+		_announce(tr("Break the rakshasa army") + "  " + tr("Wave %d of %d") % [index + 1, _waves])
+	var kinds := {}
+	for data: EnemyData in _spawner.waves[index].enemies:
+		kinds[data.guard >= 0.5] = true
+		if data.flank and data.scale < 1.0:
+			kinds["flank"] = true
+	if kinds.has("flank"):
+		EventBus.hint.emit("Swift rakshasas are coming round your sides. Keep moving!")
+	elif kinds.has(true):
+		EventBus.hint.emit("Shield bearers! Strike the head, go round them, or use an astra.")
+
+## A breath between waves: some strength returns, and fresh vanaras come up.
+func _on_wave_cleared(_index: int) -> void:
+	if over:
+		return
+	player.health.heal(player.health.maximum * 0.3)
+	combat.charge(12.0)
+	army.reinforce(BattleSwarm.VANARA, 14)
+	AudioManager.play("war_cry", -8.0, 0.0)
+	EventBus.hint.emit("The wave is broken. Catch your breath: more are coming.")
+
+## The Vanar Sena must not be overrun while the hero fights.
+func _watch_the_sena() -> void:
+	if army.fighters.is_empty():
+		return
+	var standing := army.alive(BattleSwarm.VANARA)
+	_sena_at_first = maxi(_sena_at_first, standing)
+	if not _sena_warned and standing < _sena_at_first * 0.45:
+		_sena_warned = true
+		AudioManager.play("conch", -4.0, 0.0)
+		EventBus.hint.emit("The Vanar Sena is falling! Use your astras on the rakshasa ranks.")
+	if standing < _sena_at_first * BROKEN:
+		EventBus.hint.emit("The Vanar Sena is broken")
+		_on_hero_fallen()
 
 func title() -> String:
 	if not mission.is_empty():
@@ -197,6 +309,9 @@ func _announce(goal: String) -> void:
 
 func _on_boss_engaged(_display_name: String, health: HealthComponent) -> void:
 	# Ravana holds the nectar of life: only the Brahmastra can end him.
+	_phase = 0
+	# While the two great ones fight, the hosts hang back a little.
+	army.blows[BattleSwarm.RAKSHASA] = 0.08
 	if mission_id == "m6":
 		health.floor_value = health.maximum * 0.1
 	# The signal comes while the enemy is still being set up.
@@ -239,6 +354,13 @@ func _physics_process(delta: float) -> void:
 	if over or not _fighting or GameManager.state != GameManager.State.PLAYING:
 		return
 	seconds += delta
+	# Keep out of reach for a while, and strength comes back.
+	_calm += delta
+	if _calm > 4.0:
+		player.health.heal(4.0 * delta)
+	_watch_the_sena()
+	if over:
+		return
 	_reinforce -= delta
 	if _reinforce <= 0.0:
 		_reinforce = 12.0
@@ -256,10 +378,12 @@ func _physics_process(delta: float) -> void:
 	# If the astra was missed or spent on others, it fills again.
 	if _held and boss.health.floor_value > 0.0:
 		combat.charge(9.0 * delta)
-	_power_wait -= delta
+	# Twice, as he weakens, the great enemy calls his guard and fights harder.
+	var left := boss.health.value / boss.health.maximum
+	if (_phase == 0 and left < 0.66) or (_phase == 1 and left < 0.33):
+		_next_phase()
+	_power_wait -= delta * (1.0 + 0.25 * _phase)
 	var power: String = WarCatalog.FOES[foe_id]["power"]
-	if power == "rage" and not _raged and boss.health.value < boss.health.maximum * 0.5:
-		_rage()
 	if _power_wait > 0.0 or combat.casting:
 		return
 	match power:
@@ -356,13 +480,17 @@ func _volley() -> void:
 		shot.launch(from + direction, direction, 0.0, FIRE_ARROW, enemy)
 		shot.damage = enemy.data.damage * 0.8
 
-## At half strength Ravana becomes faster and calls his guards.
-func _rage() -> void:
-	_raged = true
-	EventBus.hint.emit("Ravana is furious. His guards are coming!")
+## The great enemy becomes faster and calls his guards.
+func _next_phase() -> void:
+	_phase += 1
+	EventBus.hint.emit(tr("%s is furious. His guards are coming!") % tr(WarCatalog.FOES[foe_id]["name"]))
 	AudioManager.play("conch", -6.0)
-	boss.data.attack_cooldown *= 0.7
-	var demon: EnemyData = load("res://resources/enemies/forest_demon.tres")
+	AudioManager.play("roar", -8.0, 0.0)
+	boss.data.attack_cooldown *= 0.82
+	var demon: EnemyData = load("res://resources/enemies/forest_demon.tres").duplicate()
+	var kind: String = "f" if _phase == 1 else "s"
+	for property: String in KINDS[kind][1]:
+		demon.set(property, KINDS[kind][1][property])
 	for side: float in [-6.0, 6.0]:
 		var guard: Enemy = EnemySpawner.ENEMY.instantiate()
 		guard.data = demon
@@ -387,6 +515,8 @@ func _win(at: Vector3) -> void:
 	if over or player.health.is_dead():
 		return
 	over = true
+	GameManager.battle.erase("from_wave")
+	army.rout()
 	player.shielded = true
 	player.health.invulnerable = true
 	var count := 0
@@ -395,6 +525,8 @@ func _win(at: Vector3) -> void:
 	else:
 		count = 1 + int(player.health.value >= player.health.maximum * 0.5) + int(seconds <= PAR[WarCatalog.mission_index(mission_id)])
 		WarCatalog.set_stars(mission_id, count)
+	WarCatalog.record_winner(WarCatalog.reward_id(mission_id, hero_id, foe_id), Account.uid)
+	Wallet.claim_due()
 	AudioManager.music("music_calm")
 	AudioManager.play("mission_complete", -4.0, 0.0)
 	await _between_blows()
@@ -420,6 +552,10 @@ func _on_hero_fallen() -> void:
 	if over:
 		return
 	over = true
+	# A signed-in player may pay to take the fight up again from this wave.
+	fallen_wave = _wave
+	player.shielded = true
+	player.health.invulnerable = true
 	await get_tree().create_timer(2.4, false).timeout
 	war_end.open(false, self, 0)
 

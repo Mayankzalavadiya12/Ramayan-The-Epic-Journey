@@ -2,7 +2,7 @@ class_name WarCatalog
 ## The heroes, enemies and missions of the War section, and what has been won.
 ## To add a hero, an enemy or a mission, add it here.
 
-const PATH := "user://war.cfg"
+static var path := "user://war.cfg"
 const CHARACTER := "res://assets/characters/%s.glb"
 
 ## "astra" is the divine attack of the hero. "extra" heroes only fight in missions.
@@ -34,40 +34,45 @@ const FOES := {
 		"range": 17.0, "cooldown": 1.6, "ranged": true, "power": "vanish", "tint": Color(0.05, 0.08, 0.45, 0.5), "extra": true},
 }
 
-## Waves: d = rakshasa, a = archer, h = heavy rakshasa, B = the great enemy.
+## Waves: d = rakshasa, f = swift flanker, a = archer, s = shield bearer,
+## h = heavy rakshasa, c = commander, B = the great enemy. Each wave is stronger
+## than the one before it.
 ## Spoken lines are [speaker, id of the line in the story text].
 const MISSIONS := [
 	{"id": "m1", "name": "Lanka Battlefield Begins", "hero": "rama", "foe": "", "difficulty": 1,
 		"brief": "Break the first line of the rakshasa army before the gates of Lanka.",
-		"waves": ["dddd", "dddda", "ddhaa", "dddha"], "sena": 10,
+		"waves": ["ddddd", "dddaa", "ffffaa", "sssdaa", "ddffhaa", "sshaac"], "sena": 10,
 		"intro": [["Narrator", "war1_1"], ["Sugriva", "war1_2"], ["Rama", "war1_3"]],
 		"boss": [], "win": [["Rama", "war1_win"]]},
 	{"id": "m2", "name": "Vanar Sena vs Rakshasa Sena", "hero": "angada", "foe": "vajradamshtra", "difficulty": 2,
 		"brief": "Lead the vanaras as Angada and defeat the commander Vajradamshtra.",
-		"waves": ["ddddd", "ddddaa", "dddha", "Bddd"], "sena": 16,
+		"waves": ["dddddd", "ffffaa", "sssdaa", "ddhhaa", "sscaaff", "Bsshaa"], "sena": 11,
 		"intro": [["Angada", "war2_1"]],
 		"boss": [["Vajradamshtra", "war2_boss"]], "win": [["Angada", "war2_win"]]},
 	{"id": "m3", "name": "Hanuman's Powerful Battle", "hero": "hanuman", "foe": "dhumraksha", "difficulty": 3,
 		"brief": "Win the western gate with the gada. Dhumraksha shakes the ground: jump or move away.",
-		"waves": ["ddddd", "ddaah", "dddhha", "Bddh"], "sena": 9,
+		"waves": ["ddddaa", "sssffa", "hhddaa", "ffffffaa", "ssccaa", "Bsshaa"], "sena": 9,
 		"intro": [["Hanuman", "war3_1"]],
 		"boss": [["Dhumraksha", "war3_boss"]], "win": [["Hanuman", "war3_win"]]},
 	{"id": "m4", "name": "Lakshmana vs Indrajit", "hero": "lakshmana", "foe": "indrajit", "difficulty": 3,
 		"brief": "Indrajit vanishes by his magic. Watch for him and strike when he appears.",
-		"waves": ["ddddaa", "dddha", "Bdda"], "sena": 9,
+		"waves": ["ffffaa", "sssaaa", "ddhffaa", "ssscaa", "ffffcaa", "Bssaaa"], "sena": 9,
 		"intro": [["Vibhishana", "war4_1"]],
 		"boss": [["Indrajit", "war4_boss"], ["Lakshmana", "war4_2"]], "win": [["Vibhishana", "war4_win"]]},
 	{"id": "m5", "name": "Kumbhakarna Battle", "hero": "rama", "foe": "kumbhakarna", "difficulty": 4,
 		"brief": "The giant has woken. Keep your distance and dodge when the ground glows.",
-		"waves": ["dddha", "ddaah", "Bdd"], "sena": 12,
+		"waves": ["ddddaaa", "sshhaa", "ffffffaa", "sssccaa", "hhhsaaa", "Bsshaa"], "sena": 12,
 		"intro": [["Narrator", "war5_1"]],
 		"boss": [["Kumbhakarna", "war5_boss"], ["Rama", "war5_2"]], "win": [["Narrator", "war5_win"]]},
 	{"id": "m6", "name": "Final Battle: Rama vs Ravana", "hero": "rama", "foe": "ravana", "difficulty": 5,
 		"brief": "Weaken Ravana, then end the war with the Brahmastra.",
-		"waves": ["ddhha", "dddha", "Bdd"], "sena": 12,
+		"waves": ["ffffaaa", "sssdaaa", "hhffaaa", "ssscaaa", "ccffaaa", "hhssaaa", "Bsscaa"], "sena": 12,
 		"intro": [["Ravana", "war6_1"], ["Rama", "war6_2"], ["Ravana", "war6_3"]],
 		"boss": [], "win": [["Narrator", "war6_win"], ["Rama", "war6_win2"]]},
 ]
+
+## The waves of a free battle, when no mission gives them.
+const DUEL_WAVES := ["ddddd", "dddaaf", "ffffaa", "sssdaa", "ddhhaaf", "ssscaa", "Bsshaa"]
 
 static func mission(id: String) -> Dictionary:
 	for item: Dictionary in MISSIONS:
@@ -97,13 +102,14 @@ static func foe_data(id: String) -> EnemyData:
 	if not foe["ranged"]:
 		data.weapon = load("res://assets/environments/mace.glb")
 	data.scale = foe["size"]
-	data.health = foe["health"]
-	data.damage = foe["damage"]
+	data.health = foe["health"] * 1.8
+	data.damage = foe["damage"] * 1.15
 	data.walk_speed = 1.6
 	data.run_speed = 3.6
 	data.sight = 90.0
 	data.attack_range = foe["range"]
-	data.attack_cooldown = foe["cooldown"]
+	data.attack_cooldown = foe["cooldown"] * 0.85
+	data.pack = 8
 	data.ranged = foe["ranged"]
 	data.boss = true
 	data.charges = not foe["ranged"]
@@ -111,7 +117,7 @@ static func foe_data(id: String) -> EnemyData:
 
 static func _file() -> ConfigFile:
 	var file := ConfigFile.new()
-	file.load(PATH)
+	file.load(path)
 	return file
 
 static func key(hero: String, foe: String) -> String:
@@ -123,7 +129,7 @@ static func is_won(hero: String, foe: String) -> bool:
 static func mark_won(hero: String, foe: String) -> void:
 	var file := _file()
 	file.set_value("wins", key(hero, foe), true)
-	file.save(PATH)
+	file.save(path)
 
 ## 0 = not won yet, 1 to 3 = stars of the best victory.
 static func stars(id: String) -> int:
@@ -132,7 +138,40 @@ static func stars(id: String) -> int:
 static func set_stars(id: String, count: int) -> void:
 	var file := _file()
 	file.set_value("missions", id, maxi(count, stars(id)))
-	file.save(PATH)
+	file.save(path)
+
+## The ledger id of a battle's reward: war_m1, or war_rama_ravana.
+static func reward_id(mission: String, hero: String, foe: String) -> String:
+	return "war_" + (mission if not mission.is_empty() else key(hero, foe))
+
+## Remembers who won a battle: an account id, or "" for a guest.
+static func record_winner(reward: String, uid: String) -> void:
+	var file := _file()
+	var winners: Array = file.get_value("winners", reward, [])
+	if not winners.has(uid):
+		winners.append(uid)
+		file.set_value("winners", reward, winners)
+		file.save(path)
+
+## The rewards this account has earned on this device. What a guest won belongs
+## to the first account of the device, as the guest's story does.
+static func rewards_for(uid: String, takes_guest: bool) -> Array[String]:
+	var won: Array[String] = []
+	for item: Dictionary in MISSIONS:
+		if stars(item["id"]) > 0:
+			won.append(reward_id(item["id"], "", ""))
+	for hero: String in duel_heroes():
+		for foe: String in duel_foes():
+			if is_won(hero, foe):
+				won.append(reward_id("", hero, foe))
+	var file := _file()
+	var result: Array[String] = []
+	for reward in won:
+		# Wins from before this was remembered count as a guest's.
+		var winners: Array = file.get_value("winners", reward, [""])
+		if winners.has(uid) or (takes_guest and winners.has("")):
+			result.append(reward)
+	return result
 
 ## A mission opens when the one before it is won.
 static func is_mission_open(id: String) -> bool:

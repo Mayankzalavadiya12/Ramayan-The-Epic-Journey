@@ -8,7 +8,7 @@ const FOLDER := "res://assets/textures/ui/icon_%s.png"
 
 func setup(chapter: ChapterData, unlocked: bool) -> void:
 	var playable := chapter.is_playable()
-	$Number.text = tr("Chapter %d") % chapter.number
+	$Number.text = tr("Chapter %d") % GameManager.shown_number(chapter.number)
 	$Title.text = chapter.title
 	var done := 0
 	for mission in chapter.missions:
@@ -17,7 +17,7 @@ func setup(chapter: ChapterData, unlocked: bool) -> void:
 	if not playable:
 		$Status.text = "Being built"
 	elif not unlocked:
-		$Status.text = tr("Finish Chapter %d first") % (chapter.number - 1)
+		$Status.text = tr("Finish Chapter %d first") % (GameManager.shown_number(chapter.number) - 1)
 	else:
 		$Status.text = tr("%d of %d missions") % [done, chapter.missions.size()]
 	disabled = not (playable and unlocked)

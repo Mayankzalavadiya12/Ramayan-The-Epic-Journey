@@ -29,7 +29,7 @@ func _ready() -> void:
 	Engine.time_scale = 6.0
 	Engine.physics_ticks_per_second = 240
 	root.get_node("EventBus").hint.connect(func(text: String) -> void: print("        hint: " + text))
-	check(game.chapters.size() == 8, "8 chapters load")
+	check(game.chapters.size() == 12, "12 chapters load")
 	tree.change_scene_to_file("res://scenes/main_menu/main_menu.tscn")
 	await wait(0.5)
 	check(tree.current_scene.name == "MainMenu", "main menu opens")
@@ -42,7 +42,7 @@ func _ready() -> void:
 		await until(func() -> bool: return not root.get_node("SceneLoader").busy, 20)
 		await wait(3.0)
 		# A chapter opens only after the ones before it are complete.
-		for before in range(1, number):
+		for before in game.STORY.slice(0, game.STORY.find(number)):
 			for mission in game.chapter(before).missions:
 				saves.complete_mission(mission.id)
 		game.start_chapter(number)
@@ -52,13 +52,23 @@ func _ready() -> void:
 		print("RESULT: %s" % ("ALL PASSED" if failures == 0 else "%d FAILED" % failures))
 		tree.quit(failures)
 		return
+	check(not game.is_chapter_open(1) and not game.is_chapter_open(10) and not game.is_chapter_open(12), "a new player starts with the Bal Kand only")
+	for number in [9, 10, 11, 12]:
+		if number > 9:
+			game.start_chapter(number)
+		for data in game.chapter(number).missions:
+			await play(data.id)
+		await until(func() -> bool: return missions.mission == null, 10)
+	check(game.is_chapter_open(1), "the story goes on after the Bal Kand")
+	game.start_chapter(1)
+	await until(func() -> bool: return missions.mission != null and missions.mission.id == "ch1_m01", 20)
 	for id in ["ch1_m01", "ch1_m02", "ch1_m03", "ch1_m04", "ch1_m05", "ch1_m06"]:
 		await play(id)
 	await until(func() -> bool: return missions.mission == null, 10)
 	check(saves.unlocked_chapters().has(2), "chapter 2 unlocks")
 	# Saving and loading in the middle.
 	saves.data = {}
-	check(saves.load_game() and saves.data["completed_missions"].size() == 6, "progress is saved and loads again")
+	check(saves.load_game() and saves.data["completed_missions"].size() == 29, "progress is saved and loads again")
 	game.start_chapter(2)
 	await until(func() -> bool: return missions.mission != null and missions.mission.id == "ch2_m01", 20)
 	for id in ["ch2_m01", "ch2_m02", "ch2_m03", "ch2_m04", "ch2_m05", "ch2_m06"]:
@@ -151,6 +161,10 @@ func step(delta: float) -> void:
 			_press = 0.15
 			dialogue.advance()
 		return
+	var guide := tree.current_scene.get_node_or_null("MissionGuide")
+	if guide:
+		guide.close()
+		return
 	if game.state == 3:
 		tree.current_scene.cinematics._next = true
 		return
@@ -159,6 +173,11 @@ func step(delta: float) -> void:
 		return
 	for guard: Node in tree.current_scene.find_children("Watchman*", "Node3D", true, false):
 		guard.set_physics_process(false) # The guards are checked on their own.
+	# The autopilot cannot dodge, and a fallen guest starts the chapter again.
+	# The story is what is checked here; defeats have their own test.
+	if player.health.value < player.health.maximum * 0.35 and not player.health.is_dead():
+		print("        hint: autopilot healed (it would have fallen)")
+		player.health.heal(player.health.maximum)
 	var goals: Array = tree.current_scene.goals()
 	if goals.is_empty():
 		player.touch_move = Vector2.ZERO
@@ -169,6 +188,10 @@ func step(delta: float) -> void:
 		if other.distance_to(player.global_position) < goal.distance_to(player.global_position):
 			goal = other
 	var kind: int = missions.objective().kind
+	# In the astra lessons the right arrow is chosen first.
+	for node: Node in tree.get_nodes_in_group("astra_challenge"):
+		if node.running and player.bow.arrow().id != node.arrow_id:
+			player.bow.next_arrow()
 	var rig: Node3D = player.camera_rig
 	var to := goal - player.global_position
 	var flat := Vector2(to.x, to.z).length()
@@ -181,10 +204,13 @@ func step(delta: float) -> void:
 		else:
 			Input.action_release("shoot")
 		return
-	if kind in [1, 4, 5] and not player.melee and missions.mission.id != "ch8_m04": # defeat, hit, light (lamps are lit by walking up)
+	if kind in [1, 4, 5] and not player.melee and not (kind == 5 and missions.mission.id in ["ch8_m04", "ch10_m04", "ch11_m03", "ch12_m03"]): # defeat, hit, light (lamps are lit by walking up)
 		var aim := goal - Vector3.UP * (0.85 if kind == 1 else (0.75 if kind == 4 else 0.9))
 		if kind == 4 and not tree.get_nodes_in_group("deer").is_empty():
 			aim.y -= 0.4 # a deer is lower than a practice target
+		for spot: Node3D in tree.get_nodes_in_group("astra_target"):
+			if not spot.done and spot.is_visible_in_tree() and (spot.global_position + Vector3.UP * 2.2).distance_to(goal) < 0.1:
+				aim = spot.global_position
 		for spot: Node3D in tree.get_nodes_in_group("arrow_goal"): # Vali, not Sugriva
 			if spot.is_visible_in_tree():
 				aim = spot.global_position + Vector3.UP * 1.2
@@ -211,8 +237,15 @@ func step(delta: float) -> void:
 				_press = 1.0
 				player.dodge(-player.camera_rig.flat_forward())
 		# Step aside now and then, in case something blocks the shot.
-		elif missions.objective().target_id != &"sala_trees" and fmod(Time.get_ticks_msec() * 0.001, 6.0) < 1.6:
+		elif missions.objective().target_id != &"sala_trees" and not missions.mission.id in ["ch9_m06", "ch9_m07", "ch9_m08"] and fmod(Time.get_ticks_msec() * 0.001, 6.0) < 1.6:
 			player.touch_move = Vector2(0.8, -0.3)
+		# A target already struck can stand in the way: step aside.
+		var ray := PhysicsRayQueryParameters3D.create(from, aim, 1)
+		var block: Dictionary = player.get_world_3d().direct_space_state.intersect_ray(ray)
+		if block and block.collider is ArcheryTarget and block.collider.done:
+			player.touch_move = Vector2(-1, 0)
+			Input.action_release("shoot")
+			return
 		_hold += delta
 		if _hold < 1.0:
 			Input.action_press("shoot")

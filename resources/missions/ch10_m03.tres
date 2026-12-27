@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_bvddr"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_sbmbh"]
+
+[sub_resource type="Resource" id="Resource_v6nuo"]
+script = ExtResource("1_bvddr")
+text = "Speak with Sage Vishwamitra"
+kind = 3
+target_id = &"vishwamitra_weapons"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_f3rge"]
+script = ExtResource("1_bvddr")
+text = "Walk to Siddhashrama"
+target_id = &"siddhashrama"
+after = PackedStringArray("Vishwamitra|This is Siddhashrama. For six days and nights I will sit in silence. The fire is in your care.|ch10_m03_step2_1")
+
+[resource]
+script = ExtResource("2_sbmbh")
+id = "ch10_m03"
+title = "The divine weapons"
+chapter = 10
+summary = "The sage teaches Rama the weapons of the gods."
+objectives = Array[ExtResource("1_bvddr")]([SubResource("Resource_v6nuo"), SubResource("Resource_f3rge")])
+intro = PackedStringArray()

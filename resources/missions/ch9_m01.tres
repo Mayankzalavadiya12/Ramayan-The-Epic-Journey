@@ -1,0 +1,133 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_j1kj6"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_vit5t"]
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="3_s2ul5"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="4_783ai"]
+
+[sub_resource type="Resource" id="Resource_4pe3p"]
+script = ExtResource("2_vit5t")
+from = Vector3(0.5, 3.1, -36)
+to = Vector3(0.7, 3.05, -36.6)
+look_from = Vector3(1.4, 2.75, -40)
+look_to = Vector3(1.4, 2.75, -40)
+fov = 40.0
+duration = 6.0
+speaker = "Narrator"
+text = "On the bank of the Sarayu stood Ayodhya. King Dasharatha ruled it justly, but he had no son."
+voice = "ch9_m01_film_1"
+sound = "conch"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_uixlj"]
+script = ExtResource("2_vit5t")
+from = Vector3(0, 3.9, -33)
+to = Vector3(0, 3.6, -33.6)
+look_from = Vector3(0, 2.4, -39)
+look_to = Vector3(0, 2.4, -39)
+fov = 46.0
+duration = 6.0
+speaker = "Narrator"
+text = "He had three queens, Kausalya, Kaikeyi and Sumitra, and one sorrow that grew with every year."
+voice = "ch9_m01_film_2"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_l82dp"]
+script = ExtResource("2_vit5t")
+from = Vector3(0.5, 3.1, -36)
+to = Vector3(0.7, 3.05, -36.6)
+look_from = Vector3(1.4, 2.75, -40)
+look_to = Vector3(1.4, 2.75, -40)
+duration = 6.0
+speaker = "King Dasharatha"
+text = "Guru Vasishtha, who will guard my people when I am gone? I have no son."
+voice = "ch9_m01_film_3"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_xsey6"]
+script = ExtResource("2_vit5t")
+from = Vector3(-0.5, 3.1, -36)
+to = Vector3(-0.7, 3.05, -36.6)
+look_from = Vector3(-1.4, 2.75, -40)
+look_to = Vector3(-1.4, 2.75, -40)
+fov = 36.0
+duration = 6.0
+speaker = "Vasishtha"
+text = "Perform the sacred yagna for sons, O king. Let the sage Rishyashringa lead it."
+voice = "ch9_m01_film_4"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_ychm1"]
+script = ExtResource("2_vit5t")
+from = Vector3(8, 4, -30)
+to = Vector3(5, 3.5, -32)
+look_from = Vector3(0, 2, -37)
+look_to = Vector3(0, 3, -37)
+duration = 6.0
+speaker = "Narrator"
+text = "From the sacred fire rose a shining being, holding a golden bowl of payasam, a gift of the gods."
+voice = "ch9_m01_film_5"
+sound = "bell"
+cues = PackedStringArray("burst 0,2,-37")
+
+[sub_resource type="Resource" id="Resource_htp80"]
+script = ExtResource("2_vit5t")
+from = Vector3(1.3, 3.25, -34)
+to = Vector3(0.8, 3.15, -34.7)
+look_from = Vector3(0, 2.4, -37.7)
+look_to = Vector3(0, 2.3, -37.6)
+fov = 46.0
+duration = 6.0
+speaker = "Narrator"
+text = "In the month of Chaitra, on the ninth day, Queen Kausalya gave birth to a son. He was named Rama."
+voice = "ch9_m01_film_6"
+sound = "conch"
+cues = PackedStringArray("hide Altar", "show Nursery", "move Kausalya 0.0,1.34,-38.25", "burst 0,2.9,-37.6")
+
+[sub_resource type="Resource" id="Resource_a0pb2"]
+script = ExtResource("2_vit5t")
+from = Vector3(0, 4.3, -32.6)
+to = Vector3(0, 4, -33)
+look_from = Vector3(0, 2, -38)
+look_to = Vector3(0, 2, -38)
+fov = 44.0
+duration = 6.0
+speaker = "Narrator"
+text = "Kaikeyi gave birth to Bharata, and Sumitra to the twins, Lakshmana and Shatrughna."
+voice = "ch9_m01_film_7"
+sound = "bell"
+cues = PackedStringArray("burst -1.8,2.6,-37.3", "burst 1.8,2.6,-37.3")
+
+[sub_resource type="Resource" id="Resource_3kiub"]
+script = ExtResource("2_vit5t")
+from = Vector3(4.5, 4.6, -30)
+to = Vector3(6.5, 5.6, -27)
+look_from = Vector3(0, 2.2, -38)
+look_to = Vector3(0, 2.4, -38)
+duration = 6.0
+speaker = "Narrator"
+text = "Conches sounded and lamps were lit. All Ayodhya rejoiced, for its princes had come."
+voice = "ch9_m01_film_8"
+sound = "conch"
+cues = PackedStringArray("burst 0,6,-38", "burst -3,5,-37", "burst 3,5,-37")
+
+[sub_resource type="Resource" id="Resource_4g5wv"]
+script = ExtResource("1_j1kj6")
+shots = Array[ExtResource("2_vit5t")]([SubResource("Resource_4pe3p"), SubResource("Resource_uixlj"), SubResource("Resource_l82dp"), SubResource("Resource_xsey6"), SubResource("Resource_ychm1"), SubResource("Resource_htp80"), SubResource("Resource_a0pb2"), SubResource("Resource_3kiub")])
+
+[sub_resource type="Resource" id="Resource_jljxg"]
+script = ExtResource("3_s2ul5")
+text = "The birth of Rama"
+kind = 6
+after = PackedStringArray()
+
+[resource]
+script = ExtResource("4_783ai")
+id = "ch9_m01"
+title = "The sacred yagna"
+chapter = 9
+summary = "Story scene."
+objectives = Array[ExtResource("3_s2ul5")]([SubResource("Resource_jljxg")])
+intro = PackedStringArray()
+cinematic = SubResource("Resource_4g5wv")
+quiet = true

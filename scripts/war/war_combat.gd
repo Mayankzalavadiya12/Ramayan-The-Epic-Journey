@@ -188,6 +188,8 @@ func _blast(at: Vector3, color: Color) -> void:
 	var radius := 9.0
 	WarFx.explosion(level, at, color, radius)
 	level.player.camera_rig.shake(1.0)
+	for swarm: BattleSwarm in get_tree().get_nodes_in_group("swarm"):
+		swarm.blast(at, 13.0, 300.0, 18.0)
 	for enemy: Node3D in get_tree().get_nodes_in_group("enemy"):
 		if enemy is Enemy and Vector2(enemy.global_position.x - at.x, enemy.global_position.z - at.z).length() < radius:
 			if enemy == level.boss:

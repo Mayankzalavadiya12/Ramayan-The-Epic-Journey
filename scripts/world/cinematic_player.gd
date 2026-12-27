@@ -12,6 +12,7 @@ var _stage: StoryStage
 var _skip_button: Button
 var _shade: ColorRect
 var _cues: FilmCues
+var _playing := false
 
 func _ready() -> void:
 	layer = 20
@@ -48,11 +49,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	if visible and (event.is_action_pressed("jump") or event.is_action_pressed("interact")):
 		_next = true
 		get_viewport().set_input_as_handled()
-	elif visible and event is InputEventScreenTouch and event.pressed:
-		_next = true
 
 ## With cut, the film starts at once behind the loading screen.
 func play(data: CinematicData, cut := false) -> void:
+	# Two films must never run over each other: the second waits its turn.
+	while _playing:
+		await get_tree().process_frame
+	_playing = true
 	_skip = false
 	GameManager.state = GameManager.State.CINEMATIC
 	EventBus.cinematic_started.emit()
@@ -62,7 +65,8 @@ func play(data: CinematicData, cut := false) -> void:
 	visible = true
 	for bar in _bars:
 		bar.custom_minimum_size.y = get_viewport().get_visible_rect().size.y * 0.11
-	_bars[1].custom_minimum_size.y *= 1.6
+	# The lower bar is always tall enough for two lines of subtitles.
+	_bars[1].custom_minimum_size.y = maxf(_bars[1].custom_minimum_size.y * 1.6, 180.0)
 	_bars[1].offset_top = -_bars[1].custom_minimum_size.y
 	_bars[0].offset_bottom = _bars[0].custom_minimum_size.y
 	_camera.make_current()
@@ -85,6 +89,7 @@ func play(data: CinematicData, cut := false) -> void:
 	_show_party(true)
 	GameManager.player.camera_rig.camera.make_current()
 	GameManager.state = GameManager.State.PLAYING
+	_playing = false
 	EventBus.cinematic_finished.emit()
 	SceneLoader.fade_in(0.6)
 
@@ -100,7 +105,7 @@ func _play_shot(shot: CinematicShot) -> void:
 	_subtitle.open(shot.speaker, shot.voice, shot.text)
 	var time := 0.0
 	var from := _shade.color
-	while time < length and not _skip and not (_next and time > 0.6):
+	while (time < length or (VoiceManager.is_speaking() and time < length + 3.0)) and not _skip and not (_next and time > 0.6):
 		_show(shot, time / length)
 		_cues.update(time / length, length)
 		_shade.color = from.lerp(shot.shade, minf(time / 0.7, 1.0))
@@ -112,7 +117,15 @@ func _play_shot(shot: CinematicShot) -> void:
 func _show(shot: CinematicShot, t: float) -> void:
 	var origin := shot.from.lerp(shot.to, smoothstep(0.0, 1.0, t))
 	var look := shot.look_from.lerp(shot.look_to, smoothstep(0.0, 1.0, t))
-	_camera.fov = shot.fov
+	# Shots are framed for a wide screen. On a squarer one (a tablet) keep the
+	# same width of picture, so that nobody is cut off at the sides.
+	var screen := get_viewport().get_visible_rect().size
+	if screen.x / screen.y < 16.0 / 9.0:
+		_camera.keep_aspect = Camera3D.KEEP_WIDTH
+		_camera.fov = rad_to_deg(2.0 * atan(tan(deg_to_rad(shot.fov) * 0.5) * 16.0 / 9.0))
+	else:
+		_camera.keep_aspect = Camera3D.KEEP_HEIGHT
+		_camera.fov = shot.fov
 	_camera.look_at_from_position(origin, look)
 
 ## Actors play the scene, so the real player and companions are hidden.

@@ -25,6 +25,14 @@ var _burn := 0.0
 var _burn_tick := 0.0
 var _charge_direction := Vector3.ZERO
 var _charge_wait := 7.0
+var _shove := 0.0
+var _soak := 0.0
+var _told := false
+var _dodge_wait := 1.5
+var _sidestep := 0.0
+var _sidestep_way := Vector3.ZERO
+## Grows when a war-hardened foe is badly hurt.
+var _haste := 1.0
 
 @onready var model: HumanoidModel = $Model
 @onready var health: HealthComponent = $Health
@@ -49,6 +57,8 @@ func _ready() -> void:
 	_home = global_position
 	_patrol_goal = _home
 	_cooldown = randf_range(0.4, 1.6)
+	if data.guard >= 0.5:
+		_make_shield()
 	if data.boss:
 		EventBus.boss_engaged.emit(data.display_name, health)
 	if alert:
@@ -59,12 +69,17 @@ func actor_name() -> String:
 
 func _physics_process(delta: float) -> void:
 	_timer -= delta
-	_cooldown -= delta
+	_cooldown -= delta * (0.35 if _soak > 0.0 else 1.0)
+	_soak -= delta
+	_shove -= delta
 	velocity.y = -1.0 if is_on_floor() else velocity.y - GRAVITY * delta
 	_update_burn(delta)
 	var player := GameManager.player
 	var ready := is_instance_valid(player) and GameManager.state == GameManager.State.PLAYING
 	var foe: CharacterBody3D = _pick_target(player) if is_instance_valid(player) else null
+	if _shove > 0.0:
+		move_and_slide()
+		return
 	match state:
 		State.PATROL: _patrol(delta, foe if ready else null)
 		State.CHASE: _chase(delta, foe if ready else null)
@@ -74,6 +89,11 @@ func _physics_process(delta: float) -> void:
 			_slow(delta)
 			if state == State.HURT and _timer <= 0.0:
 				state = State.CHASE
+	if data.dodge > 0.0 and ready:
+		_evade(delta, player)
+	if _soak > 0.0:
+		velocity.x *= 0.55
+		velocity.z *= 0.55
 	move_and_slide()
 	model.set_move(Vector2(velocity.x, velocity.z).length() / data.scale)
 	if global_position.y < -20.0:
@@ -151,16 +171,21 @@ func _chase(delta: float, player: CharacterBody3D) -> void:
 			model.turn_to(to, 8.0 * delta)
 			_try_attack()
 	elif distance > data.attack_range:
+		var goal := player.global_position
+		if data.flank and distance > 4.5:
+			# Each takes his own side of the man.
+			var side := 1.0 if get_instance_id() % 2 == 0 else -1.0
+			goal += to.cross(Vector3.UP).normalized() * side * minf(distance * 0.6, 7.0)
 		# Only a few attack at once. The others wait a little outside.
 		var crowd := 0
 		for other: Node3D in get_tree().get_nodes_in_group("enemy"):
 			if other != self and other.global_position.distance_to(player.global_position) < 2.6:
 				crowd += 1
-		if crowd >= 3 and distance < 5.0:
+		if crowd >= data.pack and distance < 5.0:
 			_slow(delta)
 			model.turn_to(to, 6.0 * delta)
 		else:
-			_move(player.global_position, data.run_speed, delta)
+			_move(goal, data.run_speed * _haste, delta)
 	else:
 		_slow(delta)
 		model.turn_to(to, 9.0 * delta)
@@ -171,7 +196,7 @@ func _try_attack() -> void:
 		return
 	state = State.ATTACK
 	_struck = false
-	_cooldown = data.attack_cooldown * randf_range(0.85, 1.25)
+	_cooldown = data.attack_cooldown / _haste * randf_range(0.85, 1.25)
 	if data.ranged:
 		_timer = 1.1
 		model.start_aim()
@@ -247,7 +272,16 @@ func take_hit(amount: float, position_hit: Vector3, source: Node = null, arrow_u
 		return
 	var critical := position_hit.y - global_position.y > HEAD_HEIGHT * data.scale
 	var total := amount * (2.0 if critical else 1.0)
+	total = _allowed(total, arrow_used)
+	if _guards(total, critical, position_hit, source, arrow_used):
+		total *= 0.12
+		AudioManager.play_at("clash", global_position, -4.0, randf_range(0.9, 1.15))
+		WarFx.burst(get_parent(), position_hit, Color(1.0, 0.85, 0.4), 8, 0.06, 4.0)
+		EventBus.hint.emit("Blocked! Strike the head, go round him, or use an astra.")
 	health.take(total)
+	# Badly hurt, a hardened warrior fights all the harder.
+	if _haste == 1.0 and data.guard > 0.0 and health.value < health.maximum * 0.35:
+		_haste = 1.3
 	if source is Player:
 		EventBus.damage_dealt.emit(position_hit, total, critical)
 	model.flash()
@@ -267,6 +301,88 @@ func take_hit(amount: float, position_hit: Vector3, source: Node = null, arrow_u
 			model.bow.pull = 0.0
 		model.action(&"Hit_Chest", 1.0)
 
+## A raised shield stops what comes from the front. It cannot stop a head shot,
+## a heavy blow or an astra, nor help while he is attacking or reeling.
+func _guards(amount: float, critical: bool, at: Vector3, source: Node, used: ArrowData) -> bool:
+	if data.guard <= 0.0 or critical or amount >= 90.0 or not source is Player:
+		return false
+	if state == State.ATTACK or state == State.HURT or (used and used.id != &"normal"):
+		return false
+	var toward := ((source as Node3D).global_position - global_position) * Vector3(1, 0, 1)
+	if model.global_basis.z.normalized().dot(toward.normalized()) < 0.35:
+		return false
+	return randf() < data.guard
+
+## Sees the bow drawn at him and springs aside.
+func _evade(delta: float, player: Player) -> void:
+	_dodge_wait -= delta
+	if _sidestep > 0.0:
+		_sidestep -= delta
+		velocity.x = _sidestep_way.x * 7.5
+		velocity.z = _sidestep_way.z * 7.5
+		return
+	if _dodge_wait > 0.0 or not player.bow.drawing or state not in [State.CHASE, State.PATROL]:
+		return
+	var camera := get_viewport().get_camera_3d()
+	if camera == null:
+		return
+	var to := global_position + Vector3.UP * data.scale - camera.global_position
+	if (-camera.global_basis.z).angle_to(to) > 0.1:
+		return
+	_dodge_wait = randf_range(2.2, 3.5)
+	if randf() > data.dodge:
+		return
+	_sidestep = 0.28
+	_sidestep_way = (to * Vector3(1, 0, 1)).normalized().cross(Vector3.UP) * (1.0 if randf() < 0.5 else -1.0)
+
+func _make_shield() -> void:
+	var disc := CylinderMesh.new()
+	disc.top_radius = 0.42
+	disc.bottom_radius = 0.42
+	disc.height = 0.07
+	var bronze := StandardMaterial3D.new()
+	bronze.albedo_color = Color(0.5, 0.33, 0.12)
+	bronze.metallic = 0.7
+	bronze.roughness = 0.45
+	disc.material = bronze
+	var shield := MeshInstance3D.new()
+	shield.mesh = disc
+	shield.position = Vector3(0.18, 1.05, 0.42) * data.scale
+	shield.rotation.x = PI / 2.0
+	model.add_child(shield)
+
+## What of this damage gets through. A foe with a `finisher` holds out until
+## that arrow arrives, and says so.
+func _allowed(amount: float, used: ArrowData) -> float:
+	if data.finisher == &"" or GameManager.in_war() or (used and used.id == data.finisher):
+		return amount
+	var least := health.maximum * data.finisher_below
+	if health.value - amount > least:
+		return amount
+	if not _told:
+		_told = true
+		Astra.call_for(self)
+	return maxf(health.value - least, 0.0)
+
+## Thrown by wind or an astra, and unable to act for a moment.
+func shove(push: Vector3, seconds: float) -> void:
+	if state == State.FALLEN:
+		return
+	var weight := 0.3 if data.boss else 1.0
+	velocity = push * weight
+	_shove = seconds * weight
+	if data.ranged:
+		model.stop_aim()
+		model.bow.pull = 0.0
+	state = State.HURT
+	_timer = seconds * weight
+
+## Drenched: moves and attacks slowly.
+func soak(seconds: float) -> void:
+	_soak = seconds
+	_burn = 0.0
+	flames.visible = false
+
 func _update_burn(delta: float) -> void:
 	if _burn <= 0.0:
 		return
@@ -275,6 +391,7 @@ func _update_burn(delta: float) -> void:
 	if _burn_tick <= 0.0:
 		_burn_tick = 0.5
 		var amount: float = flames.get_meta("damage", 5.0) * 0.5
+		amount = _allowed(amount, null)
 		health.take(amount)
 		EventBus.damage_dealt.emit(global_position + Vector3.UP * 1.6 * data.scale, amount, false)
 	if _burn <= 0.0:

@@ -15,7 +15,8 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	var goal := MissionManager.objective()
 	var player := GameManager.player
-	if _burning or goal == null or goal.target_id != target_id or not is_instance_valid(player) or not GameManager.can_play():
+	if _burning or goal == null or goal.target_id != target_id or not is_instance_valid(player) or not GameManager.can_play() \
+			or MissionManager.is_switching():
 		return
 	var to := (player.global_position - global_position) * Vector3(1, 0, 1)
 	if to.length() > radius:

@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_dgwb7"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_k0brv"]
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="3_osmli"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="4_m0vwh"]
+
+[sub_resource type="Resource" id="Resource_g84of"]
+script = ExtResource("2_k0brv")
+from = Vector3(16, 8, -36)
+to = Vector3(12, 7, -44)
+look_from = Vector3(0, 6, -66)
+look_to = Vector3(0, 8, -70)
+duration = 6.0
+speaker = "Narrator"
+text = "On the last night, the sky grew dark. Maricha and Subahu came to pour filth on the holy fire."
+voice = "ch10_m05_film_1"
+shade = Color(0.02, 0.04, 0.14, 0.45)
+sound = "thunder"
+cues = PackedStringArray("move MarichaFilm 0,9,-90 0,7,-74")
+
+[sub_resource type="Resource" id="Resource_7i2x4"]
+script = ExtResource("2_k0brv")
+from = Vector3(3, 2.6, -52)
+to = Vector3(2, 2.5, -54)
+look_from = Vector3(0, 2.2, -58)
+look_to = Vector3(0, 3, -66)
+fov = 42.0
+duration = 6.0
+speaker = "Rama"
+text = "See, Lakshmana. This arrow will not kill Maricha. It will carry him far beyond the sea."
+voice = "ch10_m05_film_2"
+shade = Color(0.02, 0.04, 0.14, 0.45)
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_pb8bu"]
+script = ExtResource("2_k0brv")
+from = Vector3(10, 6, -48)
+to = Vector3(8, 7, -52)
+look_from = Vector3(0, 7, -74)
+look_to = Vector3(0, 20, -130)
+duration = 6.0
+speaker = "Narrator"
+text = "The wind weapon struck Maricha and flung him a hundred yojanas away, into the ocean."
+voice = "ch10_m05_film_3"
+shade = Color(0.02, 0.04, 0.14, 0.45)
+sound = "boom"
+cues = PackedStringArray("burst 0,7,-74", "move MarichaFilm 0,7,-74 6,45,-150")
+
+[sub_resource type="Resource" id="Resource_3a0pa"]
+script = ExtResource("1_dgwb7")
+shots = Array[ExtResource("2_k0brv")]([SubResource("Resource_g84of"), SubResource("Resource_7i2x4"), SubResource("Resource_pb8bu")])
+
+[sub_resource type="Resource" id="Resource_vklcf"]
+script = ExtResource("3_osmli")
+text = "The sky grows dark"
+kind = 6
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_goter"]
+script = ExtResource("3_osmli")
+text = "Defeat Subahu"
+kind = 1
+target_id = &"subahu"
+after = PackedStringArray("Vishwamitra|The yagna is complete. King Janaka of Mithila holds a great sacrifice. Come, there is a bow you should see.|ch10_m05_step2_1")
+
+[resource]
+script = ExtResource("4_m0vwh")
+id = "ch10_m05"
+title = "Maricha and Subahu"
+chapter = 10
+summary = "The last night of the yagna."
+objectives = Array[ExtResource("3_osmli")]([SubResource("Resource_vklcf"), SubResource("Resource_goter")])
+intro = PackedStringArray()
+cinematic = SubResource("Resource_3a0pa")

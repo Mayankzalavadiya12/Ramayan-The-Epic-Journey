@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_yj3s0"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_7qmk4"]
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="3_2ql1l"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="4_fnl05"]
+
+[sub_resource type="Resource" id="Resource_176qr"]
+script = ExtResource("2_7qmk4")
+from = Vector3(56.8, 2.3, 23.2)
+to = Vector3(57.3, 2.2, 23.6)
+look_from = Vector3(60, 1.15, 25.5)
+look_to = Vector3(60, 1.15, 25.5)
+fov = 40.0
+duration = 6.0
+speaker = "Vasishtha"
+text = "Rama, the Agni arrow is born of fire. Call it with a calm mind, for it burns whatever it touches."
+voice = "ch9_m06_film_1"
+sound = "bell"
+cues = PackedStringArray("turn VasishthaAgni -90")
+
+[sub_resource type="Resource" id="Resource_i4633"]
+script = ExtResource("2_7qmk4")
+from = Vector3(55.5, 3.6, 29.5)
+to = Vector3(55, 3.8, 30)
+look_from = Vector3(66, 0.6, 25.8)
+look_to = Vector3(68, 0.5, 26.4)
+duration = 6.0
+speaker = "Vasishtha"
+text = "Watch me. Draw, hold your breath, and let the arrow carry the flame."
+voice = "ch9_m06_film_2"
+cues = PackedStringArray("turn VasishthaAgni 90", "shoot VasishthaAgni", "astra agni 60.6,1.5,25.6 70,1.0,27")
+
+[sub_resource type="Resource" id="Resource_tahgx"]
+script = ExtResource("1_yj3s0")
+shots = Array[ExtResource("2_7qmk4")]([SubResource("Resource_176qr"), SubResource("Resource_i4633")])
+
+[sub_resource type="Resource" id="Resource_1x0w7"]
+script = ExtResource("2_7qmk4")
+from = Vector3(58, 4.6, 9)
+to = Vector3(60, 4.2, 12)
+look_from = Vector3(75, 1.6, 20)
+look_to = Vector3(75, 1.6, 20)
+duration = 6.0
+speaker = "Vasishtha"
+text = "Splendid, Rama! All three sacred fires are alight, and not one arrow was wasted."
+voice = "ch9_m06_finale_1"
+sound = "conch"
+cues = PackedStringArray("turn VasishthaAgni -90")
+
+[sub_resource type="Resource" id="Resource_6g40a"]
+script = ExtResource("2_7qmk4")
+from = Vector3(56.8, 2.3, 23.4)
+to = Vector3(57.4, 2.2, 23.8)
+look_from = Vector3(60, 1.15, 25.5)
+look_to = Vector3(60, 1.15, 25.5)
+fov = 40.0
+duration = 6.0
+speaker = "Vasishtha"
+text = "Fire must never burn unchecked. Rishi Vamadeva will now teach you the arrow of the rain."
+voice = "ch9_m06_finale_2"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_l5fsu"]
+script = ExtResource("1_yj3s0")
+shots = Array[ExtResource("2_7qmk4")]([SubResource("Resource_1x0w7"), SubResource("Resource_6g40a")])
+
+[sub_resource type="Resource" id="Resource_ilh2h"]
+script = ExtResource("3_2ql1l")
+text = "Light the fire altars with the Agni arrow"
+kind = 4
+target_id = &"astra_agni"
+count = 3
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_khx8b"]
+script = ExtResource("3_2ql1l")
+text = "Vasishtha speaks"
+kind = 6
+after = PackedStringArray()
+
+[resource]
+script = ExtResource("4_fnl05")
+id = "ch9_m06"
+title = "The fire arrow"
+chapter = 9
+summary = "Learn the Agni arrow from Vasishtha."
+objectives = Array[ExtResource("3_2ql1l")]([SubResource("Resource_ilh2h"), SubResource("Resource_khx8b")])
+intro = PackedStringArray()
+cinematic = SubResource("Resource_tahgx")
+finale = SubResource("Resource_l5fsu")

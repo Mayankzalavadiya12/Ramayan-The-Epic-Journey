@@ -8,6 +8,11 @@
 [ext_resource type="Script" path="res://scripts/resources/arrow_data.gd" id="6"]
 [ext_resource type="Resource" path="res://resources/arrows/normal.tres" id="7"]
 [ext_resource type="Resource" path="res://resources/arrows/agni.tres" id="8"]
+[ext_resource type="Resource" path="res://resources/arrows/varuna.tres" id="astra_varuna"]
+[ext_resource type="Resource" path="res://resources/arrows/vayu.tres" id="astra_vayu"]
+[ext_resource type="Resource" path="res://resources/arrows/manava.tres" id="astra_manava"]
+[ext_resource type="Resource" path="res://resources/arrows/aindra.tres" id="astra_aindra"]
+[ext_resource type="Resource" path="res://resources/arrows/brahma.tres" id="astra_brahma"]
 [ext_resource type="Script" path="res://scripts/player/bow_controller.gd" id="9"]
 [ext_resource type="Script" path="res://scripts/player/interactor.gd" id="10"]
 
@@ -68,7 +73,7 @@ refill_delay = 1.5
 
 [node name="Bow" type="Node" parent="."]
 script = ExtResource("9")
-arrows = Array[ExtResource("6")]([ExtResource("7"), ExtResource("8")])
+arrows = Array[ExtResource("6")]([ExtResource("7"), ExtResource("8"), ExtResource("astra_varuna"), ExtResource("astra_vayu"), ExtResource("astra_manava"), ExtResource("astra_aindra"), ExtResource("astra_brahma")])
 
 [node name="Interactor" type="Area3D" parent="."]
 collision_layer = 0

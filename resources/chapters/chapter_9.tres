@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ChapterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="1_bmkbo"]
+[ext_resource type="Resource" path="res://resources/missions/ch9_m01.tres" id="2_bk3av"]
+[ext_resource type="Resource" path="res://resources/missions/ch9_m02.tres" id="3_gmfaa"]
+[ext_resource type="Resource" path="res://resources/missions/ch9_m03.tres" id="4_jq8df"]
+[ext_resource type="Resource" path="res://resources/missions/ch9_m06.tres" id="5_fyp6l"]
+[ext_resource type="Resource" path="res://resources/missions/ch9_m07.tres" id="6_2eevb"]
+[ext_resource type="Resource" path="res://resources/missions/ch9_m08.tres" id="7_11mm4"]
+[ext_resource type="Resource" path="res://resources/missions/ch9_m04.tres" id="8_vjwdk"]
+[ext_resource type="Resource" path="res://resources/missions/ch9_m05.tres" id="9_gexde"]
+[ext_resource type="Script" path="res://scripts/resources/chapter_data.gd" id="10_ey8vl"]
+
+[resource]
+script = ExtResource("10_ey8vl")
+number = 9
+title = "Birth of Rama"
+place = "Ayodhya"
+summary = "Four princes are born and grow up in Ayodhya."
+accent = Color(0.8784314, 0.64705884, 0.14901961, 1)
+level_scene = "res://scenes/levels/chapter_9_ayodhya.tscn"
+missions = Array[ExtResource("1_bmkbo")]([ExtResource("2_bk3av"), ExtResource("3_gmfaa"), ExtResource("4_jq8df"), ExtResource("5_fyp6l"), ExtResource("6_2eevb"), ExtResource("7_11mm4"), ExtResource("8_vjwdk"), ExtResource("9_gexde")])

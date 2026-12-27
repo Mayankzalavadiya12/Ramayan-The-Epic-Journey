@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ArrowData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/arrow_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"aindra"
+display_name = "Aindra arrow"
+ability = &""
+min_damage = 60.0
+max_damage = 100.0
+energy = 35.0
+burn_damage = 0.0
+color = Color(0.7, 0.8, 1, 1)
+fire = false
+cooldown = 10.0
+unlock_after = "ch2_m06"

@@ -6,9 +6,20 @@ const TOUCH_HEIGHT := 80.0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_add_diamond()
 	get_tree().node_added.connect(func(node: Node) -> void:
 		if node is BaseButton:
 			_dress(node))
+
+## The diamond is a character (U+E000) that every font of the game borrows.
+func _add_diamond() -> void:
+	var diamond: Font = load("res://assets/fonts/Diamond.ttf")
+	for path: String in ["Mukta-Regular", "Mukta-SemiBold", "YatraOne-Regular"]:
+		var font: FontFile = load("res://assets/fonts/%s.ttf" % path)
+		if not font.fallbacks.has(diamond):
+			var fallbacks := font.fallbacks.duplicate()
+			fallbacks.append(diamond)
+			font.fallbacks = fallbacks
 
 func _dress(button: BaseButton) -> void:
 	if button.has_meta("dressed"):

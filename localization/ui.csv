@@ -137,32 +137,22 @@ Defeat Viradha,विराध को हराएँ
 Meet the sage Agastya,ऋषि अगस्त्य से मिलें
 Light the four lamps with the Agni arrow,अग्नि बाण से चारों दीप जलाएँ
 "Story: based on the Valmiki Ramayana
-
 Title picture: supplied by the project owner
 Game, costumes, buildings, music and sounds: made for this project
-
 Voices: made with Kokoro (Apache License 2.0)
-
 Bodies, faces, skin and hair: MakeHuman / MPFB community (CC0)
 Plants, rocks, bark, ground and stone scans: Poly Haven (CC0)
-
 Movement animations: Universal Animation Library by Quaternius (CC0)
 Bow and namaste animations: made for this project
-
 Fonts: Yatra One and Mukta (SIL Open Font License)
 Engine: Godot Engine (MIT License)","कथा: वाल्मीकि रामायण पर आधारित
-
 मुख्य पृष्ठ का चित्र: परियोजना के स्वामी द्वारा दिया गया
 खेल, वेशभूषा, भवन, संगीत और ध्वनियाँ: इसी परियोजना के लिए बनाई गईं
-
 आवाज़ें: Kokoro से बनाई गईं (Apache License 2.0)
-
 शरीर, चेहरे, त्वचा और बाल: MakeHuman / MPFB समुदाय (CC0)
 पेड़-पौधे, चट्टानें, छाल, ज़मीन और पत्थर: Poly Haven (CC0)
-
 चलने-फिरने के एनिमेशन: Universal Animation Library, Quaternius (CC0)
 धनुष और नमस्ते के एनिमेशन: इसी परियोजना के लिए
-
 फ़ॉन्ट: Yatra One और Mukta (SIL Open Font License)
 इंजन: Godot Engine (MIT License)"
 रामायण,वाल्मीकि कृत
@@ -410,3 +400,175 @@ City of lamps,दीपों की नगरी
 Light the lamps along the royal road,राजमार्ग के दीप जलाओ
 The coronation,राज्याभिषेक
 Speak with Hanuman,हनुमान से बात करो
+Sign in,साइन इन
+Your account,आपका खाता
+Sign in to keep your story and your diamonds. You can also keep playing as a guest.,अपनी कहानी और हीरे सुरक्षित रखने के लिए साइन इन करें। आप मेहमान के रूप में भी खेल सकते हैं।
+Please wait...,कृपया प्रतीक्षा करें...
+Continue with Google,Google से जारी रखें
+Google sign-in works in the Android app once it is set up.,Google साइन-इन सेट होने के बाद Android ऐप में काम करेगा।
+Sign-in failed. Please try again.,साइन इन नहीं हुआ। फिर से कोशिश करें।
+Connecting... diamonds need the internet.,जोड़ा जा रहा है... हीरों के लिए इंटरनेट चाहिए।
+Daily reward taken. Come back tomorrow.,आज का इनाम मिल गया। कल फिर आएँ।
+"Daily reward, day %d:  %d","दैनिक इनाम, दिन %d:  %d"
+Achievements: %d of %d chapters complete,उपलब्धियाँ: %d / %d अध्याय पूरे
+Each mission:  10.  Each chapter:  25.  Whole story:  100.  Revive after a fall:  20.,हर मिशन:  10.  हर अध्याय:  25.  पूरी कहानी:  100.  गिरने पर फिर उठना:  20.
+Sign out,साइन आउट
+Daily reward,दैनिक इनाम
+Revive,फिर उठे
+Whole story,पूरी कहानी
+No connection. Please try again.,इंटरनेट नहीं है। फिर से कोशिश करें।
+Revive here:  %d,यहीं फिर उठें:  %d
+Start mission again (free),मिशन फिर से शुरू करें (मुफ़्त)
+Not enough diamonds.,हीरे कम हैं।
+Birth of Rama,राम जन्म
+With Sage Vishwamitra,ऋषि विश्वामित्र के साथ
+Journey to Mithila,मिथिला की यात्रा
+Sita's Swayamvar,सीता स्वयंवर
+Vishwamitra,विश्वामित्र
+Shatrughna,शत्रुघ्न
+Tataka,ताटका
+Subahu,सुबाहु
+Vasishtha,वसिष्ठ
+The sacred yagna,पवित्र यज्ञ
+Four brothers,चार भाई
+Speak with Lakshmana,लक्ष्मण से बात करो
+Speak with Bharata,भरत से बात करो
+Speak with Shatrughna,शत्रुघ्न से बात करो
+Lessons of the guru,गुरु की शिक्षा
+Speak with Guru Vasishtha,गुरु वसिष्ठ से बात करो
+Service to the people,प्रजा की सेवा
+Return to the palace,महल लौटो
+Sage Vishwamitra arrives,ऋषि विश्वामित्र का आगमन
+The road to the forest,वन की ओर
+Speak with Sage Vishwamitra,ऋषि विश्वामित्र से बात करो
+Receive the sacred knowledge,पवित्र विद्या ग्रहण करो
+Cross the river,नदी पार करो
+Tataka's forest,ताटका वन
+Go deeper into the dark forest,घने वन के भीतर जाओ
+Defeat Tataka,ताटका का वध करो
+The divine weapons,दिव्य अस्त्र
+Walk to Siddhashrama,सिद्धाश्रम तक चलो
+Guarding the yagna,यज्ञ की रक्षा
+Light the lamps around the sacred fire,यज्ञ वेदी के चारों ओर दीप जलाओ
+Drive away the demons,राक्षसों को भगाओ
+Maricha and Subahu,मारीच और सुबाहु
+The sky grows dark,आकाश में अँधेरा छा रहा है
+Defeat Subahu,सुबाहु का वध करो
+Four princes are born and grow up in Ayodhya.,अयोध्या में चार राजकुमारों का जन्म और बचपन।
+Guard the sacred fire and face Tataka.,यज्ञ की रक्षा करो और ताटका का सामना करो।
+Citizen,नागरिक
+Palace guard,राजमहल का पहरेदार
+Hear of the Ganga and free Ahalya.,गंगा की कथा सुनो और अहल्या का उद्धार करो।
+Lift the bow of Shiva and win Sita's hand.,शिव धनुष उठाओ और सीता का वरण करो।
+The road to Mithila,मिथिला का मार्ग
+King Janaka,राजा जनक
+Ahalya,अहल्या
+Gautama,गौतम
+Old man,वृद्ध
+Urmila,उर्मिला
+Mandavi,माण्डवी
+Shrutakirti,श्रुतकीर्ति
+Mithila,मिथिला
+Walk to the bank of the Ganga,गंगा के तट तक चलो
+The coming of the Ganga,गंगा अवतरण
+Ask Sage Vishwamitra about the Ganga,ऋषि विश्वामित्र से गंगा की कथा पूछो
+Hear the story,कथा सुनो
+Gather flowers to worship the Ganga,गंगा पूजन के लिए फूल इकट्ठे करो
+The silent ashram,सूना आश्रम
+Go to the empty ashram,सूने आश्रम में जाओ
+Light the lamps of the ashram,आश्रम के दीप जलाओ
+Ahalya is freed,अहल्या उद्धार
+Enter the hermitage,कुटिया में प्रवेश करो
+Speak with Ahalya,माता अहल्या से बात करो
+Speak with Sage Gautama,ऋषि गौतम से बात करो
+The gates of Mithila,मिथिला का द्वार
+Walk to the gates of Mithila,मिथिला के द्वार तक चलो
+Speak with King Janaka,राजा जनक से बात करो
+The city of Mithila,मिथिला नगरी
+Speak with the old man,वृद्ध से बात करो
+Go to the royal court,राजसभा में जाओ
+Janaka's vow,जनक का प्रण
+Hear the king's vow,राजा का प्रण सुनो
+The sacrifice ground,यज्ञ भूमि
+Gather flowers for the bow,धनुष पूजन के लिए फूल इकट्ठे करो
+Light the lamps around the bow,धनुष के चारों ओर दीप जलाओ
+The bow of Shiva,शिव धनुष
+Step up to the bow,धनुष के पास जाओ
+Lift the bow,धनुष उठाओ
+The four weddings,चार विवाह
+Speak with King Dasharatha,राजा दशरथ से बात करो
+Gather flowers for the garlands,वरमाला के लिए फूल इकट्ठे करो
+The wedding,विवाह
+Start mission,मिशन शुरू करें
+"Meet your three brothers: Lakshmana, Bharata and Shatrughna.","अपने तीनों भाइयों से मिलें: लक्ष्मण, भरत और शत्रुघ्न।"
+Follow the golden marker to each of them.,सुनहरे निशान के पीछे हर एक के पास जाएँ।
+"Move with W A S D and look with the mouse. When you are close, press E to speak.",W A S D से चलें और माउस से देखें। पास पहुँचकर बात करने के लिए E दबाएँ।
+"Move with your left thumb and look with your right. When you are close, tap the talk button.",बाएँ अँगूठे से चलें और दाएँ से देखें। पास पहुँचकर बात वाला बटन दबाएँ।
+Go east to the training ground and speak with Guru Vasishtha.,पूर्व में अभ्यास मैदान जाएँ और गुरु वसिष्ठ से बात करें।
+Then hit the targets with 8 arrows.,फिर लक्ष्यों पर 8 बाण मारें।
+"Press E to speak. Hold the left mouse button to draw the bow, aim, and let go.","बात करने के लिए E दबाएँ। धनुष खींचने के लिए माउस का बायाँ बटन दबाए रखें, निशाना साधें और छोड़ें।"
+"Tap the talk button to speak. Hold the bow button to draw, drag to aim, and let go.","बात करने के लिए बटन दबाएँ। धनुष का बटन दबाए रखें, खिसकाकर निशाना साधें और छोड़ें।"
+Collect 3 flower baskets and 2 pots of Sarayu water.,फूलों की 3 टोकरियाँ और सरयू जल के 2 कलश एकत्र करें।
+Then return to the palace.,फिर महल लौटें।
+"Follow the golden marker. When you are close, press E to pick up.",सुनहरे निशान के पीछे चलें। पास पहुँचकर उठाने के लिए E दबाएँ।
+"Follow the golden marker. When you are close, tap the button to pick up.",सुनहरे निशान के पीछे चलें। पास पहुँचकर उठाने वाला बटन दबाएँ।
+The birth of Rama,राम जन्म
+The fire arrow,अग्नि अस्त्र
+Light the fire altars with the Agni arrow,आग्नेय बाण से यज्ञ-अग्नि जलाओ
+Vasishtha speaks,वसिष्ठ की बात सुनो
+The rain arrow,वरुण अस्त्र
+Put out the fires with the Varuna arrow,वारुण बाण से अग्नि बुझाओ
+Vamadeva speaks,वामदेव की बात सुनो
+The wind arrow,वायु अस्त्र
+Turn the wind wheels with the Vayu arrow,वायव्य बाण से पवन-चक्र घुमाओ
+Jabali speaks,जाबालि की बात सुनो
+"Change to the Agni arrow, then light the three fire altars.","आग्नेय बाण चुनें, फिर तीनों यज्ञ-अग्नि जलाएँ।"
+"Change to the Varuna arrow, then put out the three fires.","वारुण बाण चुनें, फिर तीनों अग्नि बुझाएँ।"
+"Change to the Vayu arrow, then turn the three wind wheels.","वायव्य बाण चुनें, फिर तीनों पवन-चक्र घुमाएँ।"
+One miss or one wrong arrow fails the mission.,"एक भी निशाना चूका या गलत बाण चला, तो मिशन विफल होगा।"
+"Press Q to change arrow. Hold the left mouse button to draw, aim at the glowing ring, and let go.","तीर बदलने के लिए Q दबाएँ। माउस का बायाँ बटन दबाकर धनुष खींचें, चमकते घेरे पर निशाना साधें और छोड़ें।"
+"Tap the arrow button to change arrow. Hold the bow button to draw, drag to aim at the glowing ring, and let go.","तीर बदलने के लिए तीर वाला बटन दबाएँ। धनुष का बटन दबाए रखें, खिसकाकर चमकते घेरे पर निशाना साधें और छोड़ें।"
+Stand behind the rope to shoot,बाण चलाने के लिए रस्सी के पीछे रहें
+Your arrow missed the target.,आपका बाण निशाने से चूक गया।
+That was the wrong arrow.,आपने गलत बाण चलाया।
+Mission failed,मिशन विफल
+Retry this mission:  %d,यही मिशन फिर खेलें:  %d
+Not enough diamonds. Claim the daily reward or finish missions to earn more. Buying diamonds is coming soon.,हीरे कम हैं। दैनिक इनाम लें या मिशन पूरे करके कमाएँ। हीरे खरीदने की सुविधा जल्द आएगी।
+Get diamonds,हीरे पाएँ
+Sign in with Google to retry from here,यहीं से खेलने के लिए Google से साइन इन करें
+Google sign-in works in the Android app.,Google साइन-इन Android ऐप में काम करता है।
+Restart chapter (free),अध्याय फिर शुरू करें (मुफ़्त)
+Varuna arrow,वारुण बाण
+Vayu arrow,वायव्य बाण
+Vamadeva,वामदेव
+Jabali,जाबालि
+Manava arrow,मानव अस्त्र
+Aindra arrow,ऐन्द्र अस्त्र
+This astra is gathering its power,यह अस्त्र अभी शक्ति जुटा रहा है
+Only the %s can end him,इसका अंत केवल %s से होगा
+New astra,नया अस्त्र
+Vanar Sena,वानर सेना
+Rakshasa Sena,राक्षस सेना
+Struck by you,आपके मारे
+"Blocked! Strike the head, go round him, or use an astra.","रोक लिया! सिर पर वार करें, घूमकर मारें, या अस्त्र चलाएँ।"
+Swift rakshasas are coming round your sides. Keep moving!,तेज़ राक्षस बगल से आ रहे हैं। चलते रहें!
+"Shield bearers! Strike the head, go round them, or use an astra.","ढाल वाले राक्षस! सिर पर वार करें, घूमकर मारें, या अस्त्र चलाएँ।"
+The wave is broken. Catch your breath: more are coming.,यह लहर टूट गई। साँस लें: और आ रहे हैं।
+The Vanar Sena is falling! Use your astras on the rakshasa ranks.,वानर सेना गिर रही है! राक्षस सेना पर अस्त्र चलाएँ।
+The Vanar Sena is broken,वानर सेना टूट गई
+%s is furious. His guards are coming!,%s क्रोधित है। उसके रक्षक आ रहे हैं!
+Continue from wave %d,लहर %d से जारी रखें
+Start from the first wave,पहली लहर से शुरू करें
+Chapter failed,अध्याय विफल
+You are playing as a guest.,आप अतिथि के रूप में खेल रहे हैं।
+The chapter starts again from the beginning. Sign in or create an account with Google to save your progress and earn diamonds.,अध्याय शुरू से फिर खेलना होगा। अपनी प्रगति सहेजने और हीरे पाने के लिए Google से साइन इन करें या खाता बनाएँ।
+Sign In,साइन इन करें
+Restart chapter,अध्याय फिर शुरू करें
+Sign in or create an account with Google to earn diamonds for your victories.,अपनी जीत पर हीरे पाने के लिए Google से साइन इन करें या खाता बनाएँ।
+The battle starts again from the first wave. Sign in or create an account with Google to earn diamonds and continue lost wars.,युद्ध पहली लहर से फिर शुरू होगा। हीरे पाने और हारा हुआ युद्ध जारी रखने के लिए Google से साइन इन करें या खाता बनाएँ।
+Continue from wave %d:  %d,लहर %d से जारी रखें:  %d
+Start from the first wave (free),पहली लहर से शुरू करें (मुफ़्त)
+Continuing from wave %d costs  %d.,लहर %d से जारी रखने के लिए  %d चाहिए।
+Guest: sign in to earn diamonds,अतिथि: हीरे पाने के लिए साइन इन करें
+Each war battle won:  10.  Continue a lost war:  20.,हर जीता युद्ध:  10।  हारा युद्ध जारी रखना:  20।
+Battle won,युद्ध में विजय

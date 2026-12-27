@@ -23,7 +23,12 @@ func _ready() -> void:
 	saves.backend.remove(99)
 	var phone: bool = game.is_touch()
 	print("== %s controls" % ("Touch" if phone else "Keyboard"))
-	game.new_game()
+	# These checks walk the streets of Chapter 1, which follows the Bal Kand.
+	saves.new_game()
+	for number in [9, 10, 11, 12]:
+		for mission in game.chapter(number).missions:
+			saves.complete_mission(mission.id)
+	game.start_chapter(1)
 	await watch_loading()
 	await ready_to_play()
 	if phone:

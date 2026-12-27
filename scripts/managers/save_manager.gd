@@ -3,6 +3,9 @@ extends Node
 
 const SAVE_VERSION := 1
 
+## The progress on disk changed through play.
+signal saved
+
 var backend: SaveBackend = LocalSaveBackend.new()
 var slot := 1
 var data: Dictionary = {}
@@ -26,7 +29,35 @@ func save_game() -> bool:
 	if data.is_empty():
 		return false
 	data["updated_at"] = int(Time.get_unix_time_from_system())
-	return backend.write(slot, data)
+	var ok := backend.write(slot, data)
+	if ok:
+		saved.emit()
+	return ok
+
+## The progress as it is on disk, for the current user.
+func stored() -> Dictionary:
+	return backend.read(slot)
+
+## Takes a newer save from the cloud.
+func replace(other: Dictionary) -> void:
+	backend.write(slot, other)
+	data = {}
+
+## Switches to the progress of one user ("" is the guest).
+func use_account(uid: String) -> void:
+	(backend as LocalSaveBackend).account = uid
+	WarCatalog.path = "user://war.cfg" if uid.is_empty() else "user://war_%s.cfg" % uid.validate_filename()
+	data = {}
+
+func copy_guest_to(uid: String) -> void:
+	var guest := LocalSaveBackend.new()
+	var mine := LocalSaveBackend.new()
+	mine.account = uid
+	if guest.exists(slot) and not mine.exists(slot):
+		mine.write(slot, guest.read(slot))
+	var war := "user://war_%s.cfg" % uid.validate_filename()
+	if FileAccess.file_exists("user://war.cfg") and not FileAccess.file_exists(war):
+		DirAccess.copy_absolute("user://war.cfg", war)
 
 func load_game() -> bool:
 	var loaded := backend.read(slot)
@@ -35,7 +66,22 @@ func load_game() -> bool:
 	# Start from the defaults so that fields added in later versions always exist.
 	new_game()
 	data.merge(loaded, true)
+	_pass_new_lessons()
 	return true
+
+## Stories saved before the astra lessons existed, and already past their place,
+## count them as done. They pay no diamonds until really played.
+func _pass_new_lessons() -> void:
+	var done: Array = data["completed_missions"]
+	var past: bool = done.has("ch9_m04") or data["mission"] in ["ch9_m04", "ch9_m05"]
+	if not past:
+		return
+	for id in ["ch9_m06", "ch9_m07", "ch9_m08"]:
+		if not done.has(id):
+			done.append(id)
+			var granted: Array = data.get("granted", [])
+			granted.append(id)
+			data["granted"] = granted
 
 func unlocked_chapters() -> Array[int]:
 	var result: Array[int] = []
@@ -73,5 +119,6 @@ func unlock_ability(id: StringName) -> void:
 	EventBus.ability_unlocked.emit(id)
 
 func complete_mission(id: String) -> void:
+	data.get("granted", []).erase(id)
 	if not data["completed_missions"].has(id):
 		data["completed_missions"].append(id)

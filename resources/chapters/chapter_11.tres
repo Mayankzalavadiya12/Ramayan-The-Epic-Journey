@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="ChapterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_vk878"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_3ppj6"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="3_ytcvm"]
+[ext_resource type="Resource" path="res://resources/missions/ch11_m01.tres" id="4_bshcm"]
+[ext_resource type="Resource" path="res://resources/missions/ch11_m02.tres" id="5_m6jii"]
+[ext_resource type="Resource" path="res://resources/missions/ch11_m03.tres" id="6_xp3vk"]
+[ext_resource type="Resource" path="res://resources/missions/ch11_m04.tres" id="7_wie2p"]
+[ext_resource type="Resource" path="res://resources/missions/ch11_m05.tres" id="8_yakw1"]
+[ext_resource type="Script" path="res://scripts/resources/chapter_data.gd" id="9_stvxp"]
+
+[sub_resource type="Resource" id="Resource_oe2wg"]
+script = ExtResource("2_3ppj6")
+from = Vector3(22, 18, 126)
+to = Vector3(12, 11, 110)
+look_from = Vector3(0, 2, 70)
+look_to = Vector3(0, 3, 20)
+duration = 6.0
+speaker = "Narrator"
+text = "The yagna was complete. With the sage and the hermits, Rama and Lakshmana set out for Mithila, where King Janaka held a great sacrifice."
+voice = "ch11_film_1"
+sound = "conch"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_g6v2b"]
+script = ExtResource("1_vk878")
+shots = Array[ExtResource("2_3ppj6")]([SubResource("Resource_oe2wg")])
+
+[resource]
+script = ExtResource("9_stvxp")
+number = 11
+title = "Journey to Mithila"
+place = "The road to Mithila"
+summary = "Hear of the Ganga and free Ahalya."
+accent = Color(0.24705882, 0.49803922, 0.5411765, 1)
+level_scene = "res://scenes/levels/chapter_11_road.tscn"
+film = SubResource("Resource_g6v2b")
+missions = Array[ExtResource("3_ytcvm")]([ExtResource("4_bshcm"), ExtResource("5_m6jii"), ExtResource("6_xp3vk"), ExtResource("7_wie2p"), ExtResource("8_yakw1")])

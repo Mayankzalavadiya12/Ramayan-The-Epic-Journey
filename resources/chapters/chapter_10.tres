@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="ChapterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_hp43r"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_04p42"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="3_xrwkr"]
+[ext_resource type="Resource" path="res://resources/missions/ch10_m01.tres" id="4_ai1h8"]
+[ext_resource type="Resource" path="res://resources/missions/ch10_m02.tres" id="5_ac7oc"]
+[ext_resource type="Resource" path="res://resources/missions/ch10_m03.tres" id="6_mffy6"]
+[ext_resource type="Resource" path="res://resources/missions/ch10_m04.tres" id="7_2gh2c"]
+[ext_resource type="Resource" path="res://resources/missions/ch10_m05.tres" id="8_jtl05"]
+[ext_resource type="Script" path="res://scripts/resources/chapter_data.gd" id="9_230p8"]
+
+[sub_resource type="Resource" id="Resource_ea7me"]
+script = ExtResource("2_04p42")
+from = Vector3(20, 18, 128)
+to = Vector3(10, 12, 112)
+look_from = Vector3(0, 2, 70)
+look_to = Vector3(0, 2, 30)
+duration = 6.0
+speaker = "Narrator"
+text = "Rama and Lakshmana walked behind Sage Vishwamitra, along the Sarayu, into lands they had never seen."
+voice = "ch10_film_1"
+sound = "conch"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_powou"]
+script = ExtResource("1_hp43r")
+shots = Array[ExtResource("2_04p42")]([SubResource("Resource_ea7me")])
+
+[resource]
+script = ExtResource("9_230p8")
+number = 10
+title = "With Sage Vishwamitra"
+place = "The forest"
+summary = "Guard the sacred fire and face Tataka."
+accent = Color(0.30980393, 0.47843137, 0.23529412, 1)
+level_scene = "res://scenes/levels/chapter_10_forest.tscn"
+film = SubResource("Resource_powou")
+missions = Array[ExtResource("3_xrwkr")]([ExtResource("4_ai1h8"), ExtResource("5_ac7oc"), ExtResource("6_mffy6"), ExtResource("7_2gh2c"), ExtResource("8_jtl05")])

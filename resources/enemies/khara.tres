@@ -18,3 +18,6 @@ sight = 70.0
 attack_range = 2.6
 attack_cooldown = 2.0
 boss = true
+finisher = &"aindra"
+finisher_below = 0.3
+finisher_line = "Lakshmana|His armour turns common arrows, brother! Use Indra's arrow, the gift of sage Agastya.|finish_khara"

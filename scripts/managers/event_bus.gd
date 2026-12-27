@@ -19,6 +19,7 @@ signal ability_unlocked(id: StringName)
 signal hint(text: String)
 signal player_ready(player: Node3D)
 signal player_defeated
+signal arrow_shot(arrow: Node3D)
 signal boss_engaged(display_name: String, health: HealthComponent)
 signal boss_defeated
 signal damage_dealt(position: Vector3, amount: float, critical: bool)

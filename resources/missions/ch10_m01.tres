@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_v8p5w"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_mcx4r"]
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="3_6nuy8"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="4_mc2gc"]
+
+[sub_resource type="Resource" id="Resource_ntxuw"]
+script = ExtResource("2_mcx4r")
+from = Vector3(3, 2.6, 103)
+to = Vector3(2, 2.5, 101)
+look_from = Vector3(0, 2, 96)
+look_to = Vector3(0, 2, 96)
+fov = 42.0
+duration = 6.0
+speaker = "Vishwamitra"
+text = "Sip the water of the Sarayu, Rama. Receive Bala and Atibala, and hunger and tiredness will not touch you."
+voice = "ch10_m01_film_1"
+sound = "bell"
+cues = PackedStringArray("burst 0,2,96")
+
+[sub_resource type="Resource" id="Resource_jpxwq"]
+script = ExtResource("1_v8p5w")
+shots = Array[ExtResource("2_mcx4r")]([SubResource("Resource_ntxuw")])
+
+[sub_resource type="Resource" id="Resource_iiv8x"]
+script = ExtResource("3_6nuy8")
+text = "Speak with Sage Vishwamitra"
+kind = 3
+target_id = &"vishwamitra_start"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_ap660"]
+script = ExtResource("3_6nuy8")
+text = "Receive the sacred knowledge"
+kind = 6
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_wmwwu"]
+script = ExtResource("3_6nuy8")
+text = "Cross the river"
+target_id = &"river_far"
+after = PackedStringArray("Lakshmana|Listen, brother. The birds have stopped singing on this side.|ch10_m01_step3_1")
+
+[resource]
+script = ExtResource("4_mc2gc")
+id = "ch10_m01"
+title = "The road to the forest"
+chapter = 10
+summary = "Walk with Sage Vishwamitra."
+objectives = Array[ExtResource("3_6nuy8")]([SubResource("Resource_iiv8x"), SubResource("Resource_ap660"), SubResource("Resource_wmwwu")])
+intro = PackedStringArray("Lakshmana|The city is far behind us now, brother. I have never seen such a great forest.|ch10_m01_intro_1")
+cinematic = SubResource("Resource_jpxwq")

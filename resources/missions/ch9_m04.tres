@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="1_bdhk2"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_7yamj"]
+
+[sub_resource type="Resource" id="Resource_smi3j"]
+script = ExtResource("1_bdhk2")
+text = "Collect the flower baskets"
+kind = 2
+target_id = &"flowers"
+count = 3
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_lhsyr"]
+script = ExtResource("1_bdhk2")
+text = "Collect the pots of Sarayu water"
+kind = 2
+target_id = &"sarayu_water"
+count = 2
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_2bjgi"]
+script = ExtResource("1_bdhk2")
+text = "Return to the palace"
+target_id = &"palace_court"
+after = PackedStringArray("Sumantra|Prince, a great sage waits in the court. The king asks for you.|ch9_m04_step3_1")
+
+[resource]
+script = ExtResource("2_7yamj")
+id = "ch9_m04"
+title = "Service to the people"
+chapter = 9
+summary = "Bring what the evening worship needs."
+objectives = Array[ExtResource("1_bdhk2")]([SubResource("Resource_smi3j"), SubResource("Resource_lhsyr"), SubResource("Resource_2bjgi")])
+intro = PackedStringArray("Sumantra|The evening worship is near, prince. The temple needs flowers and water from the Sarayu.|ch9_m04_intro_1")

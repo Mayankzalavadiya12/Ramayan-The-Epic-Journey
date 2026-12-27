@@ -2511,5 +2511,2455 @@
     "Rama|So be it. Where my story is told, you will be there.|ch8_hanuman_2"
    ]
   }
+ },
+ "9": {
+  "title": "Birth of Rama",
+  "place": "Ayodhya",
+  "summary": "Four princes are born and grow up in Ayodhya.",
+  "color": "e0a526",
+  "level": "res://scenes/levels/chapter_9_ayodhya.tscn",
+  "missions": [
+   {
+    "id": "ch9_m01",
+    "title": "The sacred yagna",
+    "hi": "पवित्र यज्ञ",
+    "summary": "Story scene.",
+    "goals": [
+     {
+      "kind": "WATCH",
+      "text": "The birth of Rama",
+      "hi": "राम जन्म",
+      "target": "",
+      "count": 1,
+      "after": []
+     }
+    ],
+    "outfit": "royal",
+    "intro": [],
+    "film": [
+     {
+      "f": [
+       0.5,
+       3.1,
+       -36.0
+      ],
+      "t": [
+       0.7,
+       3.05,
+       -36.6
+      ],
+      "lf": [
+       1.4,
+       2.75,
+       -40
+      ],
+      "lt": [
+       1.4,
+       2.75,
+       -40
+      ],
+      "line": [
+       "Narrator",
+       "On the bank of the Sarayu stood Ayodhya. King Dasharatha ruled it justly, but he had no son.",
+       "सरयू के तट पर अयोध्या नगरी थी। राजा दशरथ न्याय से राज करते थे, पर उनकी कोई संतान नहीं थी।"
+      ],
+      "fov": 40,
+      "cues": [],
+      "sound": "conch",
+      "shade": null,
+      "voice": "ch9_m01_film_1"
+     },
+     {
+      "f": [
+       0.0,
+       3.9,
+       -33.0
+      ],
+      "t": [
+       0.0,
+       3.6,
+       -33.6
+      ],
+      "lf": [
+       0,
+       2.4,
+       -39
+      ],
+      "lt": [
+       0,
+       2.4,
+       -39
+      ],
+      "line": [
+       "Narrator",
+       "He had three queens, Kausalya, Kaikeyi and Sumitra, and one sorrow that grew with every year.",
+       "उनकी तीन रानियाँ थीं, कौसल्या, कैकेयी और सुमित्रा। और एक दुःख था, जो हर वर्ष बढ़ता जाता था।"
+      ],
+      "fov": 46,
+      "cues": [],
+      "sound": "",
+      "shade": null,
+      "voice": "ch9_m01_film_2"
+     },
+     {
+      "f": [
+       0.5,
+       3.1,
+       -36.0
+      ],
+      "t": [
+       0.7,
+       3.05,
+       -36.6
+      ],
+      "lf": [
+       1.4,
+       2.75,
+       -40
+      ],
+      "lt": [
+       1.4,
+       2.75,
+       -40
+      ],
+      "line": [
+       "King Dasharatha",
+       "Guru Vasishtha, who will guard my people when I am gone? I have no son.",
+       "गुरुदेव, मेरे बाद प्रजा की रक्षा कौन करेगा? मेरा कोई पुत्र नहीं है।"
+      ],
+      "fov": 50,
+      "cues": [],
+      "sound": "",
+      "shade": null,
+      "voice": "ch9_m01_film_3"
+     },
+     {
+      "f": [
+       -0.5,
+       3.1,
+       -36.0
+      ],
+      "t": [
+       -0.7,
+       3.05,
+       -36.6
+      ],
+      "lf": [
+       -1.4,
+       2.75,
+       -40
+      ],
+      "lt": [
+       -1.4,
+       2.75,
+       -40
+      ],
+      "line": [
+       "Vasishtha",
+       "Perform the sacred yagna for sons, O king. Let the sage Rishyashringa lead it.",
+       "राजन, पुत्रकामेष्टि यज्ञ कीजिए। ऋषि श्रृंग इसे संपन्न कराएँगे।"
+      ],
+      "fov": 36,
+      "cues": [],
+      "sound": "",
+      "shade": null,
+      "voice": "ch9_m01_film_4"
+     },
+     {
+      "f": [
+       8,
+       4,
+       -30
+      ],
+      "t": [
+       5,
+       3.5,
+       -32
+      ],
+      "lf": [
+       0,
+       2,
+       -37
+      ],
+      "lt": [
+       0,
+       3,
+       -37
+      ],
+      "line": [
+       "Narrator",
+       "From the sacred fire rose a shining being, holding a golden bowl of payasam, a gift of the gods.",
+       "यज्ञ की अग्नि से एक तेजस्वी पुरुष प्रकट हुए। उनके हाथ में देवताओं का दिया खीर से भरा स्वर्ण पात्र था।"
+      ],
+      "fov": 50,
+      "cues": [
+       "burst 0,2,-37"
+      ],
+      "sound": "bell",
+      "shade": null,
+      "voice": "ch9_m01_film_5"
+     },
+     {
+      "f": [
+       1.3,
+       3.25,
+       -34.0
+      ],
+      "t": [
+       0.8,
+       3.15,
+       -34.7
+      ],
+      "lf": [
+       0,
+       2.4,
+       -37.7
+      ],
+      "lt": [
+       0,
+       2.3,
+       -37.6
+      ],
+      "line": [
+       "Narrator",
+       "In the month of Chaitra, on the ninth day, Queen Kausalya gave birth to a son. He was named Rama.",
+       "चैत्र मास की नवमी को महारानी कौसल्या ने एक पुत्र को जन्म दिया। उनका नाम राम रखा गया।"
+      ],
+      "fov": 46,
+      "cues": [
+       "hide altar",
+       "show nursery",
+       "move kausalya 0.0,1.34,-38.25",
+       "burst 0,2.9,-37.6"
+      ],
+      "sound": "conch",
+      "shade": null,
+      "voice": "ch9_m01_film_6"
+     },
+     {
+      "f": [
+       0.0,
+       4.3,
+       -32.6
+      ],
+      "t": [
+       0.0,
+       4.0,
+       -33.0
+      ],
+      "lf": [
+       0,
+       2.0,
+       -38
+      ],
+      "lt": [
+       0,
+       2.0,
+       -38
+      ],
+      "line": [
+       "Narrator",
+       "Kaikeyi gave birth to Bharata, and Sumitra to the twins, Lakshmana and Shatrughna.",
+       "कैकेयी ने भरत को, और सुमित्रा ने जुड़वाँ पुत्रों, लक्ष्मण और शत्रुघ्न को जन्म दिया।"
+      ],
+      "fov": 44,
+      "cues": [
+       "burst -1.8,2.6,-37.3",
+       "burst 1.8,2.6,-37.3"
+      ],
+      "sound": "bell",
+      "shade": null,
+      "voice": "ch9_m01_film_7"
+     },
+     {
+      "f": [
+       4.5,
+       4.6,
+       -30
+      ],
+      "t": [
+       6.5,
+       5.6,
+       -27
+      ],
+      "lf": [
+       0,
+       2.2,
+       -38
+      ],
+      "lt": [
+       0,
+       2.4,
+       -38
+      ],
+      "line": [
+       "Narrator",
+       "Conches sounded and lamps were lit. All Ayodhya rejoiced, for its princes had come.",
+       "शंख बजे और दीप जले। पूरी अयोध्या आनंद से झूम उठी, उनके राजकुमार आ गए थे।"
+      ],
+      "fov": 50,
+      "cues": [
+       "burst 0,6,-38",
+       "burst -3,5,-37",
+       "burst 3,5,-37"
+      ],
+      "sound": "conch",
+      "shade": null,
+      "voice": "ch9_m01_film_8"
+     }
+    ],
+    "quiet": true,
+    "level": ""
+   },
+   {
+    "id": "ch9_m02",
+    "title": "Four brothers",
+    "hi": "चार भाई",
+    "summary": "Years have passed. Meet your brothers.",
+    "goals": [
+     {
+      "kind": "TALK",
+      "text": "Speak with Lakshmana",
+      "hi": "लक्ष्मण से बात करो",
+      "target": "lakshmana_young",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "TALK",
+      "text": "Speak with Bharata",
+      "hi": "भरत से बात करो",
+      "target": "bharata_young",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "TALK",
+      "text": "Speak with Shatrughna",
+      "hi": "शत्रुघ्न से बात करो",
+      "target": "shatrughna_young",
+      "count": 1,
+      "after": []
+     }
+    ],
+    "outfit": "royal",
+    "intro": [
+     "Narrator|The four princes grew up together. They learned the Vedas and the bow, and loved one another dearly.|ch9_m02_intro_1"
+    ],
+    "film": null,
+    "quiet": false,
+    "level": ""
+   },
+   {
+    "id": "ch9_m03",
+    "title": "Lessons of the guru",
+    "hi": "गुरु की शिक्षा",
+    "summary": "Train with Guru Vasishtha.",
+    "goals": [
+     {
+      "kind": "REACH",
+      "text": "Go to the training ground in the east",
+      "hi": "पूर्व में अभ्यास भूमि पर जाओ",
+      "target": "training_ground",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "TALK",
+      "text": "Speak with Guru Vasishtha",
+      "hi": "गुरु वसिष्ठ से बात करो",
+      "target": "vasishtha_guru",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "HIT",
+      "text": "Hit the targets",
+      "hi": "निशानों पर बाण चलाओ",
+      "target": "practice_target",
+      "count": 8,
+      "after": [
+       "Vasishtha|Well done, Rama. A bow is strong, but the mind that holds it must be calm.|ch9_m03_step3_1"
+      ]
+     }
+    ],
+    "outfit": "royal",
+    "intro": [],
+    "film": null,
+    "quiet": false,
+    "level": ""
+   },
+   {
+    "id": "ch9_m06",
+    "title": "The fire arrow",
+    "hi": "अग्नि अस्त्र",
+    "summary": "Learn the Agni arrow from Vasishtha.",
+    "goals": [
+     {
+      "kind": "HIT",
+      "text": "Light the fire altars with the Agni arrow",
+      "hi": "आग्नेय बाण से यज्ञ-अग्नि जलाओ",
+      "target": "astra_agni",
+      "count": 3,
+      "after": []
+     },
+     {
+      "kind": "WATCH",
+      "text": "Vasishtha speaks",
+      "hi": "वसिष्ठ की बात सुनो",
+      "target": "",
+      "count": 1,
+      "after": []
+     }
+    ],
+    "outfit": "royal",
+    "intro": [],
+    "film": [
+     {
+      "f": [
+       56.8,
+       2.3,
+       23.2
+      ],
+      "t": [
+       57.3,
+       2.2,
+       23.6
+      ],
+      "lf": [
+       60,
+       1.15,
+       25.5
+      ],
+      "lt": [
+       60,
+       1.15,
+       25.5
+      ],
+      "line": [
+       "Vasishtha",
+       "Rama, the Agni arrow is born of fire. Call it with a calm mind, for it burns whatever it touches.",
+       "राम, आग्नेय बाण अग्नि से जन्मा है। इसे शांत मन से पुकारो, क्योंकि यह जिसे छूता है, उसे जला देता है।"
+      ],
+      "fov": 40,
+      "cues": [
+       "turn vasishtha_agni -90"
+      ],
+      "sound": "bell",
+      "shade": null,
+      "voice": "ch9_m06_film_1"
+     },
+     {
+      "f": [
+       55.5,
+       3.6,
+       29.5
+      ],
+      "t": [
+       55.0,
+       3.8,
+       30.0
+      ],
+      "lf": [
+       66,
+       0.6,
+       25.8
+      ],
+      "lt": [
+       68,
+       0.5,
+       26.4
+      ],
+      "line": [
+       "Vasishtha",
+       "Watch me. Draw, hold your breath, and let the arrow carry the flame.",
+       "मुझे देखो। धनुष खींचो, श्वास रोको, और बाण को अग्नि ले जाने दो।"
+      ],
+      "fov": 50,
+      "cues": [
+       "turn vasishtha_agni 90",
+       "shoot vasishtha_agni",
+       "astra agni 60.6,1.5,25.6 70,1.0,27"
+      ],
+      "sound": "",
+      "shade": null,
+      "voice": "ch9_m06_film_2"
+     }
+    ],
+    "quiet": false,
+    "level": "",
+    "finale": [
+     {
+      "f": [
+       58,
+       4.6,
+       9
+      ],
+      "t": [
+       60,
+       4.2,
+       12
+      ],
+      "lf": [
+       75,
+       1.6,
+       20
+      ],
+      "lt": [
+       75,
+       1.6,
+       20
+      ],
+      "line": [
+       "Vasishtha",
+       "Splendid, Rama! All three sacred fires are alight, and not one arrow was wasted.",
+       "अद्भुत, राम! तीनों यज्ञ-अग्नि जल उठीं, और एक भी बाण व्यर्थ नहीं गया।"
+      ],
+      "fov": 50,
+      "cues": [
+       "turn vasishtha_agni -90"
+      ],
+      "sound": "conch",
+      "shade": null,
+      "voice": "ch9_m06_finale_1"
+     },
+     {
+      "f": [
+       56.8,
+       2.3,
+       23.4
+      ],
+      "t": [
+       57.4,
+       2.2,
+       23.8
+      ],
+      "lf": [
+       60,
+       1.15,
+       25.5
+      ],
+      "lt": [
+       60,
+       1.15,
+       25.5
+      ],
+      "line": [
+       "Vasishtha",
+       "Fire must never burn unchecked. Rishi Vamadeva will now teach you the arrow of the rain.",
+       "अग्नि कभी अनियंत्रित न रहे। अब ऋषि वामदेव तुम्हें वर्षा का बाण सिखाएँगे।"
+      ],
+      "fov": 40,
+      "cues": [],
+      "sound": "",
+      "shade": null,
+      "voice": "ch9_m06_finale_2"
+     }
+    ]
+   },
+   {
+    "id": "ch9_m07",
+    "title": "The rain arrow",
+    "hi": "वरुण अस्त्र",
+    "summary": "Learn the Varuna arrow from Vamadeva.",
+    "goals": [
+     {
+      "kind": "HIT",
+      "text": "Put out the fires with the Varuna arrow",
+      "hi": "वारुण बाण से अग्नि बुझाओ",
+      "target": "astra_varuna",
+      "count": 3,
+      "after": []
+     },
+     {
+      "kind": "WATCH",
+      "text": "Vamadeva speaks",
+      "hi": "वामदेव की बात सुनो",
+      "target": "",
+      "count": 1,
+      "after": []
+     }
+    ],
+    "outfit": "royal",
+    "intro": [],
+    "film": [
+     {
+      "f": [
+       56.8,
+       2.3,
+       23.2
+      ],
+      "t": [
+       57.3,
+       2.2,
+       23.6
+      ],
+      "lf": [
+       60,
+       1.15,
+       25.5
+      ],
+      "lt": [
+       60,
+       1.15,
+       25.5
+      ],
+      "line": [
+       "Vamadeva",
+       "The Varuna arrow calls the lord of the waters. It is given to cool, and to protect.",
+       "वारुण बाण जल के देवता वरुण को पुकारता है। यह शीतलता और रक्षा के लिए दिया गया है।"
+      ],
+      "fov": 40,
+      "cues": [
+       "turn vamadeva -90"
+      ],
+      "sound": "bell",
+      "shade": null,
+      "voice": "ch9_m07_film_1"
+     },
+     {
+      "f": [
+       55.5,
+       3.6,
+       29.5
+      ],
+      "t": [
+       55.0,
+       3.8,
+       30.0
+      ],
+      "lf": [
+       66,
+       0.6,
+       25.8
+      ],
+      "lt": [
+       68,
+       0.5,
+       26.4
+      ],
+      "line": [
+       "Vamadeva",
+       "See how the sky answers, and the fire sleeps.",
+       "देखो, आकाश कैसे उत्तर देता है, और अग्नि शांत हो जाती है।"
+      ],
+      "fov": 50,
+      "cues": [
+       "turn vamadeva 90",
+       "shoot vamadeva",
+       "astra varuna 60.6,1.5,25.6 70,1.0,27"
+      ],
+      "sound": "",
+      "shade": null,
+      "voice": "ch9_m07_film_2"
+     }
+    ],
+    "quiet": false,
+    "level": "",
+    "finale": [
+     {
+      "f": [
+       58,
+       4.6,
+       9
+      ],
+      "t": [
+       60,
+       4.2,
+       12
+      ],
+      "lf": [
+       75,
+       1.6,
+       20
+      ],
+      "lt": [
+       75,
+       1.6,
+       20
+      ],
+      "line": [
+       "Vamadeva",
+       "Well done, prince. You brought rain only where it was needed.",
+       "बहुत अच्छे, राजकुमार। तुमने वर्षा वहीं बरसाई, जहाँ उसकी आवश्यकता थी।"
+      ],
+      "fov": 50,
+      "cues": [
+       "turn vamadeva -90"
+      ],
+      "sound": "conch",
+      "shade": null,
+      "voice": "ch9_m07_finale_1"
+     },
+     {
+      "f": [
+       56.8,
+       2.3,
+       23.4
+      ],
+      "t": [
+       57.4,
+       2.2,
+       23.8
+      ],
+      "lf": [
+       60,
+       1.15,
+       25.5
+      ],
+      "lt": [
+       60,
+       1.15,
+       25.5
+      ],
+      "line": [
+       "Vamadeva",
+       "One lesson remains. Rishi Jabali is waiting to teach you the arrow of the wind.",
+       "एक पाठ शेष है। ऋषि जाबालि तुम्हें पवन का बाण सिखाने के लिए प्रतीक्षा कर रहे हैं।"
+      ],
+      "fov": 40,
+      "cues": [],
+      "sound": "",
+      "shade": null,
+      "voice": "ch9_m07_finale_2"
+     }
+    ]
+   },
+   {
+    "id": "ch9_m08",
+    "title": "The wind arrow",
+    "hi": "वायु अस्त्र",
+    "summary": "Learn the Vayu arrow from Jabali.",
+    "goals": [
+     {
+      "kind": "HIT",
+      "text": "Turn the wind wheels with the Vayu arrow",
+      "hi": "वायव्य बाण से पवन-चक्र घुमाओ",
+      "target": "astra_vayu",
+      "count": 3,
+      "after": []
+     },
+     {
+      "kind": "WATCH",
+      "text": "Jabali speaks",
+      "hi": "जाबालि की बात सुनो",
+      "target": "",
+      "count": 1,
+      "after": []
+     }
+    ],
+    "outfit": "royal",
+    "intro": [],
+    "film": [
+     {
+      "f": [
+       56.8,
+       2.3,
+       23.2
+      ],
+      "t": [
+       57.3,
+       2.2,
+       23.6
+      ],
+      "lf": [
+       60,
+       1.15,
+       25.5
+      ],
+      "lt": [
+       60,
+       1.15,
+       25.5
+      ],
+      "line": [
+       "Jabali",
+       "The Vayu arrow holds the strength of the wind. It can move what no arm can push.",
+       "वायव्य बाण में पवन का बल है। जिसे कोई भुजा न हिला सके, उसे यह हिला देता है।"
+      ],
+      "fov": 40,
+      "cues": [
+       "turn jabali -90"
+      ],
+      "sound": "bell",
+      "shade": null,
+      "voice": "ch9_m08_film_1"
+     },
+     {
+      "f": [
+       55.5,
+       3.6,
+       29.5
+      ],
+      "t": [
+       55.0,
+       3.8,
+       30.0
+      ],
+      "lf": [
+       66,
+       0.6,
+       25.8
+      ],
+      "lt": [
+       68,
+       0.5,
+       26.4
+      ],
+      "line": [
+       "Jabali",
+       "Aim at the heart of the wheel, and let the wind do the rest.",
+       "चक्र के बीच में निशाना साधो, बाकी काम पवन करेगा।"
+      ],
+      "fov": 50,
+      "cues": [
+       "turn jabali 90",
+       "shoot jabali",
+       "astra vayu 60.6,1.5,25.6 70,1.0,27"
+      ],
+      "sound": "",
+      "shade": null,
+      "voice": "ch9_m08_film_2"
+     }
+    ],
+    "quiet": false,
+    "level": "",
+    "finale": [
+     {
+      "f": [
+       58,
+       4.6,
+       9
+      ],
+      "t": [
+       60,
+       4.2,
+       12
+      ],
+      "lf": [
+       75,
+       1.6,
+       20
+      ],
+      "lt": [
+       75,
+       1.6,
+       20
+      ],
+      "line": [
+       "Jabali",
+       "Rama, you have mastered fire, rain and wind, and yet you remain humble.",
+       "राम, तुमने अग्नि, वर्षा और पवन को साध लिया, फिर भी तुम विनम्र हो।"
+      ],
+      "fov": 50,
+      "cues": [
+       "turn jabali -90"
+      ],
+      "sound": "conch",
+      "shade": null,
+      "voice": "ch9_m08_finale_1"
+     },
+     {
+      "f": [
+       56.8,
+       2.3,
+       23.4
+      ],
+      "t": [
+       57.4,
+       2.2,
+       23.8
+      ],
+      "lf": [
+       60,
+       1.15,
+       25.5
+      ],
+      "lt": [
+       60,
+       1.15,
+       25.5
+      ],
+      "line": [
+       "Jabali",
+       "Use these gifts only to protect others. Now go, the city needs your service.",
+       "इन वरदानों का प्रयोग केवल दूसरों की रक्षा के लिए करना। अब जाओ, नगर को तुम्हारी सेवा चाहिए।"
+      ],
+      "fov": 40,
+      "cues": [],
+      "sound": "",
+      "shade": null,
+      "voice": "ch9_m08_finale_2"
+     }
+    ]
+   },
+   {
+    "id": "ch9_m04",
+    "title": "Service to the people",
+    "hi": "प्रजा की सेवा",
+    "summary": "Bring what the evening worship needs.",
+    "goals": [
+     {
+      "kind": "COLLECT",
+      "text": "Collect the flower baskets",
+      "hi": "फूलों की टोकरियाँ इकट्ठी करो",
+      "target": "flowers",
+      "count": 3,
+      "after": []
+     },
+     {
+      "kind": "COLLECT",
+      "text": "Collect the pots of Sarayu water",
+      "hi": "सरयू के जल के कलश इकट्ठे करो",
+      "target": "sarayu_water",
+      "count": 2,
+      "after": []
+     },
+     {
+      "kind": "REACH",
+      "text": "Return to the palace",
+      "hi": "महल लौटो",
+      "target": "palace_court",
+      "count": 1,
+      "after": [
+       "Sumantra|Prince, a great sage waits in the court. The king asks for you.|ch9_m04_step3_1"
+      ]
+     }
+    ],
+    "outfit": "royal",
+    "intro": [
+     "Sumantra|The evening worship is near, prince. The temple needs flowers and water from the Sarayu.|ch9_m04_intro_1"
+    ],
+    "film": null,
+    "quiet": false,
+    "level": ""
+   },
+   {
+    "id": "ch9_m05",
+    "title": "Sage Vishwamitra arrives",
+    "hi": "ऋषि विश्वामित्र का आगमन",
+    "summary": "Story scene.",
+    "goals": [
+     {
+      "kind": "WATCH",
+      "text": "",
+      "hi": "",
+      "target": "",
+      "count": 1,
+      "after": []
+     }
+    ],
+    "outfit": "royal",
+    "intro": [],
+    "film": [
+     {
+      "f": [
+       -0.3,
+       3.3,
+       -41.6
+      ],
+      "t": [
+       -0.2,
+       3.15,
+       -40.8
+      ],
+      "lf": [
+       0,
+       2.7,
+       -37
+      ],
+      "lt": [
+       0,
+       2.7,
+       -37
+      ],
+      "line": [
+       "Vishwamitra",
+       "Demons spoil my sacred fire, O king. Give me your eldest son Rama for ten nights.",
+       "राजन, राक्षस मेरे यज्ञ को अपवित्र करते हैं। दस रातों के लिए अपने बड़े पुत्र राम को मेरे साथ भेजिए।"
+      ],
+      "fov": 50,
+      "cues": [],
+      "sound": "",
+      "shade": null,
+      "voice": "ch9_m05_film_1"
+     },
+     {
+      "f": [
+       0.5,
+       3.1,
+       -36.0
+      ],
+      "t": [
+       0.7,
+       3.05,
+       -36.6
+      ],
+      "lf": [
+       1.4,
+       2.75,
+       -40
+      ],
+      "lt": [
+       1.4,
+       2.75,
+       -40
+      ],
+      "line": [
+       "King Dasharatha",
+       "He is not yet sixteen! Take me, and my whole army, but not my Rama.",
+       "वह अभी सोलह वर्ष का भी नहीं हुआ! मुझे ले चलिए, मेरी पूरी सेना ले चलिए, पर मेरे राम को नहीं।"
+      ],
+      "fov": 36,
+      "cues": [],
+      "sound": "",
+      "shade": null,
+      "voice": "ch9_m05_film_2"
+     },
+     {
+      "f": [
+       -0.5,
+       3.1,
+       -36.0
+      ],
+      "t": [
+       -0.7,
+       3.05,
+       -36.6
+      ],
+      "lf": [
+       -1.4,
+       2.75,
+       -40
+      ],
+      "lt": [
+       -1.4,
+       2.75,
+       -40
+      ],
+      "line": [
+       "Vasishtha",
+       "Do not fear. With Vishwamitra beside him, no harm can touch your son. Keep your word.",
+       "भय मत कीजिए। विश्वामित्र साथ हों, तो आपके पुत्र का कोई कुछ नहीं बिगाड़ सकता। अपना वचन निभाइए।"
+      ],
+      "fov": 36,
+      "cues": [],
+      "sound": "",
+      "shade": null,
+      "voice": "ch9_m05_film_3"
+     }
+    ],
+    "quiet": true,
+    "level": ""
+   }
+  ],
+  "film": [],
+  "talk": {
+   "lakshmana_young": [
+    "Lakshmana|Brother, wherever you go, I go. Even my shadow cannot come closer than I do.|ch9_lakshmana_young_1"
+   ],
+   "bharata_young": [
+    "Bharata|Rama, when you speak, the people listen. Teach me to speak so gently.|ch9_bharata_young_1"
+   ],
+   "shatrughna_young": [
+    "Shatrughna|I have kept your arrows ready, brother. Guru Vasishtha is waiting in the east.|ch9_shatrughna_young_1"
+   ],
+   "vasishtha_guru": [
+    "Vasishtha|Before you lift the bow, remember why. It is for those who cannot protect themselves.|ch9_vasishtha_guru_1",
+    "Rama|I will remember, Gurudev.|ch9_vasishtha_guru_2"
+   ]
+  }
+ },
+ "10": {
+  "title": "With Sage Vishwamitra",
+  "place": "The forest",
+  "summary": "Guard the sacred fire and face Tataka.",
+  "color": "4f7a3c",
+  "level": "res://scenes/levels/chapter_10_forest.tscn",
+  "missions": [
+   {
+    "id": "ch10_m01",
+    "title": "The road to the forest",
+    "hi": "वन की ओर",
+    "summary": "Walk with Sage Vishwamitra.",
+    "goals": [
+     {
+      "kind": "TALK",
+      "text": "Speak with Sage Vishwamitra",
+      "hi": "ऋषि विश्वामित्र से बात करो",
+      "target": "vishwamitra_start",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "WATCH",
+      "text": "Receive the sacred knowledge",
+      "hi": "पवित्र विद्या ग्रहण करो",
+      "target": "",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "REACH",
+      "text": "Cross the river",
+      "hi": "नदी पार करो",
+      "target": "river_far",
+      "count": 1,
+      "after": [
+       "Lakshmana|Listen, brother. The birds have stopped singing on this side.|ch10_m01_step3_1"
+      ]
+     }
+    ],
+    "outfit": "royal",
+    "intro": [
+     "Lakshmana|The city is far behind us now, brother. I have never seen such a great forest.|ch10_m01_intro_1"
+    ],
+    "film": [
+     {
+      "f": [
+       3,
+       2.6,
+       103
+      ],
+      "t": [
+       2,
+       2.5,
+       101
+      ],
+      "lf": [
+       0,
+       2.0,
+       96
+      ],
+      "lt": [
+       0,
+       2.0,
+       96
+      ],
+      "line": [
+       "Vishwamitra",
+       "Sip the water of the Sarayu, Rama. Receive Bala and Atibala, and hunger and tiredness will not touch you.",
+       "राम, सरयू का जल लेकर आचमन करो। बला और अतिबला विद्या ग्रहण करो। फिर भूख और थकान तुम्हें नहीं सताएँगी।"
+      ],
+      "fov": 42,
+      "cues": [
+       "burst 0,2,96"
+      ],
+      "sound": "bell",
+      "shade": null,
+      "voice": "ch10_m01_film_1"
+     }
+    ],
+    "quiet": false,
+    "level": ""
+   },
+   {
+    "id": "ch10_m02",
+    "title": "Tataka's forest",
+    "hi": "ताटका वन",
+    "summary": "Free the forest from Tataka.",
+    "goals": [
+     {
+      "kind": "REACH",
+      "text": "Go deeper into the dark forest",
+      "hi": "घने वन के भीतर जाओ",
+      "target": "tataka_woods",
+      "count": 1,
+      "after": [
+       "Vishwamitra|This was once a happy land, until Tataka laid it waste. Do not hesitate, Rama. A prince must protect his people.|ch10_m02_step1_1",
+       "Rama|My father told me to obey you, Gurudev. For the good of all, I will do it.|ch10_m02_step1_2"
+      ]
+     },
+     {
+      "kind": "DEFEAT",
+      "text": "Defeat Tataka",
+      "hi": "ताटका का वध करो",
+      "target": "tataka",
+      "count": 1,
+      "after": [
+       "Vishwamitra|The forest breathes again. You have done well, Rama.|ch10_m02_step2_1"
+      ]
+     }
+    ],
+    "outfit": "royal",
+    "intro": [
+     "Vishwamitra|Twang your bowstring, Rama. Let her know that someone has come who is not afraid.|ch10_m02_intro_1"
+    ],
+    "film": null,
+    "quiet": false,
+    "level": ""
+   },
+   {
+    "id": "ch10_m03",
+    "title": "The divine weapons",
+    "hi": "दिव्य अस्त्र",
+    "summary": "The sage teaches Rama the weapons of the gods.",
+    "goals": [
+     {
+      "kind": "TALK",
+      "text": "Speak with Sage Vishwamitra",
+      "hi": "ऋषि विश्वामित्र से बात करो",
+      "target": "vishwamitra_weapons",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "REACH",
+      "text": "Walk to Siddhashrama",
+      "hi": "सिद्धाश्रम तक चलो",
+      "target": "siddhashrama",
+      "count": 1,
+      "after": [
+       "Vishwamitra|This is Siddhashrama. For six days and nights I will sit in silence. The fire is in your care.|ch10_m03_step2_1"
+      ]
+     }
+    ],
+    "outfit": "royal",
+    "intro": [],
+    "film": null,
+    "quiet": false,
+    "level": ""
+   },
+   {
+    "id": "ch10_m04",
+    "title": "Guarding the yagna",
+    "hi": "यज्ञ की रक्षा",
+    "summary": "Keep the ashram safe.",
+    "goals": [
+     {
+      "kind": "LIGHT",
+      "text": "Light the lamps around the sacred fire",
+      "hi": "यज्ञ वेदी के चारों ओर दीप जलाओ",
+      "target": "diya",
+      "count": 6,
+      "after": []
+     },
+     {
+      "kind": "DEFEAT",
+      "text": "Drive away the demons",
+      "hi": "राक्षसों को भगाओ",
+      "target": "",
+      "count": 8,
+      "after": [
+       "Lakshmana|They ran like leaves before the wind. But their leaders are still to come.|ch10_m04_step2_1"
+      ]
+     }
+    ],
+    "outfit": "royal",
+    "intro": [
+     "Lakshmana|Night is falling. Let us light the lamps, so that no shadow can creep close.|ch10_m04_intro_1"
+    ],
+    "film": null,
+    "quiet": false,
+    "level": ""
+   },
+   {
+    "id": "ch10_m05",
+    "title": "Maricha and Subahu",
+    "hi": "मारीच और सुबाहु",
+    "summary": "The last night of the yagna.",
+    "goals": [
+     {
+      "kind": "WATCH",
+      "text": "The sky grows dark",
+      "hi": "आकाश में अँधेरा छा रहा है",
+      "target": "",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "DEFEAT",
+      "text": "Defeat Subahu",
+      "hi": "सुबाहु का वध करो",
+      "target": "subahu",
+      "count": 1,
+      "after": [
+       "Vishwamitra|The yagna is complete. King Janaka of Mithila holds a great sacrifice. Come, there is a bow you should see.|ch10_m05_step2_1"
+      ]
+     }
+    ],
+    "outfit": "royal",
+    "intro": [],
+    "film": [
+     {
+      "f": [
+       16,
+       8,
+       -36
+      ],
+      "t": [
+       12,
+       7,
+       -44
+      ],
+      "lf": [
+       0,
+       6,
+       -66
+      ],
+      "lt": [
+       0,
+       8,
+       -70
+      ],
+      "line": [
+       "Narrator",
+       "On the last night, the sky grew dark. Maricha and Subahu came to pour filth on the holy fire.",
+       "अंतिम रात आकाश काला पड़ गया। मारीच और सुबाहु पवित्र अग्नि को अपवित्र करने आ पहुँचे।"
+      ],
+      "fov": 50,
+      "cues": [
+       "move maricha_film 0,9,-90 0,7,-74"
+      ],
+      "sound": "thunder",
+      "shade": [
+       0.02,
+       0.04,
+       0.14,
+       0.45
+      ],
+      "voice": "ch10_m05_film_1"
+     },
+     {
+      "f": [
+       3,
+       2.6,
+       -52
+      ],
+      "t": [
+       2,
+       2.5,
+       -54
+      ],
+      "lf": [
+       0,
+       2.2,
+       -58
+      ],
+      "lt": [
+       0,
+       3,
+       -66
+      ],
+      "line": [
+       "Rama",
+       "See, Lakshmana. This arrow will not kill Maricha. It will carry him far beyond the sea.",
+       "देखो लक्ष्मण, यह बाण मारीच का वध नहीं करेगा। उसे समुद्र के पार फेंक देगा।"
+      ],
+      "fov": 42,
+      "cues": [],
+      "sound": "",
+      "shade": [
+       0.02,
+       0.04,
+       0.14,
+       0.45
+      ],
+      "voice": "ch10_m05_film_2"
+     },
+     {
+      "f": [
+       10,
+       6,
+       -48
+      ],
+      "t": [
+       8,
+       7,
+       -52
+      ],
+      "lf": [
+       0,
+       7,
+       -74
+      ],
+      "lt": [
+       0,
+       20,
+       -130
+      ],
+      "line": [
+       "Narrator",
+       "The wind weapon struck Maricha and flung him a hundred yojanas away, into the ocean.",
+       "मानवास्त्र मारीच को लगा और उसे सौ योजन दूर समुद्र में जा गिराया।"
+      ],
+      "fov": 50,
+      "cues": [
+       "burst 0,7,-74",
+       "move maricha_film 0,7,-74 6,45,-150"
+      ],
+      "sound": "boom",
+      "shade": [
+       0.02,
+       0.04,
+       0.14,
+       0.45
+      ],
+      "voice": "ch10_m05_film_3"
+     }
+    ],
+    "quiet": false,
+    "level": ""
+   }
+  ],
+  "film": [
+   {
+    "f": [
+     20,
+     18,
+     128
+    ],
+    "t": [
+     10,
+     12,
+     112
+    ],
+    "lf": [
+     0,
+     2,
+     70
+    ],
+    "lt": [
+     0,
+     2,
+     30
+    ],
+    "line": [
+     "Narrator",
+     "Rama and Lakshmana walked behind Sage Vishwamitra, along the Sarayu, into lands they had never seen.",
+     "राम और लक्ष्मण ऋषि विश्वामित्र के पीछे-पीछे सरयू के किनारे चलते हुए अनजान प्रदेशों में पहुँचे।"
+    ],
+    "fov": 50,
+    "cues": [],
+    "sound": "conch",
+    "shade": null,
+    "voice": "ch10_film_1"
+   }
+  ],
+  "talk": {
+   "vishwamitra_start": [
+    "Vishwamitra|Wake, Rama. The morning worship is waiting, and the road is long.|ch10_vishwamitra_start_1",
+    "Rama|I am ready, Gurudev.|ch10_vishwamitra_start_2"
+   ],
+   "vishwamitra_weapons": [
+    "Vishwamitra|I am pleased with you. Take these weapons of the gods. They will come when you think of them.|ch10_vishwamitra_weapons_1",
+    "Rama|Teach me also how to call them back, so that they harm no one without cause.|ch10_vishwamitra_weapons_2"
+   ]
+  }
+ },
+ "11": {
+  "title": "Journey to Mithila",
+  "place": "The road to Mithila",
+  "summary": "Hear of the Ganga and free Ahalya.",
+  "color": "3f7f8a",
+  "level": "res://scenes/levels/chapter_11_road.tscn",
+  "missions": [
+   {
+    "id": "ch11_m01",
+    "title": "The road to Mithila",
+    "hi": "मिथिला का मार्ग",
+    "summary": "Walk with Sage Vishwamitra to the Ganga.",
+    "goals": [
+     {
+      "kind": "TALK",
+      "text": "Speak with Sage Vishwamitra",
+      "hi": "ऋषि विश्वामित्र से बात करो",
+      "target": "vishwamitra_road",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "REACH",
+      "text": "Walk to the bank of the Ganga",
+      "hi": "गंगा के तट तक चलो",
+      "target": "ganga_bank",
+      "count": 1,
+      "after": [
+       "Lakshmana|Look, brother, how wide this river is. Gurudev, where does it come from?|ch11_m01_step2_1"
+      ]
+     }
+    ],
+    "outfit": "royal",
+    "intro": [],
+    "film": null,
+    "quiet": false,
+    "level": ""
+   },
+   {
+    "id": "ch11_m02",
+    "title": "The coming of the Ganga",
+    "hi": "गंगा अवतरण",
+    "summary": "Hear how the Ganga came to the earth.",
+    "goals": [
+     {
+      "kind": "TALK",
+      "text": "Ask Sage Vishwamitra about the Ganga",
+      "hi": "ऋषि विश्वामित्र से गंगा की कथा पूछो",
+      "target": "vishwamitra_ganga",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "WATCH",
+      "text": "Hear the story",
+      "hi": "कथा सुनो",
+      "target": "",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "COLLECT",
+      "text": "Gather flowers to worship the Ganga",
+      "hi": "गंगा पूजन के लिए फूल इकट्ठे करो",
+      "target": "flowers",
+      "count": 4,
+      "after": [
+       "Vishwamitra|You listen well, Rama. Now cross the river. Mithila lies beyond.|ch11_m02_step3_1"
+      ]
+     }
+    ],
+    "outfit": "royal",
+    "intro": [],
+    "film": [
+     {
+      "f": [
+       14,
+       6,
+       86
+      ],
+      "t": [
+       8,
+       4,
+       80
+      ],
+      "lf": [
+       0,
+       0,
+       62
+      ],
+      "lt": [
+       0,
+       1,
+       58
+      ],
+      "line": [
+       "Vishwamitra",
+       "Long ago, sixty thousand sons of King Sagara were burnt to ashes. Only the water of heaven could set them free.",
+       "बहुत पहले राजा सगर के साठ हज़ार पुत्र भस्म हो गए थे। केवल स्वर्ग का जल ही उन्हें मुक्ति दे सकता था।"
+      ],
+      "fov": 50,
+      "cues": [],
+      "sound": "",
+      "shade": null,
+      "voice": "ch11_m02_film_1"
+     },
+     {
+      "f": [
+       -10,
+       3,
+       82
+      ],
+      "t": [
+       -6,
+       3,
+       76
+      ],
+      "lf": [
+       0,
+       4,
+       62
+      ],
+      "lt": [
+       0,
+       12,
+       56
+      ],
+      "line": [
+       "Vishwamitra",
+       "Bhagiratha stood in penance for long years, until Ganga agreed to come down to the earth.",
+       "भगीरथ ने वर्षों तक तपस्या की, तब गंगा धरती पर उतरने को तैयार हुईं।"
+      ],
+      "fov": 50,
+      "cues": [
+       "burst 0,6,62"
+      ],
+      "sound": "bell",
+      "shade": null,
+      "voice": "ch11_m02_film_2"
+     },
+     {
+      "f": [
+       0,
+       9,
+       92
+      ],
+      "t": [
+       0,
+       6,
+       84
+      ],
+      "lf": [
+       0,
+       14,
+       56
+      ],
+      "lt": [
+       0,
+       1,
+       62
+      ],
+      "line": [
+       "Vishwamitra",
+       "Lord Shiva caught her in his matted hair, and from there she followed Bhagiratha, all the way to the sea.",
+       "भगवान शिव ने उन्हें अपनी जटाओं में धारण किया, और वहाँ से वे भगीरथ के पीछे-पीछे सागर तक बहती चली गईं।"
+      ],
+      "fov": 50,
+      "cues": [
+       "burst 0,12,62",
+       "burst 0,2,62"
+      ],
+      "sound": "thunder",
+      "shade": null,
+      "voice": "ch11_m02_film_3"
+     }
+    ],
+    "quiet": false,
+    "level": ""
+   },
+   {
+    "id": "ch11_m03",
+    "title": "The silent ashram",
+    "hi": "सूना आश्रम",
+    "summary": "An old hermitage stands empty.",
+    "goals": [
+     {
+      "kind": "REACH",
+      "text": "Go to the empty ashram",
+      "hi": "सूने आश्रम में जाओ",
+      "target": "gautama_ashram",
+      "count": 1,
+      "after": [
+       "Rama|Gurudev, this ashram is beautiful. Why does no one live here?|ch11_m03_step1_1",
+       "Vishwamitra|It was the home of the sage Gautama. A wrong was done here by deceit, and in anger he cursed his wife Ahalya to live unseen, until you came.|ch11_m03_step1_2"
+      ]
+     },
+     {
+      "kind": "LIGHT",
+      "text": "Light the lamps of the ashram",
+      "hi": "आश्रम के दीप जलाओ",
+      "target": "diya",
+      "count": 5,
+      "after": []
+     }
+    ],
+    "outfit": "royal",
+    "intro": [],
+    "film": null,
+    "quiet": false,
+    "level": ""
+   },
+   {
+    "id": "ch11_m04",
+    "title": "Ahalya is freed",
+    "hi": "अहल्या उद्धार",
+    "summary": "The long curse ends.",
+    "goals": [
+     {
+      "kind": "WATCH",
+      "text": "Enter the hermitage",
+      "hi": "कुटिया में प्रवेश करो",
+      "target": "",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "TALK",
+      "text": "Speak with Ahalya",
+      "hi": "माता अहल्या से बात करो",
+      "target": "ahalya",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "TALK",
+      "text": "Speak with Sage Gautama",
+      "hi": "ऋषि गौतम से बात करो",
+      "target": "gautama",
+      "count": 1,
+      "after": []
+     }
+    ],
+    "outfit": "royal",
+    "intro": [],
+    "film": [
+     {
+      "f": [
+       7,
+       3.5,
+       14
+      ],
+      "t": [
+       4,
+       2.8,
+       9
+      ],
+      "lf": [
+       0,
+       1.4,
+       0
+      ],
+      "lt": [
+       0,
+       1.5,
+       0
+      ],
+      "line": [
+       "Narrator",
+       "As Rama stepped into the ashram, the curse came to its end. Ahalya, unseen for long ages, shone before them like a flame freed from smoke.",
+       "राम के आश्रम में पैर रखते ही शाप का अंत हुआ। युगों से अदृश्य अहल्या धुएँ से मुक्त अग्निशिखा की तरह प्रकट हुईं।"
+      ],
+      "fov": 50,
+      "cues": [
+       "burst 0,1.5,0",
+       "show ahalya_film"
+      ],
+      "sound": "bell",
+      "shade": null,
+      "voice": "ch11_m04_film_1"
+     },
+     {
+      "f": [
+       -3,
+       2.0,
+       5.5
+      ],
+      "t": [
+       -2.4,
+       1.9,
+       4.8
+      ],
+      "lf": [
+       0,
+       1.3,
+       0
+      ],
+      "lt": [
+       0,
+       1.3,
+       0
+      ],
+      "line": [
+       "Narrator",
+       "Rama and Lakshmana bowed and touched her feet, and she welcomed them as honoured guests.",
+       "राम और लक्ष्मण ने झुककर उनके चरण छुए, और अहल्या ने अतिथि के रूप में उनका सत्कार किया।"
+      ],
+      "fov": 40,
+      "cues": [
+       "burst 0,3,0"
+      ],
+      "sound": "",
+      "shade": null,
+      "voice": "ch11_m04_film_2"
+     }
+    ],
+    "quiet": false,
+    "level": ""
+   },
+   {
+    "id": "ch11_m05",
+    "title": "The gates of Mithila",
+    "hi": "मिथिला का द्वार",
+    "summary": "King Janaka comes to welcome the sage.",
+    "goals": [
+     {
+      "kind": "REACH",
+      "text": "Walk to the gates of Mithila",
+      "hi": "मिथिला के द्वार तक चलो",
+      "target": "mithila_gate",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "TALK",
+      "text": "Speak with King Janaka",
+      "hi": "राजा जनक से बात करो",
+      "target": "janaka_gate",
+      "count": 1,
+      "after": []
+     }
+    ],
+    "outfit": "royal",
+    "intro": [
+     "Lakshmana|I can see banners, brother. That must be Mithila.|ch11_m05_intro_1"
+    ],
+    "film": null,
+    "quiet": false,
+    "level": ""
+   }
+  ],
+  "film": [
+   {
+    "f": [
+     22,
+     18,
+     126
+    ],
+    "t": [
+     12,
+     11,
+     110
+    ],
+    "lf": [
+     0,
+     2,
+     70
+    ],
+    "lt": [
+     0,
+     3,
+     20
+    ],
+    "line": [
+     "Narrator",
+     "The yagna was complete. With the sage and the hermits, Rama and Lakshmana set out for Mithila, where King Janaka held a great sacrifice.",
+     "यज्ञ पूर्ण हुआ। ऋषि विश्वामित्र और मुनियों के साथ राम और लक्ष्मण मिथिला की ओर चले, जहाँ राजा जनक महायज्ञ कर रहे थे।"
+    ],
+    "fov": 50,
+    "cues": [],
+    "sound": "conch",
+    "shade": null,
+    "voice": "ch11_film_1"
+   }
+  ],
+  "talk": {
+   "vishwamitra_road": [
+    "Vishwamitra|Janaka of Mithila keeps a wonderful bow that no one has been able to string. Come and see it.|ch11_vishwamitra_road_1",
+    "Rama|As you wish, Gurudev.|ch11_vishwamitra_road_2"
+   ],
+   "vishwamitra_ganga": [
+    "Vishwamitra|This is the Ganga, Rama, who washes away sorrow. Sit, and I will tell you how she came to us.|ch11_vishwamitra_ganga_1"
+   ],
+   "ahalya": [
+    "Ahalya|Rama, I have waited through many long years. Your coming has given me back my life.|ch11_ahalya_1",
+    "Rama|Mother, we are blessed to see you. Please give us your blessing.|ch11_ahalya_2"
+   ],
+   "gautama": [
+    "Gautama|The curse is over, and my heart is at peace. May your path always be bright, Rama.|ch11_gautama_1"
+   ],
+   "janaka_gate": [
+    "King Janaka|Mithila is blessed by your coming, great sage. Who are these two young men, bright as the gods?|ch11_janaka_gate_1",
+    "Vishwamitra|They are the sons of King Dasharatha. They have come to see your bow.|ch11_janaka_gate_2"
+   ]
+  }
+ },
+ "12": {
+  "title": "Sita's Swayamvar",
+  "place": "Mithila",
+  "summary": "Lift the bow of Shiva and win Sita's hand.",
+  "color": "b0533f",
+  "level": "res://scenes/levels/chapter_12_mithila.tscn",
+  "missions": [
+   {
+    "id": "ch12_m01",
+    "title": "The city of Mithila",
+    "hi": "मिथिला नगरी",
+    "summary": "Meet the people of Mithila.",
+    "goals": [
+     {
+      "kind": "TALK",
+      "text": "Speak with the flower seller",
+      "hi": "फूल बेचने वाली से बात करो",
+      "target": "mithila_flowers",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "TALK",
+      "text": "Speak with the old man",
+      "hi": "वृद्ध से बात करो",
+      "target": "mithila_elder",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "REACH",
+      "text": "Go to the royal court",
+      "hi": "राजसभा में जाओ",
+      "target": "janaka_court",
+      "count": 1,
+      "after": []
+     }
+    ],
+    "outfit": "royal",
+    "intro": [],
+    "film": null,
+    "quiet": false,
+    "level": ""
+   },
+   {
+    "id": "ch12_m02",
+    "title": "Janaka's vow",
+    "hi": "जनक का प्रण",
+    "summary": "Hear about Sita and the bow of Shiva.",
+    "goals": [
+     {
+      "kind": "TALK",
+      "text": "Speak with King Janaka",
+      "hi": "राजा जनक से बात करो",
+      "target": "janaka_court_talk",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "WATCH",
+      "text": "Hear the king's vow",
+      "hi": "राजा का प्रण सुनो",
+      "target": "",
+      "count": 1,
+      "after": []
+     }
+    ],
+    "outfit": "royal",
+    "intro": [],
+    "film": [
+     {
+      "f": [
+       0.5,
+       3.1,
+       -36.0
+      ],
+      "t": [
+       0.7,
+       3.05,
+       -36.6
+      ],
+      "lf": [
+       1.4,
+       2.75,
+       -40
+      ],
+      "lt": [
+       1.4,
+       2.75,
+       -40
+      ],
+      "line": [
+       "King Janaka",
+       "While I was ploughing the sacred ground, a baby girl rose from the furrow. I named her Sita, and raised her as my daughter.",
+       "यज्ञ भूमि जोतते समय हल की रेखा से एक कन्या प्रकट हुई। मैंने उसका नाम सीता रखा, और उसे अपनी पुत्री बनाकर पाला।"
+      ],
+      "fov": 36,
+      "cues": [],
+      "sound": "",
+      "shade": null,
+      "voice": "ch12_m02_film_1"
+     },
+     {
+      "f": [
+       0.5,
+       3.1,
+       -36.0
+      ],
+      "t": [
+       0.7,
+       3.05,
+       -36.6
+      ],
+      "lf": [
+       1.4,
+       2.75,
+       -40
+      ],
+      "lt": [
+       1.4,
+       2.75,
+       -40
+      ],
+      "line": [
+       "King Janaka",
+       "The bow of Lord Shiva has been kept in my family. I vowed that only the one who can string it shall marry her.",
+       "भगवान शिव का धनुष हमारे कुल में रखा है। मैंने प्रण किया है कि जो इस पर प्रत्यंचा चढ़ाएगा, वही सीता का वरण करेगा।"
+      ],
+      "fov": 36,
+      "cues": [],
+      "sound": "",
+      "shade": null,
+      "voice": "ch12_m02_film_2"
+     },
+     {
+      "f": [
+       -0.5,
+       3.1,
+       -36.0
+      ],
+      "t": [
+       -0.7,
+       3.05,
+       -36.6
+      ],
+      "lf": [
+       -1.4,
+       2.75,
+       -40
+      ],
+      "lt": [
+       -1.4,
+       2.75,
+       -40
+      ],
+      "line": [
+       "Vishwamitra",
+       "Many kings have tried, and could not even lift it. Let Rama see the bow, O king.",
+       "बहुत से राजा आए, पर इसे उठा भी न सके। राजन, राम को वह धनुष दिखाइए।"
+      ],
+      "fov": 36,
+      "cues": [],
+      "sound": "",
+      "shade": null,
+      "voice": "ch12_m02_film_3"
+     }
+    ],
+    "quiet": false,
+    "level": ""
+   },
+   {
+    "id": "ch12_m03",
+    "title": "The sacrifice ground",
+    "hi": "यज्ञ भूमि",
+    "summary": "Make the ground ready for the bow.",
+    "goals": [
+     {
+      "kind": "COLLECT",
+      "text": "Gather flowers for the bow",
+      "hi": "धनुष पूजन के लिए फूल इकट्ठे करो",
+      "target": "flowers",
+      "count": 3,
+      "after": []
+     },
+     {
+      "kind": "LIGHT",
+      "text": "Light the lamps around the bow",
+      "hi": "धनुष के चारों ओर दीप जलाओ",
+      "target": "diya",
+      "count": 6,
+      "after": [
+       "King Janaka|All is ready. Bring forward the bow of Shiva!|ch12_m03_step2_1"
+      ]
+     }
+    ],
+    "outfit": "royal",
+    "intro": [],
+    "film": null,
+    "quiet": false,
+    "level": ""
+   },
+   {
+    "id": "ch12_m04",
+    "title": "The bow of Shiva",
+    "hi": "शिव धनुष",
+    "summary": "Lift the bow that no king could move.",
+    "goals": [
+     {
+      "kind": "REACH",
+      "text": "Step up to the bow",
+      "hi": "धनुष के पास जाओ",
+      "target": "bow_place",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "WATCH",
+      "text": "Lift the bow",
+      "hi": "धनुष उठाओ",
+      "target": "",
+      "count": 1,
+      "after": []
+     }
+    ],
+    "outfit": "royal",
+    "intro": [
+     "Vishwamitra|Rama, my child, look upon the bow.|ch12_m04_intro_1",
+     "Rama|With your leave, Gurudev, I will try to lift it.|ch12_m04_intro_2"
+    ],
+    "film": [
+     {
+      "f": [
+       8,
+       4.5,
+       -17
+      ],
+      "t": [
+       5.5,
+       3.2,
+       -20
+      ],
+      "lf": [
+       0,
+       1.4,
+       -26
+      ],
+      "lt": [
+       0,
+       1.4,
+       -26
+      ],
+      "line": [
+       "Narrator",
+       "The great bow lay in an iron chest that hundreds of strong men had dragged forward. Kings had tried to lift it, and gone home in shame.",
+       "विशाल धनुष लोहे की पेटी में था, जिसे सैकड़ों बलवान खींचकर लाए थे। अनेक राजा उसे उठाने आए, और लज्जित होकर लौट गए।"
+      ],
+      "fov": 50,
+      "cues": [],
+      "sound": "bell",
+      "shade": null,
+      "voice": "ch12_m04_film_1"
+     },
+     {
+      "f": [
+       3.2,
+       2.4,
+       -21
+      ],
+      "t": [
+       2.6,
+       2.4,
+       -21.6
+      ],
+      "lf": [
+       0,
+       2.0,
+       -25
+      ],
+      "lt": [
+       0,
+       3.0,
+       -26
+      ],
+      "line": [
+       "Narrator",
+       "With the sage's blessing, Rama lifted the bow like a garland, and strung it.",
+       "गुरु का आशीर्वाद पाकर राम ने धनुष को फूलों की माला की तरह सहज उठा लिया, और प्रत्यंचा खींची।"
+      ],
+      "fov": 46,
+      "cues": [
+       "move BowWhole 0,1.55,-26 0,2.9,-25.4",
+       "burst 0,3,-25.4"
+      ],
+      "sound": "",
+      "shade": null,
+      "voice": "ch12_m04_film_2"
+     },
+     {
+      "f": [
+       0,
+       4,
+       -14
+      ],
+      "t": [
+       0,
+       3,
+       -18
+      ],
+      "lf": [
+       0,
+       2.6,
+       -26
+      ],
+      "lt": [
+       0,
+       2.0,
+       -26
+      ],
+      "line": [
+       "Narrator",
+       "The bow broke in the middle, with a sound like thunder, and the earth shook.",
+       "धनुष बीच से टूट गया। बिजली के कड़कने जैसा घोर शब्द हुआ, और धरती काँप उठी।"
+      ],
+      "fov": 50,
+      "cues": [
+       "hide BowWhole",
+       "show BowBroken",
+       "burst 0,2.8,-25.6",
+       "burst -2,2,-26",
+       "burst 2,2,-26"
+      ],
+      "sound": "boom",
+      "shade": null,
+      "voice": "ch12_m04_film_3"
+     },
+     {
+      "f": [
+       4.2,
+       3.2,
+       -20
+      ],
+      "t": [
+       3.6,
+       3.1,
+       -20.6
+      ],
+      "lf": [
+       3.0,
+       1.7,
+       -25
+      ],
+      "lt": [
+       3.0,
+       1.7,
+       -25
+      ],
+      "line": [
+       "King Janaka",
+       "I have seen the strength of Rama. My daughter Sita, dearer to me than life, shall be his bride.",
+       "मैंने राम का पराक्रम देख लिया। प्राणों से प्यारी मेरी पुत्री सीता अब उन्हीं की होगी।"
+      ],
+      "fov": 40,
+      "cues": [],
+      "sound": "",
+      "shade": null,
+      "voice": "ch12_m04_film_4"
+     }
+    ],
+    "quiet": false,
+    "level": ""
+   },
+   {
+    "id": "ch12_m05",
+    "title": "The four weddings",
+    "hi": "चार विवाह",
+    "summary": "Ayodhya comes to Mithila.",
+    "goals": [
+     {
+      "kind": "TALK",
+      "text": "Speak with King Dasharatha",
+      "hi": "राजा दशरथ से बात करो",
+      "target": "dasharatha_mithila",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "COLLECT",
+      "text": "Gather flowers for the garlands",
+      "hi": "वरमाला के लिए फूल इकट्ठे करो",
+      "target": "flowers",
+      "count": 4,
+      "after": []
+     },
+     {
+      "kind": "TALK",
+      "text": "Speak with Sita",
+      "hi": "सीता से बात करो",
+      "target": "sita_mithila",
+      "count": 1,
+      "after": []
+     },
+     {
+      "kind": "WATCH",
+      "text": "The wedding",
+      "hi": "विवाह",
+      "target": "",
+      "count": 1,
+      "after": []
+     }
+    ],
+    "outfit": "royal",
+    "intro": [
+     "King Janaka|Messengers have flown to Ayodhya. King Dasharatha has arrived!|ch12_m05_intro_1"
+    ],
+    "film": [
+     {
+      "f": [
+       5.5,
+       4.8,
+       -25
+      ],
+      "t": [
+       3.5,
+       4.0,
+       -29
+      ],
+      "lf": [
+       0,
+       2.4,
+       -39
+      ],
+      "lt": [
+       0,
+       2.4,
+       -39
+      ],
+      "line": [
+       "Narrator",
+       "King Dasharatha came from Ayodhya with his sons and his people. In one holy hour, four weddings were made.",
+       "राजा दशरथ अपने पुत्रों और प्रजा के साथ अयोध्या से आए। एक ही शुभ मुहूर्त में चार विवाह संपन्न हुए।"
+      ],
+      "fov": 50,
+      "cues": [
+       "burst 0,6,-39"
+      ],
+      "sound": "conch",
+      "shade": null,
+      "voice": "ch12_m05_film_1"
+     },
+     {
+      "f": [
+       0,
+       4.0,
+       -34.2
+      ],
+      "t": [
+       0.3,
+       3.7,
+       -34.8
+      ],
+      "lf": [
+       0.6,
+       2.4,
+       -39
+      ],
+      "lt": [
+       0.8,
+       2.5,
+       -39
+      ],
+      "line": [
+       "King Janaka",
+       "Rama, this is my daughter Sita. She will walk beside you in every duty. Take her hand.",
+       "राम, यह मेरी पुत्री सीता है। यह हर धर्म में तुम्हारे साथ चलेगी। इसका हाथ थामो।"
+      ],
+      "fov": 42,
+      "cues": [
+       "burst 0,5,-37"
+      ],
+      "sound": "",
+      "shade": null,
+      "voice": "ch12_m05_film_2"
+     },
+     {
+      "f": [
+       0,
+       3.4,
+       -31
+      ],
+      "t": [
+       0,
+       3.0,
+       -32.5
+      ],
+      "lf": [
+       0,
+       2.6,
+       -37.6
+      ],
+      "lt": [
+       0,
+       2.6,
+       -37.6
+      ],
+      "line": [
+       "Narrator",
+       "Rama married Sita, Lakshmana married Urmila, Bharata married Mandavi, and Shatrughna married Shrutakirti. Flowers fell from the sky.",
+       "राम का सीता से, लक्ष्मण का उर्मिला से, भरत का माण्डवी से, और शत्रुघ्न का श्रुतकीर्ति से विवाह हुआ। आकाश से फूल बरसे।"
+      ],
+      "fov": 44,
+      "cues": [
+       "burst -3,5,-37",
+       "burst 3,5,-37",
+       "burst 0,6,-37"
+      ],
+      "sound": "bell",
+      "shade": null,
+      "voice": "ch12_m05_film_3"
+     },
+     {
+      "f": [
+       14,
+       12,
+       4
+      ],
+      "t": [
+       8,
+       9,
+       -6
+      ],
+      "lf": [
+       0,
+       3,
+       -38
+      ],
+      "lt": [
+       0,
+       4,
+       -50
+      ],
+      "line": [
+       "Narrator",
+       "On the way home, the warrior sage Parashurama stopped them. When Rama strung the bow of Vishnu too, he bowed and went away. And Ayodhya welcomed its princes home.",
+       "लौटते समय परशुराम ने उनका मार्ग रोका। राम ने विष्णु का धनुष भी चढ़ा दिया, तो वे प्रणाम करके चले गए। और अयोध्या ने अपने राजकुमारों का स्वागत किया।"
+      ],
+      "fov": 50,
+      "cues": [],
+      "sound": "conch",
+      "shade": null,
+      "voice": "ch12_m05_film_4"
+     }
+    ],
+    "quiet": false,
+    "level": ""
+   }
+  ],
+  "film": [
+   {
+    "f": [
+     34,
+     24,
+     110
+    ],
+    "t": [
+     12,
+     13,
+     84
+    ],
+    "lf": [
+     0,
+     6,
+     -20
+    ],
+    "lt": [
+     0,
+     7,
+     -50
+    ],
+    "line": [
+     "Narrator",
+     "Mithila, the city of King Janaka, was dressed for a great sacrifice. Kings and sages had come from every land.",
+     "राजा जनक की नगरी मिथिला महायज्ञ के लिए सजी थी। देश-देश से राजा और ऋषि आए थे।"
+    ],
+    "fov": 50,
+    "cues": [],
+    "sound": "conch",
+    "shade": null,
+    "voice": "ch12_film_1"
+   }
+  ],
+  "talk": {
+   "mithila_flowers": [
+    "Flower seller|Have you come for the bow, prince? So many kings came, so proud, and not one could move it.|ch12_mithila_flowers_1"
+   ],
+   "mithila_elder": [
+    "Old man|Our Princess Sita is as gentle as she is wise. We pray she finds a worthy husband.|ch12_mithila_elder_1"
+   ],
+   "janaka_court_talk": [
+    "King Janaka|Welcome, princes. You ask about the bow. Then first hear about my daughter.|ch12_janaka_court_talk_1"
+   ],
+   "dasharatha_mithila": [
+    "King Dasharatha|My son, the whole road from Ayodhya, I thought only of you. You have made our family proud.|ch12_dasharatha_mithila_1",
+    "Rama|It is your blessing, father, and the grace of my teacher.|ch12_dasharatha_mithila_2"
+   ],
+   "sita_mithila": [
+    "Sita|My father's vow is fulfilled. Wherever your duty leads, my lord, I will walk with you.|ch12_sita_mithila_1",
+    "Rama|And I will keep you in my heart, always.|ch12_sita_mithila_2"
+   ]
+  }
  }
 }

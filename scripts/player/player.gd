@@ -32,6 +32,8 @@ var jump_power := 1.0
 ## War section: the raised shield, and no harm while a victory or an astra plays.
 var blocking := false
 var shielded := false
+## Seconds of safety left after a revive.
+var _grace := 0.0
 ## Over the sea in Chapter 5.
 var flying := false
 ## Standing in the Pushpaka Vimana, not flying by his own strength.
@@ -124,6 +126,7 @@ func place(at: Transform3D) -> void:
 
 func _physics_process(delta: float) -> void:
 	var active := GameManager.can_play() and not health.is_dead()
+	_grace = maxf(_grace - delta, 0.0)
 	if flying:
 		_fly(delta)
 	else:
@@ -136,9 +139,9 @@ func _physics_process(delta: float) -> void:
 		_dodge_left -= delta
 		velocity.x = _dodge_direction.x * DODGE_SPEED
 		velocity.z = _dodge_direction.z * DODGE_SPEED
-		health.invulnerable = shielded or _dodge_left > 0.15
+		health.invulnerable = shielded or _grace > 0.0 or _dodge_left > 0.15
 	else:
-		health.invulnerable = shielded
+		health.invulnerable = shielded or _grace > 0.0
 		if flying:
 			_glide(direction, delta)
 		else:
@@ -253,6 +256,10 @@ func _update_mace(delta: float, wants: bool) -> void:
 		if enemy is Enemy and enemy.visible and _in_reach(enemy, MACE_REACH, 0.2):
 			enemy.take_hit(MACE_DAMAGE, enemy.global_position + Vector3.UP, self)
 			hit = true
+	# One sweep of the gada strikes down several in a crowd.
+	for swarm: BattleSwarm in get_tree().get_nodes_in_group("swarm"):
+		if swarm.blast(global_position + model.global_basis.z.normalized() * 1.8, 2.6, MACE_DAMAGE, 9.0) > 0:
+			hit = true
 	if hit:
 		AudioManager.play_at("arrow_hit", global_position, 2.0, 0.6)
 		camera_rig.shake(0.35)
@@ -333,6 +340,15 @@ func _on_damaged(_amount: float) -> void:
 	AudioManager.play("hurt", -4.0)
 	if not bow.drawing and _dodge_left <= 0.0:
 		model.action(&"Hit_Chest", 1.2)
+
+## Stands up where he fell, safe for a few seconds.
+func revive() -> void:
+	health.value = health.maximum
+	health.changed.emit(health.value, health.maximum)
+	_grace = 4.0
+	health.invulnerable = true
+	velocity = Vector3.ZERO
+	GameManager.state = GameManager.State.PLAYING
 
 func _on_died() -> void:
 	# He is only overwhelmed: the screen fades and the mission starts again.

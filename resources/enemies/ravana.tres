@@ -19,3 +19,6 @@ sight = 60.0
 attack_range = 3.0
 attack_cooldown = 2.2
 boss = true
+finisher = &"brahma"
+finisher_below = 0.3
+finisher_line = "Matali|Lord, his hour has come. Loose the weapon of Brahma!|finish_ravana"

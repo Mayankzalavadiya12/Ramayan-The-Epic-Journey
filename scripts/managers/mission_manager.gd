@@ -6,6 +6,8 @@ var objective_index := 0
 var count := 0
 ## Runs once after the next mission starts and before its first words.
 var before_intro := Callable()
+## Set by the level: shows what to do, after the words and before play.
+var briefing := Callable()
 var _switching := false
 
 func _ready() -> void:
@@ -38,8 +40,16 @@ func start(id: String) -> void:
 	if not mission.intro.is_empty():
 		EventBus.dialogue_requested.emit(mission.intro)
 		await EventBus.dialogue_finished
+	if briefing.is_valid():
+		await briefing.call(mission)
+		if mission == null or mission.id != id:
+			return
 	_switching = false
 	_announce()
+
+## True while a mission or step is changing, when progress is not counted.
+func is_switching() -> bool:
+	return _switching
 
 func stop() -> void:
 	mission = null
@@ -87,9 +97,10 @@ func _finish() -> void:
 		if mission == done:
 			start(chapter.missions[next].id)
 	else:
-		if chapter.number < GameManager.CHAPTER_COUNT:
-			SaveManager.unlock_chapter(chapter.number + 1)
-			var following := GameManager.chapter(chapter.number + 1)
+		var after := GameManager.next_chapter(chapter.number)
+		if after > 0:
+			SaveManager.unlock_chapter(after)
+			var following := GameManager.chapter(after)
 			if following.is_playable():
 				SaveManager.data["mission"] = following.missions[0].id
 		SaveManager.save_game()

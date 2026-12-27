@@ -1,0 +1,84 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_pohai"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_iw5dv"]
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="3_e4lce"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="4_tta06"]
+
+[sub_resource type="Resource" id="Resource_tfrv4"]
+script = ExtResource("2_iw5dv")
+from = Vector3(8, 4.5, -17)
+to = Vector3(5.5, 3.2, -20)
+look_from = Vector3(0, 1.4, -26)
+look_to = Vector3(0, 1.4, -26)
+duration = 6.0
+speaker = "Narrator"
+text = "The great bow lay in an iron chest that hundreds of strong men had dragged forward. Kings had tried to lift it, and gone home in shame."
+voice = "ch12_m04_film_1"
+sound = "bell"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_f20pf"]
+script = ExtResource("2_iw5dv")
+from = Vector3(3.2, 2.4, -21)
+to = Vector3(2.6, 2.4, -21.6)
+look_from = Vector3(0, 2, -25)
+look_to = Vector3(0, 3, -26)
+fov = 46.0
+duration = 6.0
+speaker = "Narrator"
+text = "With the sage's blessing, Rama lifted the bow like a garland, and strung it."
+voice = "ch12_m04_film_2"
+cues = PackedStringArray("move BowWhole 0,1.55,-26 0,2.9,-25.4", "burst 0,3,-25.4")
+
+[sub_resource type="Resource" id="Resource_6hm3w"]
+script = ExtResource("2_iw5dv")
+from = Vector3(0, 4, -14)
+to = Vector3(0, 3, -18)
+look_from = Vector3(0, 2.6, -26)
+look_to = Vector3(0, 2, -26)
+duration = 6.0
+speaker = "Narrator"
+text = "The bow broke in the middle, with a sound like thunder, and the earth shook."
+voice = "ch12_m04_film_3"
+sound = "boom"
+cues = PackedStringArray("hide BowWhole", "show BowBroken", "burst 0,2.8,-25.6", "burst -2,2,-26", "burst 2,2,-26")
+
+[sub_resource type="Resource" id="Resource_s21uv"]
+script = ExtResource("2_iw5dv")
+from = Vector3(4.2, 3.2, -20)
+to = Vector3(3.6, 3.1, -20.6)
+look_from = Vector3(3, 1.7, -25)
+look_to = Vector3(3, 1.7, -25)
+fov = 40.0
+duration = 6.0
+speaker = "King Janaka"
+text = "I have seen the strength of Rama. My daughter Sita, dearer to me than life, shall be his bride."
+voice = "ch12_m04_film_4"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_7pnsf"]
+script = ExtResource("1_pohai")
+shots = Array[ExtResource("2_iw5dv")]([SubResource("Resource_tfrv4"), SubResource("Resource_f20pf"), SubResource("Resource_6hm3w"), SubResource("Resource_s21uv")])
+
+[sub_resource type="Resource" id="Resource_r3bi3"]
+script = ExtResource("3_e4lce")
+text = "Step up to the bow"
+target_id = &"bow_place"
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_21810"]
+script = ExtResource("3_e4lce")
+text = "Lift the bow"
+kind = 6
+after = PackedStringArray()
+
+[resource]
+script = ExtResource("4_tta06")
+id = "ch12_m04"
+title = "The bow of Shiva"
+chapter = 12
+summary = "Lift the bow that no king could move."
+objectives = Array[ExtResource("3_e4lce")]([SubResource("Resource_r3bi3"), SubResource("Resource_21810")])
+intro = PackedStringArray("Vishwamitra|Rama, my child, look upon the bow.|ch12_m04_intro_1", "Rama|With your leave, Gurudev, I will try to lift it.|ch12_m04_intro_2")
+cinematic = SubResource("Resource_7pnsf")

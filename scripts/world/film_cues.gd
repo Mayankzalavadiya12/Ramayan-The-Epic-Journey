@@ -8,6 +8,8 @@ extends RefCounted
 ##                               Name can also be a group of people.
 ##   burst x,y,z                 golden light
 ##   grow Name times             become larger during the shot
+##   shoot Name                  draw the bow and loose
+##   astra kind x,y,z x,y,z      a divine arrow flies (agni, varuna or vayu)
 ## Name is the name of a node in the level.
 
 var level: Node
@@ -24,12 +26,16 @@ func start(cues: PackedStringArray) -> void:
 		if words[0] == "burst":
 			Sparkle.burst(level, _point(words[1]), Color(1.0, 0.6, 0.25), 110, 4.5)
 			continue
+		if words[0] == "astra":
+			AstraFx.demo(level, words[1], _point(words[2]), _point(words[3]))
+			continue
 		var actor := level.find_child(words[1], true, false) as Node3D
 		if actor == null:
 			push_error("Film cue: no actor called " + words[1])
 			continue
 		match words[0]:
 			"grow": _grows.append({"actor": actor, "from": actor.scale, "to": actor.scale * float(words[2])})
+			"shoot": _shoot(actor)
 			"show": actor.visible = true
 			"hide": actor.visible = false
 			"turn": _turn(actor, deg_to_rad(float(words[2])))
@@ -43,6 +49,14 @@ func start(cues: PackedStringArray) -> void:
 					_turn(actor, atan2(way.x, way.z))
 				actor.global_position = from
 				actor.reset_physics_interpolation()
+
+func _shoot(actor: Node3D) -> void:
+	actor.model.start_aim()
+	var tween := actor.create_tween()
+	tween.tween_interval(0.5)
+	tween.tween_callback(actor.model.release_bow)
+	tween.tween_interval(0.8)
+	tween.tween_callback(actor.model.stop_aim)
 
 func _point(text: String) -> Vector3:
 	var numbers := text.split_floats(",")

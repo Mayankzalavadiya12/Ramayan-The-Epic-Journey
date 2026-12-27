@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_bm23h"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_u8yry"]
+[ext_resource type="Script" path="res://scripts/resources/objective_data.gd" id="3_pgoyg"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="4_m2ao8"]
+
+[sub_resource type="Resource" id="Resource_2t1o6"]
+script = ExtResource("2_u8yry")
+from = Vector3(-0.3, 3.3, -41.6)
+to = Vector3(-0.2, 3.15, -40.8)
+look_from = Vector3(0, 2.7, -37)
+look_to = Vector3(0, 2.7, -37)
+duration = 6.0
+speaker = "Vishwamitra"
+text = "Demons spoil my sacred fire, O king. Give me your eldest son Rama for ten nights."
+voice = "ch9_m05_film_1"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_wvvsp"]
+script = ExtResource("2_u8yry")
+from = Vector3(0.5, 3.1, -36)
+to = Vector3(0.7, 3.05, -36.6)
+look_from = Vector3(1.4, 2.75, -40)
+look_to = Vector3(1.4, 2.75, -40)
+fov = 36.0
+duration = 6.0
+speaker = "King Dasharatha"
+text = "He is not yet sixteen! Take me, and my whole army, but not my Rama."
+voice = "ch9_m05_film_2"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_531c5"]
+script = ExtResource("2_u8yry")
+from = Vector3(-0.5, 3.1, -36)
+to = Vector3(-0.7, 3.05, -36.6)
+look_from = Vector3(-1.4, 2.75, -40)
+look_to = Vector3(-1.4, 2.75, -40)
+fov = 36.0
+duration = 6.0
+speaker = "Vasishtha"
+text = "Do not fear. With Vishwamitra beside him, no harm can touch your son. Keep your word."
+voice = "ch9_m05_film_3"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_ixnba"]
+script = ExtResource("1_bm23h")
+shots = Array[ExtResource("2_u8yry")]([SubResource("Resource_2t1o6"), SubResource("Resource_wvvsp"), SubResource("Resource_531c5")])
+
+[sub_resource type="Resource" id="Resource_864dg"]
+script = ExtResource("3_pgoyg")
+kind = 6
+after = PackedStringArray()
+
+[resource]
+script = ExtResource("4_m2ao8")
+id = "ch9_m05"
+title = "Sage Vishwamitra arrives"
+chapter = 9
+summary = "Story scene."
+objectives = Array[ExtResource("3_pgoyg")]([SubResource("Resource_864dg")])
+intro = PackedStringArray()
+cinematic = SubResource("Resource_ixnba")
+quiet = true

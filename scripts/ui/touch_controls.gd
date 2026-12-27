@@ -33,6 +33,7 @@ var _box := StyleBoxFlat.new()
 var bow_icon: Texture2D
 ## Set in the War section: it handles the shield, the strike and the astra.
 var war: WarCombat
+var astra_bar: AstraBar
 
 func _hidden(key: String) -> bool:
 	return (key == "arrow" and bow_icon != null) \
@@ -127,6 +128,8 @@ func _press(finger: int, at: Vector2) -> void:
 		if not fresh and _action_finger < 0:
 			_action_finger = finger
 			_player.interactor.interact()
+		return
+	if not fresh and astra_bar and astra_bar.tap(get_global_transform() * at):
 		return
 	var key := _button_at(at)
 	if fresh and not key.is_empty():

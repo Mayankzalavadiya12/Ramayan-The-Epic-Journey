@@ -13,14 +13,14 @@ func _ready() -> void:
 func _on_completed(chapter: ChapterData) -> void:
 	await get_tree().create_timer(2.8).timeout
 	GameManager.state = GameManager.State.MENU
-	_next = chapter.number + 1
-	var playable := _next <= GameManager.CHAPTER_COUNT and GameManager.chapter(_next).is_playable()
+	_next = GameManager.next_chapter(chapter.number)
+	var playable := _next > 0 and GameManager.chapter(_next).is_playable()
 	$Root/Center/Box/Title.text = chapter.title
 	$Root/Center/Box/Next.visible = playable
 	if playable:
 		$Root/Center/Box/Text.text = tr("Next: %s") % tr(GameManager.chapter(_next).title)
-	elif _next <= GameManager.CHAPTER_COUNT:
-		$Root/Center/Box/Text.text = tr("The journey continues in Chapter %d, %s. It is still being built.") % [_next, tr(GameManager.chapter(_next).title)]
+	elif _next > 0:
+		$Root/Center/Box/Text.text = tr("The journey continues in Chapter %d, %s. It is still being built.") % [GameManager.shown_number(_next), tr(GameManager.chapter(_next).title)]
 	visible = true
 	UiEffects.cascade($Root/Center/Box, Vector2(0, 40), 0.12, 0.1)
 	create_tween().set_loops().tween_property($Root/Wheel, "rotation", TAU, 60.0).from(0.0)

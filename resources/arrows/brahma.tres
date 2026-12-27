@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ArrowData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/arrow_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"brahma"
+display_name = "Brahmastra"
+ability = &""
+min_damage = 600.0
+max_damage = 900.0
+energy = 50.0
+burn_damage = 0.0
+color = Color(1, 0.95, 0.6, 1)
+fire = false
+cooldown = 20.0
+unlock_after = ""

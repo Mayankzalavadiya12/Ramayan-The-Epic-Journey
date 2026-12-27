@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="ChapterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/cinematic_data.gd" id="1_scnwe"]
+[ext_resource type="Script" path="res://scripts/resources/cinematic_shot.gd" id="2_gm5hl"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="3_4ychn"]
+[ext_resource type="Resource" path="res://resources/missions/ch12_m01.tres" id="4_r7lod"]
+[ext_resource type="Resource" path="res://resources/missions/ch12_m02.tres" id="5_dyk00"]
+[ext_resource type="Resource" path="res://resources/missions/ch12_m03.tres" id="6_475fs"]
+[ext_resource type="Resource" path="res://resources/missions/ch12_m04.tres" id="7_uc86k"]
+[ext_resource type="Resource" path="res://resources/missions/ch12_m05.tres" id="8_r47n3"]
+[ext_resource type="Script" path="res://scripts/resources/chapter_data.gd" id="9_ibhu3"]
+
+[sub_resource type="Resource" id="Resource_pyuii"]
+script = ExtResource("2_gm5hl")
+from = Vector3(34, 24, 110)
+to = Vector3(12, 13, 84)
+look_from = Vector3(0, 6, -20)
+look_to = Vector3(0, 7, -50)
+duration = 6.0
+speaker = "Narrator"
+text = "Mithila, the city of King Janaka, was dressed for a great sacrifice. Kings and sages had come from every land."
+voice = "ch12_film_1"
+sound = "conch"
+cues = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_ptnng"]
+script = ExtResource("1_scnwe")
+shots = Array[ExtResource("2_gm5hl")]([SubResource("Resource_pyuii")])
+
+[resource]
+script = ExtResource("9_ibhu3")
+number = 12
+title = "Sita's Swayamvar"
+place = "Mithila"
+summary = "Lift the bow of Shiva and win Sita's hand."
+accent = Color(0.6901961, 0.3254902, 0.24705882, 1)
+level_scene = "res://scenes/levels/chapter_12_mithila.tscn"
+film = SubResource("Resource_ptnng")
+missions = Array[ExtResource("3_4ychn")]([ExtResource("4_r7lod"), ExtResource("5_dyk00"), ExtResource("6_475fs"), ExtResource("7_uc86k"), ExtResource("8_r47n3")])

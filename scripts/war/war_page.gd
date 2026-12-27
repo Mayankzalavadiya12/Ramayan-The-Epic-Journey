@@ -4,9 +4,10 @@ extends Control
 ## Ravana on the right, and the choice of battle in the middle.
 
 signal back
+## The diamonds were tapped: show the account page.
+signal account
 
 const PHOTO := "res://assets/textures/war/%s.png"
-const DIVIDER := preload("res://assets/textures/ui/divider.png")
 const BACK_ICON := preload("res://assets/textures/ui/icon_back.png")
 const WAR_ICON := preload("res://assets/textures/ui/icon_war.png")
 const LOCK_ICON := preload("res://assets/textures/ui/icon_lock.png")
@@ -28,6 +29,7 @@ var _duel_box: VBoxContainer
 var _tabs := {}
 var _brief: Label
 var _progress: Label
+var _purse: Button
 
 var _grid: GridContainer
 var _buttons := {}
@@ -104,8 +106,19 @@ func _battle_column(row: HBoxContainer) -> void:
 	row.add_child(box)
 	_columns.append(box)
 	_label(box, "War", &"Title")
-	var divider := _picture(box, Vector2(0, 24))
-	divider.texture = DIVIDER
+	_purse = Button.new()
+	_purse.name = "Purse"
+	_purse.theme_type_variation = &"NavButton"
+	_purse.custom_minimum_size = Vector2(420, 44)
+	_purse.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_purse.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_purse.pressed.connect(func() -> void:
+		AudioManager.play("ui_click", -8.0)
+		account.emit())
+	box.add_child(_purse)
+	Wallet.changed.connect(_show_purse)
+	Account.changed.connect(_show_purse)
+	_show_purse()
 	var tabs := HBoxContainer.new()
 	tabs.alignment = BoxContainer.ALIGNMENT_CENTER
 	tabs.add_theme_constant_override("separation", 12)
@@ -282,8 +295,12 @@ func _select(hero_id: String, foe_id: String) -> void:
 	_chosen.text = tr("%s vs %s") % [tr(_hero_name.text), tr(_foe_name.text)]
 	_start.disabled = false
 
+func _show_purse() -> void:
+	_purse.text = " %d" % Wallet.balance if Account.is_signed_in() else tr("Guest: sign in to earn diamonds")
+
 ## Writes the buttons again, so that new victories and the language are shown.
 func refresh() -> void:
+	_show_purse()
 	for hero_id: String in WarCatalog.duel_heroes():
 		for foe_id: String in WarCatalog.duel_foes():
 			var text := "%s\n%s" % [tr(WarCatalog.HEROES[hero_id]["name"]), tr("vs %s") % tr(WarCatalog.FOES[foe_id]["name"])]
