@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "921331660654",
+    "project_id": "ramayan-journey",
+    "storage_bucket": "ramayan-journey.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:921331660654:android:74279b8d390a50a607b37f",
+        "android_client_info": {
+          "package_name": "com.bhakti.ramayan"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "921331660654-ri793bm2rj65elcosulb884ri1ccrj7h.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.bhakti.ramayan",
+            "certificate_hash": "13a775413539b4f68096b2b8dbd9d1068378f4ac"
+          }
+        },
+        {
+          "client_id": "921331660654-3subgef6n37bsgeiembk379qv7cn79m0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCmSqpljpRk8rOGugMoA3XWdwxAVvYsYH8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "921331660654-3subgef6n37bsgeiembk379qv7cn79m0.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
