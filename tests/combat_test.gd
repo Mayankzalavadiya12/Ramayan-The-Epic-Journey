@@ -18,7 +18,7 @@ func _run() -> void:
 	var bow := player.bow
 	_check(bow.arrows.size() == 7, "the plain arrow and six astras")
 	_check(_names(bow) == "normal", "a new game has only the plain arrow (%s)" % _names(bow))
-	_check((level.get_node("Hud") as Hud).astra_bar._held().is_empty(), "no arrow row yet")
+	_check((level.get_node("Hud") as Hud).astra_bar._held().size() == 7, "the row shows the locked astras")
 	SaveManager.complete_mission("ch10_m03")
 	_check(_names(bow) == "normal,agni,varuna,vayu,manava", "Vishwamitra's gift (%s)" % _names(bow))
 	SaveManager.complete_mission("ch2_m06")

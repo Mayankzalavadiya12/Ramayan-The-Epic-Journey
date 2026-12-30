@@ -118,7 +118,18 @@ func controls() -> Control:
 	return tree.current_scene.get_node("Hud/Touch")
 
 func button(key: String) -> Vector2:
-	return controls()._center(key)
+	return controls().get_global_transform() * controls()._center(key)
+
+func action_place() -> Vector2:
+	return controls().get_global_transform() * controls().interact_rect().get_center()
+
+## A phone with a camera hole on the left and a rounded edge on the right.
+func notch() -> void:
+	var hud := tree.current_scene.get_node("Hud")
+	for part: Control in [hud.get_node("Play"), hud.get_node("Touch")]:
+		part.offset_left = 130.0
+		part.offset_right = -90.0
+		part.offset_bottom = -30.0
 
 func tap(at: Vector2, index := 0) -> void:
 	finger(index, at, true)
@@ -133,6 +144,23 @@ func put_on_road() -> void:
 
 func touch() -> void:
 	check(controls().is_visible_in_tree(), "touch controls are shown")
+	notch()
+	await put_on_road()
+	# Each small button must answer where it is drawn.
+	for key: String in ["jump", "dodge", "arrow", "bow"]:
+		var middle: Vector2 = button(key)
+		var edge: float = controls().BUTTONS[key]["radius"] * 0.8
+		for to: Vector2 in [Vector2.ZERO, Vector2(edge, 0), Vector2(-edge, 0), Vector2(0, edge)]:
+			await wait(0.05)
+			finger(0, middle + to, true)
+			var got: String = controls()._pressed.get(0, "")
+			finger(0, middle + to, false)
+			if got != key:
+				check(false, "%s button answers at %s (got '%s')" % [key, to, got])
+				break
+		check(true, "%s button checked with a notch" % key)
+	await wait(1.0)
+	await astras()
 	await put_on_road()
 	var stick := Vector2(200, screen().y - 200)
 	# Half a push walks.
@@ -207,6 +235,47 @@ func touch() -> void:
 	await put_on_road()
 	await interaction()
 
+func astras() -> void:
+	var bar: Control = tree.current_scene.get_node("Hud").astra_bar
+	var held: Array[int] = bar._held()
+	check(held.size() == 7 and bar.is_visible_in_tree(), "all the arrows are on the row (%d)" % held.size())
+	var words := [""]
+	root.get_node("EventBus").hint.connect(func(text: String) -> void: words[0] = text)
+	var slot := func(i: int) -> Vector2: return bar.get_global_transform() * bar._rect(i, held.size()).get_center()
+	var chosen: int = player().bow.current
+	var locked := -1
+	var open := -1
+	for i in held.size():
+		if not player().bow.available(held[i]) and locked < 0:
+			locked = i
+		elif player().bow.available(held[i]) and held[i] != chosen:
+			open = i
+	if locked >= 0:
+		await tap(slot.call(locked))
+		check(player().bow.current == chosen and not str(words[0]).is_empty(), "a locked astra stays locked and says why: \"%s\"" % words[0])
+	check(open >= 0, "an astra is unlocked after the Bal Kand")
+	if open >= 0:
+		await tap(slot.call(open))
+		check(player().bow.current == held[open], "tapping it chooses it")
+		player().bow.select(chosen)
+	# The pause menu has a way out, which asks first.
+	game.back_pressed.emit()
+	await wait(0.4)
+	var pause := tree.current_scene.get_node("PauseMenu")
+	var leave: Button = pause.get_node("Root/Center/Panel/Margin/Box/Exit")
+	check(leave.is_visible_in_tree(), "the pause menu offers Exit game")
+	await tap(leave.get_global_rect().get_center())
+	await wait(0.4)
+	var ask := pause.get_node_or_null("ExitConfirm")
+	check(ask != null, "tapping it asks first")
+	if ask:
+		var no: Button = ask.find_child("No", true, false)
+		await tap(no.get_global_rect().get_center())
+		await wait(0.3)
+		check(pause.get_node_or_null("ExitConfirm") == null and pause.visible, "Keep playing goes back")
+	game.back_pressed.emit()
+	await wait(0.4)
+
 func interaction() -> void:
 	var person: Node3D = null
 	for npc: Node in tree.current_scene.find_children("*", "Npc", true, false):
@@ -221,7 +290,7 @@ func interaction() -> void:
 	check(player().interactor.focus != null, "standing near offers an action")
 	var rect: Rect2 = controls().interact_rect()
 	check(rect.size.y >= 90.0 and Rect2(Vector2.ZERO, screen()).encloses(rect), "a large button is on screen: \"%s\"" % controls()._interact)
-	var at: Vector2 = rect.get_center()
+	var at: Vector2 = action_place()
 	var box := tree.current_scene.get_node("DialogueBox")
 	var said := [0]
 	root.get_node("EventBus").dialogue_requested.connect(func(_l: PackedStringArray) -> void: said[0] += 1)
@@ -239,7 +308,7 @@ func interaction() -> void:
 	# A fresh talk: one tap on the picture is exactly one line.
 	player().place(Transform3D(Basis(), person.global_position + Vector3(0, 0.2, 1.3)))
 	await wait(0.8)
-	await tap(controls().interact_rect().get_center())
+	await tap(action_place())
 	await wait(0.6)
 	var line: int = box._index
 	await tap(screen() * Vector2(0.5, 0.45))
@@ -305,22 +374,7 @@ func mouse(down: bool) -> void:
 ## One battle of the War section, started and walked with fingers.
 func war() -> void:
 	root.get_node("SettingsManager").test_unlock_all = true
-	game.start_war("hanuman", "ravana")
-	var loader := root.get_node("SceneLoader")
-	await tree.process_frame
-	for i in 6000:
-		await tree.process_frame
-		if tree.current_scene == null or loader.is_covering() or tree.current_scene.name == "":
-			continue
-		var scene := tree.current_scene
-		if not scene is WarLevel:
-			continue
-		if scene.cinema.playing:
-			scene.cinema.skip()
-		elif scene.dialogue.visible:
-			scene.dialogue.advance()
-		elif game.state == 1:
-			break
+	await enter_war("hanuman")
 	await wait(1.0)
 	check(controls().is_visible_in_tree(), "war: touch controls are shown")
 	var stick := Vector2(200, screen().y - 200)
@@ -339,3 +393,51 @@ func war() -> void:
 	await wait(0.15)
 	check(player().model != null and not player().bow.drawing, "war: the gada button swings, no bow")
 	finger(0, button("bow"), false)
+	await war_astras()
+
+func enter_war(hero: String) -> void:
+	game.start_war(hero, "ravana")
+	var loader := root.get_node("SceneLoader")
+	await tree.process_frame
+	for i in 6000:
+		await tree.process_frame
+		if tree.current_scene == null or loader.is_covering() or tree.current_scene.name == "":
+			continue
+		var scene := tree.current_scene
+		if not scene is WarLevel:
+			continue
+		if scene.cinema.playing:
+			scene.cinema.skip()
+		elif scene.dialogue.visible:
+			scene.dialogue.advance()
+		elif game.state == 1:
+			break
+
+## Rama's war, with a notch: every slot chooses its own arrow, and the bow
+## then looses that one.
+func war_astras() -> void:
+	await enter_war("rama")
+	await wait(1.0)
+	notch()
+	await wait(0.3)
+	var bar: Control = tree.current_scene.get_node("Hud").astra_bar
+	var held: Array[int] = bar._held()
+	check(held.size() == 6, "war: the arrow and five astras on the row (%d)" % held.size())
+	var fired := [""]
+	root.get_node("EventBus").arrow_shot.connect(func(shot: Node) -> void: fired[0] = String(shot.data.id))
+	var stick := Vector2(330, screen().y - 200)
+	finger(0, stick, true) # One thumb walks while the other chooses.
+	for i in [1, 2, 3, 4, 5, 0]:
+		var id := String(player().bow.arrows[held[i]].id)
+		var rect: Rect2 = bar._rect(i, held.size())
+		# A thumb lands a little high of the slot, or near its corner.
+		var spot: Vector2 = bar.get_global_transform() * Vector2(rect.position.x + rect.size.x * (0.1 if i % 2 else 0.9), rect.position.y - 18.0)
+		await tap(spot, 1)
+		player().energy.value = player().energy.maximum # Enough for every astra.
+		check(player().bow.current == held[i], "war: tapping %s chooses it" % id)
+		finger(1, button("bow"), true)
+		await wait(1.0)
+		finger(1, button("bow"), false)
+		await wait(0.8)
+		check(fired[0] == id, "war: the bow looses %s (got %s)" % [id, fired[0]])
+	finger(0, stick, false)

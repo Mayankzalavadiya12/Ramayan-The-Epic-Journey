@@ -46,6 +46,10 @@ func available(index: int) -> bool:
 		return true
 	return Astra.unlocked(data)
 
+## A lesson puts only its own arrows in the hand.
+func in_lesson() -> bool:
+	return not _lesson.is_empty()
+
 func recharging(index: int) -> float:
 	return recharge.get(arrows[index].id, 0.0)
 

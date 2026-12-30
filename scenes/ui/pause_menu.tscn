@@ -81,6 +81,12 @@ theme_type_variation = &"NavButton"
 icon = ExtResource("i_palace")
 alignment = 0
 
+[node name="Exit" type="Button" parent="Root/Center/Panel/Margin/Box"]
+custom_minimum_size = Vector2(350, 68)
+text = "Exit game"
+theme_type_variation = &"NavButton"
+alignment = 1
+
 [node name="Pointer" type="Control" parent="Root"]
 mouse_filter = 2
 script = ExtResource("3")

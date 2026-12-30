@@ -11,6 +11,7 @@ func _ready() -> void:
 	$Root/Center/Panel/Margin/Box/Restart.pressed.connect(_restart)
 	$Root/Center/Panel/Margin/Box/Settings.pressed.connect(_open_settings)
 	$Root/Center/Panel/Margin/Box/Menu.pressed.connect(_to_menu)
+	$Root/Center/Panel/Margin/Box/Exit.pressed.connect(func() -> void: ExitConfirm.ask(self))
 	settings.closed.connect(func() -> void:
 		menu.visible = true
 		UiEffects.open($Root/Center/Panel)
@@ -23,7 +24,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _on_back() -> void:
-	if settings.visible:
+	var asking := get_node_or_null("ExitConfirm") as ExitConfirm
+	if asking:
+		asking.close()
+	elif settings.visible:
 		settings.close()
 	else:
 		toggle()

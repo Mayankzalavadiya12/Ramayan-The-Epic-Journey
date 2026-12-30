@@ -103,17 +103,21 @@ func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree() or _player == null or get_tree().paused:
 		return
 	if event is InputEventScreenTouch:
+		# A finger is reported in screen units, but the buttons are drawn inside
+		# this control, which stands in from the notch and rounded corners.
+		var at: Vector2 = get_global_transform().affine_inverse() * event.position
 		if event.pressed:
-			_press(event.index, event.position)
+			_press(event.index, at)
 		else:
 			_release(event.index)
 		queue_redraw()
 	elif event is InputEventScreenDrag:
 		if event.index == _stick_finger:
-			_stick_value = ((event.position - _stick_center) / STICK_RADIUS).limit_length(1.0)
+			var to: Vector2 = get_global_transform().affine_inverse() * event.position
+			_stick_value = ((to - _stick_center) / STICK_RADIUS).limit_length(1.0)
 			_player.touch_move = _stick_value
 			# Pushing the stick well past its edge starts a sprint.
-			if event.position.distance_to(_stick_center) > STICK_RADIUS * 1.35:
+			if to.distance_to(_stick_center) > STICK_RADIUS * 1.35:
 				Input.action_press("run")
 			else:
 				Input.action_release("run")
@@ -129,9 +133,10 @@ func _press(finger: int, at: Vector2) -> void:
 			_action_finger = finger
 			_player.interactor.interact()
 		return
-	if not fresh and astra_bar and astra_bar.tap(get_global_transform() * at):
-		return
 	var key := _button_at(at)
+	# A round button under the finger comes before the row's generous edges.
+	if key.is_empty() and not fresh and astra_bar and astra_bar.tap(get_global_transform() * at):
+		return
 	if fresh and not key.is_empty():
 		return
 	if not key.is_empty():

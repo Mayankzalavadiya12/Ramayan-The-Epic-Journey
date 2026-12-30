@@ -37,8 +37,8 @@ func _ready() -> void:
 	buttons.get_node("War").pressed.connect(func() -> void: _click(_open_war))
 	_add_account()
 	buttons.get_node("Settings").pressed.connect(func() -> void: _click(_open_settings))
-	buttons.get_node("Quit").pressed.connect(get_tree().quit)
-	buttons.get_node("Quit").visible = not GameManager.is_touch()
+	buttons.get_node("Quit").text = "Exit game"
+	buttons.get_node("Quit").pressed.connect(func() -> void: _click(func() -> void: ExitConfirm.ask(self)))
 	# The red button is the one most players want next.
 	_first_button().theme_type_variation = &"PrimaryButton"
 	music_button.pressed.connect(_toggle_music)
@@ -161,12 +161,15 @@ func _open_chapters() -> void:
 	_show_page(chapters_page)
 
 func _on_back() -> void:
-	if settings.visible:
+	var asking := get_node_or_null("ExitConfirm") as ExitConfirm
+	if asking:
+		asking.close()
+	elif settings.visible:
 		settings.close()
 	elif not title_page.visible:
 		_show_page(title_page)
-	elif OS.has_feature("mobile"):
-		get_tree().quit()
+	elif GameManager.is_touch():
+		ExitConfirm.ask(self)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
